@@ -23,7 +23,11 @@ wheels/
 # Virtual Environment (specific patterns to avoid matching our env/ module)
 venv/
 .venv
-/ENV/
+ENV/
+!env/*.py
+!env/*.sh
+!env/webshop/*.py
+!env/alfred/*.py
 
 # IDE
 .vscode/
