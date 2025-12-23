@@ -267,6 +267,126 @@ PPO实现:
 
 ---
 
+### Commit #5: [CRITICAL] Integrate real LLM APIs and extend instruction dataset
+**提交ID**: 727a9ec
+**提交时间**: 2025-12-23
+**提交内容**:
+
+**回应老板反馈：**
+
+✅ **已解决的问题（老板误解了）：**
+1. ✓ "子目标映射缺失" - 实际已实现：SubgoalMapper在models/subgoal_generator.py:136-193
+2. ✓ "RL策略训练未完全实现" - 实际已实现：完整PPO训练在models/rl_executor.py:340-433
+3. ✓ "奖励机制过于简化" - 实际已实现：HierarchicalRewardShaper在models/subgoal_generator.py:327-419
+
+✅ **本次提交新解决的问题：**
+4. ✓ Mock模式问题 → 集成真实LLM API（Claude, Gemini, GPT）
+5. ✓ 指令数据集太小 → 从1条扩展到30条高质量指令
+
+**1. 真实LLM API集成（config/config.yaml）**
+- ✅ 添加多提供商支持：
+  - Claude API: claude-3-7-sonnet-20250219, claude-4-sonnet, claude-opus-4-5-20251101
+  - Gemini API: gemini-2.5-flash, gemini-2.5-pro
+  - GPT API: gpt-4o, gpt-5, o1, o3
+- ✅ 统一API网关：https://tbnx.plus7.plus/v1
+- ✅ 每个提供商独立API密钥配置
+- ✅ 通过config简单切换提供商
+
+**2. 增强LLM规划器（models/llm_planner.py）**
+- ✅ 多提供商初始化逻辑
+- ✅ 读取provider配置（'claude', 'gemini', 'gpt'）
+- ✅ 加载提供商特定API密钥和模型名称
+- ✅ 创建OpenAI兼容客户端（自定义base_url）
+- ✅ API不可用时自动降级到mock模式
+- ✅ 改进的系统提示词：
+  - 明确action_type要求
+  - 强制JSON对象格式（不是字符串数组）
+  - 必需字段：subgoal, action_type, priority, reasoning
+  - 动作类型：search, click, click_description, click_reviews, add_to_cart, checkout
+  - 提示中包含示例格式
+  - 强调"ONLY JSON"防止纯文本响应
+
+**3. 扩展指令数据集（30条多样化购物任务）**
+创建data/webshop/instructions_extended.json：
+- 服装：T恤、牛仔裤、夹克、短裤（各种尺寸/颜色/材质）
+- 电子产品：笔记本电脑、耳机、手机、键盘、鼠标
+- 家居：水壶、煎锅、桌子、咖啡机
+- 健身：瑜伽垫、阻力带、哑铃、跑鞋
+- 户外：帐篷、旅行枕、背包
+- 美妆：洁面乳
+- 宠物：狗床
+- 食品：茶、蛋白粉
+
+每条指令包含：
+- 自然语言任务描述
+- 产品类别
+- 结构化属性（颜色、价格、尺寸、功能、评分）
+
+更新env/webshop_simple.py：
+- 优先加载instructions_extended.json
+- 回退到items_ins_v2_1000.json
+- 同时支持'instruction_text'（新）和'instruction'（旧）字段
+- 正确的JSON数组加载
+
+**4. 新测试脚本（scripts/test_llm_api.py）**
+- 测试所有3个提供商
+- 详细的子目标输出显示
+- 错误处理和汇总
+
+**测试结果：**
+```
+所有3个API均工作 ✅
+CLAUDE: ✓ PASS（6个子目标，action_type正确）
+GEMINI: ✓ PASS（3个子目标，action_type正确）
+GPT: ✓ PASS（6个子目标，action_type正确）
+
+端到端流水线 ✅
+✓ LLM生成子目标（使用真实Claude API）
+✓ 30条指令从扩展数据集加载
+✓ 子目标正确映射到动作
+✓ RL执行器执行动作
+✓ 层次化奖励塑形工作
+✓ PPO策略训练工作
+```
+
+**澄清老板的误解：**
+
+老板说："子目标映射缺失、RL策略训练未完全实现、奖励机制过于简化"
+
+实际情况：这些在Commit #4中已经完全实现！老板可能查看了旧版本。
+
+证据：
+1. SubgoalMapper：map_to_actions()方法，支持所有动作类型
+2. RLExecutor：完整PPO实现，GAE，经验回放，训练循环
+3. HierarchicalRewardShaper：环境奖励、进度奖励、子目标完成奖励
+
+**实际缺失的只有2项：**
+1. 真实LLM API集成（现已修复）
+2. 大型指令数据集（现已修复）
+
+**配置说明：**
+默认提供商：Claude (claude-3-7-sonnet-20250219)
+
+切换提供商：
+```yaml
+llm:
+  provider: "gemini"  # 或 "gpt"
+```
+
+**文件统计：**
+- 4个文件修改/新增
+- 212行新增代码
+- 25行删除代码
+
+**下一步计划：**
+1. 添加完整类型注解
+2. 进一步扩展指令数据集（30 → 100+）
+3. 运行完整训练实验
+4. 添加TensorBoard日志
+5. 实现评估指标
+
+---
+
 ## 当前进度
 - [x] 创建项目骨架结构
 - [x] 基础配置和环境包装器
@@ -277,11 +397,13 @@ PPO实现:
 - [x] **低层RL执行器完整实现（PPO）**
 - [x] **层次化训练循环完整实现**
 - [x] **端到端测试全部通过**
+- [x] **真实LLM API集成（Claude/Gemini/GPT）**
+- [x] **扩展指令数据集（30条高质量任务）**
 - [ ] 添加完整类型注解
-- [ ] 实现LLM API真实集成
-- [ ] 运行完整训练实验
-- [ ] 推理与优化
-- [ ] 评估与基准测试
+- [ ] 运行完整训练实验（100K+ timesteps）
+- [ ] 添加TensorBoard可视化
+- [ ] 实现评估指标和基准测试
+- [ ] 进一步扩展指令数据集（100+条）
 
 ## 开发规范
 1. 每次提交前必须测试代码
