@@ -2,10 +2,28 @@
 
 # LLM Configuration
 llm:
-  model_name: "gpt-4"  # or "gpt-3.5-turbo"
+  # API Gateway Configuration
+  base_url: "https://tbnx.plus7.plus/v1"
+
+  # Provider selection: "claude", "gemini", or "gpt"
+  provider: "claude"
+
+  # Model configurations per provider
+  claude:
+    api_key: "sk-yH4qHNYVp1kXGa8B97Ia2lysOVoyDaefq23bZOYNY21hlCin"
+    model: "claude-3-7-sonnet-20250219"  # or "claude-4-sonnet", "claude-opus-4-5-20251101"
+
+  gemini:
+    api_key: "sk-2QZ0ezYLgtNcT8aAF4enXSLYCAAiVKyM2qE5gNYJH9NRNXWA"
+    model: "gemini-2.5-flash"  # or "gemini-2.5-pro"
+
+  gpt:
+    api_key: "sk-69g5gT70VzcSbHoBBPd3PCxC1p9sx0RG3zrlayWMfZO4ltuG"
+    model: "gpt-4o"  # or "gpt-5", "o1", "o3"
+
+  # Common parameters
   temperature: 0.7
   max_tokens: 2048
-  api_key_env: "OPENAI_API_KEY"  # Read from environment variable
   chain_of_thought: true  # Enable chain-of-thought reasoning
 
 # Reinforcement Learning Configuration

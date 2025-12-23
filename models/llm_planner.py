@@ -23,18 +23,28 @@ class LLMPlanner:
             config: Configuration dict with LLM parameters
         """
         self.config = config
-        self.model_name = config.get('model_name', 'gpt-4')
         self.temperature = config.get('temperature', 0.7)
         self.max_tokens = config.get('max_tokens', 2048)
         self.chain_of_thought = config.get('chain_of_thought', True)
 
-        # Initialize OpenAI client
-        api_key = os.getenv(config.get('api_key_env', 'OPENAI_API_KEY'))
-        if api_key:
-            self.client = OpenAI(api_key=api_key)
+        # Get provider configuration
+        self.provider = config.get('provider', 'claude')
+        provider_config = config.get(self.provider, {})
+
+        self.api_key = provider_config.get('api_key', '')
+        self.model_name = provider_config.get('model', 'claude-3-7-sonnet-20250219')
+        self.base_url = config.get('base_url', 'https://tbnx.plus7.plus/v1')
+
+        # Initialize OpenAI-compatible client
+        if self.api_key:
+            self.client = OpenAI(
+                api_key=self.api_key,
+                base_url=self.base_url
+            )
             self.api_available = True
+            print(f"LLM Planner initialized with {self.provider} ({self.model_name})")
         else:
-            print("Warning: OpenAI API key not found. LLM planner will use mock mode.")
+            print(f"Warning: API key not found for {self.provider}. LLM planner will use mock mode.")
             self.client = None
             self.api_available = False
 
@@ -122,18 +132,20 @@ class LLMPlanner:
 
         if self.chain_of_thought:
             prompt_parts.append(
-                "\nPlease think step-by-step and generate a sequence of subgoals "
-                "to accomplish this task. For each subgoal, provide:\n"
-                "1. Subgoal description\n"
-                "2. Action type needed\n"
-                "3. Priority (1-10)\n"
-                "4. Your reasoning (why this subgoal is necessary)\n"
-                "\nFormat your response as a JSON array."
+                "\nThink step-by-step and generate subgoals as a JSON array."
+                "\n\nIMPORTANT: Return ONLY valid JSON. Each subgoal MUST be an object with these fields:"
+                "\n- subgoal: string (description)"
+                "\n- action_type: string (must be one of: search, click, click_description, click_features, click_reviews, click_back, add_to_cart, checkout)"
+                "\n- priority: integer (1-10)"
+                "\n- reasoning: string (why needed)"
+                "\n\nExample format:"
+                '\n[{"subgoal": "Search for product", "action_type": "search", "priority": 10, "reasoning": "Find items"}]'
+                "\n\nDo NOT return plain text. Return ONLY the JSON array."
             )
         else:
             prompt_parts.append(
-                "\nGenerate a sequence of subgoals to accomplish this task. "
-                "Format your response as a JSON array."
+                "\nGenerate subgoals as a JSON array with objects containing: subgoal, action_type, priority, reasoning fields."
+                "\nReturn ONLY valid JSON."
             )
 
         return "\n".join(prompt_parts)
@@ -155,11 +167,45 @@ Key principles:
 - Consider edge cases and potential failures
 - Provide clear reasoning for each subgoal
 
-Output format: JSON array of subgoal objects with fields:
-- "subgoal": clear description
-- "action_type": type of action (e.g., "search", "click", "add_to_cart", "checkout")
-- "priority": integer 1-10 (higher = more important)
-- "reasoning": explanation of why this subgoal is needed
+IMPORTANT: You MUST use ONLY these action types:
+- "search": Search for products (first step)
+- "click": Click on items, links, or filters
+- "click_description": View product description
+- "click_features": View product features
+- "click_reviews": View product reviews
+- "click_back": Go back to previous page
+- "add_to_cart": Add item to shopping cart
+- "checkout": Complete purchase
+
+Output format: JSON array of subgoal objects. Each object MUST have these exact fields:
+{
+  "subgoal": "clear description of what to do",
+  "action_type": "one of the action types above (REQUIRED)",
+  "priority": 10,  // integer 1-10 (higher = more important)
+  "reasoning": "explanation of why this subgoal is needed"
+}
+
+Example:
+[
+  {
+    "subgoal": "Search for red t-shirt",
+    "action_type": "search",
+    "priority": 10,
+    "reasoning": "First need to find matching products"
+  },
+  {
+    "subgoal": "Click on first search result",
+    "action_type": "click",
+    "priority": 9,
+    "reasoning": "Need to view product details"
+  },
+  {
+    "subgoal": "Add selected item to cart",
+    "action_type": "add_to_cart",
+    "priority": 8,
+    "reasoning": "Prepare for purchase"
+  }
+]
 """
 
     def _parse_llm_response(self, response_text: str) -> List[Dict[str, Any]]:
