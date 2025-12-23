@@ -1,0 +1,76 @@
+# Hierarchical RL with LLM Subgoal Planning Configuration
+
+# LLM Configuration
+llm:
+  model_name: "gpt-4"  # or "gpt-3.5-turbo"
+  temperature: 0.7
+  max_tokens: 2048
+  api_key_env: "OPENAI_API_KEY"  # Read from environment variable
+  chain_of_thought: true  # Enable chain-of-thought reasoning
+
+# Reinforcement Learning Configuration
+rl:
+  algorithm: "PPO"  # PPO, A3C, SAC
+  learning_rate: 3e-4
+  gamma: 0.99  # Discount factor
+  gae_lambda: 0.95  # GAE parameter
+  clip_range: 0.2  # PPO clip range
+  n_steps: 2048  # Steps per update
+  batch_size: 64
+  n_epochs: 10
+  max_grad_norm: 0.5
+
+# Environment Configuration
+environment:
+  type: "webshop"  # webshop, alfred
+  max_steps: 100  # Max steps per episode
+  render: false  # Whether to render
+
+  # WebShop specific configuration
+  webshop:
+    num_products: 1000
+    max_product_name_length: 50
+    search_results_limit: 10
+
+  # ALFRED specific configuration (reserved)
+  alfred:
+    scene_type: "kitchen"
+    visual_resolution: [224, 224]
+
+# Hierarchical RL Configuration
+hierarchical:
+  max_subgoals: 10  # Maximum number of subgoals
+  subgoal_timeout: 20  # Subgoal timeout steps
+  subgoal_reward_scale: 0.1  # Subgoal reward scaling
+  enable_dynamic_adjustment: true  # Dynamic subgoal adjustment
+
+# Training Configuration
+training:
+  total_timesteps: 1000000  # Total training steps
+  eval_freq: 10000  # Evaluation frequency
+  save_freq: 50000  # Model save frequency
+  log_interval: 100  # Logging interval
+  n_eval_episodes: 10  # Number of evaluation episodes
+  seed: 42
+
+# Evaluation Configuration
+evaluation:
+  num_episodes: 100
+  metrics:
+    - "success_rate"
+    - "average_reward"
+    - "average_steps"
+    - "subgoal_completion_rate"
+
+# Path Configuration
+paths:
+  data_dir: "./data"
+  model_save_dir: "./experiments/models"
+  log_dir: "./experiments/logs"
+  tensorboard_dir: "./experiments/tensorboard"
+
+# Logging Configuration
+logging:
+  use_wandb: false  # Whether to use wandb
+  wandb_project: "hierarchical_rl_llm"
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
