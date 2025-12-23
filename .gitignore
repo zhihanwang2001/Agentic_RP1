@@ -20,11 +20,10 @@ wheels/
 .installed.cfg
 *.egg
 
-# Virtual Environment
+# Virtual Environment (specific patterns to avoid matching our env/ module)
 venv/
-ENV/
-env/
 .venv
+/ENV/
 
 # IDE
 .vscode/
