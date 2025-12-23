@@ -11,7 +11,7 @@ llm:
 # Reinforcement Learning Configuration
 rl:
   algorithm: "PPO"  # PPO, A3C, SAC
-  learning_rate: 3e-4
+  learning_rate: 0.0003
   gamma: 0.99  # Discount factor
   gae_lambda: 0.95  # GAE parameter
   clip_range: 0.2  # PPO clip range
