@@ -1,0 +1,942 @@
+{
+  "experiment_id": "exp03_20251223_180824",
+  "config": {
+    "llm": {
+      "base_url": "https://tbnx.plus7.plus/v1",
+      "provider": "claude",
+      "claude": {
+        "api_key": "sk-yH4qHNYVp1kXGa8B97Ia2lysOVoyDaefq23bZOYNY21hlCin",
+        "model": "claude-3-7-sonnet-20250219"
+      },
+      "gemini": {
+        "api_key": "sk-2QZ0ezYLgtNcT8aAF4enXSLYCAAiVKyM2qE5gNYJH9NRNXWA",
+        "model": "gemini-2.5-flash"
+      },
+      "gpt": {
+        "api_key": "sk-69g5gT70VzcSbHoBBPd3PCxC1p9sx0RG3zrlayWMfZO4ltuG",
+        "model": "gpt-4o"
+      },
+      "temperature": 0.7,
+      "max_tokens": 2048,
+      "chain_of_thought": true
+    },
+    "rl": {
+      "algorithm": "PPO",
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "n_steps": 2048,
+      "batch_size": 64,
+      "n_epochs": 10,
+      "max_grad_norm": 0.5
+    },
+    "environment": {
+      "type": "webshop",
+      "max_steps": 100,
+      "render": false,
+      "webshop": {
+        "num_products": 1000,
+        "max_product_name_length": 50,
+        "search_results_limit": 10
+      },
+      "alfred": {
+        "scene_type": "kitchen",
+        "visual_resolution": [
+          224,
+          224
+        ]
+      }
+    },
+    "hierarchical": {
+      "max_subgoals": 10,
+      "subgoal_timeout": 20,
+      "subgoal_reward_scale": 0.1,
+      "enable_dynamic_adjustment": true
+    },
+    "training": {
+      "total_timesteps": 1000000,
+      "eval_freq": 10000,
+      "save_freq": 50000,
+      "log_interval": 100,
+      "n_eval_episodes": 10,
+      "seed": 42
+    },
+    "evaluation": {
+      "num_episodes": 100,
+      "metrics": [
+        "success_rate",
+        "average_reward",
+        "average_steps",
+        "subgoal_completion_rate"
+      ]
+    },
+    "paths": {
+      "data_dir": "./data",
+      "model_save_dir": "./experiments/models",
+      "log_dir": "./experiments/logs",
+      "tensorboard_dir": "./experiments/tensorboard"
+    },
+    "logging": {
+      "use_wandb": false,
+      "wandb_project": "hierarchical_rl_llm",
+      "log_level": "INFO"
+    }
+  },
+  "start_time": "2025-12-23T18:08:24.400386",
+  "episodes": [
+    {
+      "episode_id": 0,
+      "task_instruction": "I want a black leather jacket in size large with good reviews",
+      "task_attributes": {
+        "color": "black",
+        "material": "leather",
+        "size": "large",
+        "min_rating": 4.0
+      },
+      "start_time": "2025-12-23T18:08:24.400411",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 1.0
+        },
+        {
+          "step": 2,
+          "action": "click_size_small",
+          "action_id": 1,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.8164965809277261
+        },
+        {
+          "step": 3,
+          "action": "sort_rating_desc",
+          "action_id": 1,
+          "reward": -0.1,
+          "cumulative_reward": 0.4,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7071067811865476
+        },
+        {
+          "step": 4,
+          "action": "click_item_0",
+          "action_id": 1,
+          "reward": -0.1,
+          "cumulative_reward": 0.30000000000000004,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.0
+        },
+        {
+          "step": 5,
+          "action": "click_description",
+          "action_id": 10,
+          "reward": -0.1,
+          "cumulative_reward": 0.20000000000000004,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7071067811865476
+        },
+        {
+          "step": 6,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 0.7000000000000001,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 1.0
+        },
+        {
+          "step": 7,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 1.7000000000000002,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.0
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for black leather jacket",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find black leather jackets available on the site"
+        },
+        {
+          "subgoal": "Filter search results for size large",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Need to find jackets in the requested size large"
+        },
+        {
+          "subgoal": "Sort by customer ratings",
+          "action_type": "click",
+          "priority": 7,
+          "reasoning": "Need to find jackets with good reviews"
+        },
+        {
+          "subgoal": "Check reviews of promising jackets",
+          "action_type": "click_reviews",
+          "priority": 6,
+          "reasoning": "Need to verify that reviews are actually good"
+        },
+        {
+          "subgoal": "View product details",
+          "action_type": "click_description",
+          "priority": 5,
+          "reasoning": "Need to confirm product specifications"
+        },
+        {
+          "subgoal": "Add selected jacket to cart",
+          "action_type": "add_to_cart",
+          "priority": 3,
+          "reasoning": "After finding suitable jacket, need to add to cart"
+        },
+        {
+          "subgoal": "Complete purchase",
+          "action_type": "checkout",
+          "priority": 1,
+          "reasoning": "Final step to purchase the selected jacket"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_size_small",
+        "sort_rating_desc",
+        "click_item_0",
+        "click_description",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        1.0,
+        0.8164965809277261,
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        1.0,
+        0.0
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        -0.1,
+        -0.1,
+        -0.1,
+        0.5,
+        1.0
+      ],
+      "total_reward": 1.7000000000000002,
+      "success": true,
+      "total_steps": 7,
+      "llm_generation_time": 11.382345914840698,
+      "mapping_time": 11.923369884490967,
+      "effective_actions": 4,
+      "action_effectiveness": 0.5714285714285714,
+      "end_time": "2025-12-23T18:08:47.707143"
+    },
+    {
+      "episode_id": 1,
+      "task_instruction": "Find a red cotton t-shirt under $30 with at least 4-star reviews",
+      "task_attributes": {
+        "color": "red",
+        "material": "cotton",
+        "max_price": 30,
+        "min_rating": 4.0
+      },
+      "start_time": "2025-12-23T18:08:47.707205",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.4472135954999579
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for red cotton t-shirt under $30 with 4+ stars",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching all criteria: red color, cotton material, under $30 price, and 4+ star reviews"
+        }
+      ],
+      "mapped_actions": [
+        "search"
+      ],
+      "mapping_confidences": [
+        0.4472135954999579
+      ],
+      "rewards": [
+        0.2
+      ],
+      "total_reward": 0.2,
+      "success": false,
+      "total_steps": 1,
+      "llm_generation_time": 6.161957740783691,
+      "mapping_time": 0.8009660243988037,
+      "effective_actions": 1,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-23T18:08:54.670835"
+    },
+    {
+      "episode_id": 2,
+      "task_instruction": "I want a facial cleanser for sensitive skin, fragrance-free, 8oz bottle under $20",
+      "task_attributes": {
+        "skin_type": "sensitive",
+        "features": [
+          "fragrance-free"
+        ],
+        "size": "8oz",
+        "max_price": 20
+      },
+      "start_time": "2025-12-23T18:08:54.670889",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 1.0
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for facial cleanser for sensitive skin",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching the criteria of facial cleanser for sensitive skin, fragrance-free, 8oz, under $20"
+        }
+      ],
+      "mapped_actions": [
+        "search"
+      ],
+      "mapping_confidences": [
+        1.0
+      ],
+      "rewards": [
+        0.2
+      ],
+      "total_reward": 0.2,
+      "success": false,
+      "total_steps": 1,
+      "llm_generation_time": 13.318113803863525,
+      "mapping_time": 0.5958666801452637,
+      "effective_actions": 1,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-23T18:09:08.586343"
+    },
+    {
+      "episode_id": 3,
+      "task_instruction": "Find blue jeans in size 32x32, straight fit, made of denim under $60",
+      "task_attributes": {
+        "color": "blue",
+        "size": "32x32",
+        "fit": "straight",
+        "material": "denim",
+        "max_price": 60
+      },
+      "start_time": "2025-12-23T18:09:08.586472",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5773502691896258
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for blue jeans size 32x32 straight fit under $60",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find jeans matching all specified criteria: blue color, 32x32 size, straight fit, denim material, under $60"
+        }
+      ],
+      "mapped_actions": [
+        "search"
+      ],
+      "mapping_confidences": [
+        0.5773502691896258
+      ],
+      "rewards": [
+        0.2
+      ],
+      "total_reward": 0.2,
+      "success": false,
+      "total_steps": 1,
+      "llm_generation_time": 8.398500919342041,
+      "mapping_time": 0.6112072467803955,
+      "effective_actions": 1,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-23T18:09:17.597027"
+    },
+    {
+      "episode_id": 4,
+      "task_instruction": "I want a gaming mouse with RGB lighting and at least 16000 DPI, budget $80",
+      "task_attributes": {
+        "type": "gaming",
+        "features": [
+          "RGB lighting"
+        ],
+        "min_dpi": 16000,
+        "max_price": 80
+      },
+      "start_time": "2025-12-23T18:09:17.597087",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 1.0
+        },
+        {
+          "step": 2,
+          "action": "click_item_0",
+          "action_id": 1,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.4082482904638631
+        },
+        {
+          "step": 3,
+          "action": "click_features",
+          "action_id": 11,
+          "reward": -0.1,
+          "cumulative_reward": 0.4,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7071067811865476
+        },
+        {
+          "step": 4,
+          "action": "click_reviews",
+          "action_id": 12,
+          "reward": -0.1,
+          "cumulative_reward": 0.30000000000000004,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.8164965809277261
+        },
+        {
+          "step": 5,
+          "action": "back",
+          "action_id": 52,
+          "reward": 0.0,
+          "cumulative_reward": 0.30000000000000004,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.0
+        },
+        {
+          "step": 6,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": -0.1,
+          "cumulative_reward": 0.20000000000000004,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.0
+        },
+        {
+          "step": 7,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": -0.5,
+          "cumulative_reward": -0.29999999999999993,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.0
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for gaming mouse with RGB lighting and 16000+ DPI under $80",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find gaming mice that match all requirements: RGB lighting, 16000+ DPI, and under $80 budget"
+        },
+        {
+          "subgoal": "Review search results to identify suitable options",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine products that meet the specifications"
+        },
+        {
+          "subgoal": "Check detailed specifications of promising mice",
+          "action_type": "click_features",
+          "priority": 8,
+          "reasoning": "Verify DPI capabilities and RGB lighting features"
+        },
+        {
+          "subgoal": "Read reviews of potential options",
+          "action_type": "click_reviews",
+          "priority": 7,
+          "reasoning": "Assess quality and user satisfaction"
+        },
+        {
+          "subgoal": "Compare multiple options that meet requirements",
+          "action_type": "click_back",
+          "priority": 6,
+          "reasoning": "Need to evaluate multiple products before making final decision"
+        },
+        {
+          "subgoal": "Select best mouse that meets all criteria",
+          "action_type": "add_to_cart",
+          "priority": 5,
+          "reasoning": "Choose optimal product that has RGB lighting, 16000+ DPI, and costs under $80"
+        },
+        {
+          "subgoal": "Complete purchase",
+          "action_type": "checkout",
+          "priority": 4,
+          "reasoning": "Finalize transaction after finding suitable gaming mouse"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_0",
+        "click_features",
+        "click_reviews",
+        "back",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        1.0,
+        0.4082482904638631,
+        0.7071067811865476,
+        0.8164965809277261,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        -0.1,
+        -0.1,
+        0.0,
+        -0.1,
+        -0.5
+      ],
+      "total_reward": -0.29999999999999993,
+      "success": false,
+      "total_steps": 7,
+      "llm_generation_time": 12.591572999954224,
+      "mapping_time": 7.349162817001343,
+      "effective_actions": 2,
+      "action_effectiveness": 0.2857142857142857,
+      "end_time": "2025-12-23T18:09:37.538441"
+    },
+    {
+      "episode_id": 5,
+      "task_instruction": "I need resistance bands set with 5 different levels, includes door anchor under $30",
+      "task_attributes": {
+        "type": "set",
+        "levels": 5,
+        "features": [
+          "door anchor"
+        ],
+        "max_price": 30
+      },
+      "start_time": "2025-12-23T18:09:37.538472",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 1.0
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for resistance bands set with 5 levels and door anchor",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find resistance band sets that match the specific requirements of having 5 different levels, a door anchor, and being under $30"
+        }
+      ],
+      "mapped_actions": [
+        "search"
+      ],
+      "mapping_confidences": [
+        1.0
+      ],
+      "rewards": [
+        0.2
+      ],
+      "total_reward": 0.2,
+      "success": false,
+      "total_steps": 1,
+      "llm_generation_time": 6.206248998641968,
+      "mapping_time": 0.6063752174377441,
+      "effective_actions": 1,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-23T18:09:44.351860"
+    },
+    {
+      "episode_id": 6,
+      "task_instruction": "Find running shoes for men, size 10, with cushioning support under $100",
+      "task_attributes": {
+        "type": "running",
+        "gender": "men",
+        "size": 10,
+        "features": [
+          "cushioning"
+        ],
+        "max_price": 100
+      },
+      "start_time": "2025-12-23T18:09:44.351929",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.7071067811865476
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for men's running shoes with size 10 and cushioning under $100",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching all criteria: men's running shoes, size 10, cushioning support, under $100"
+        }
+      ],
+      "mapped_actions": [
+        "search"
+      ],
+      "mapping_confidences": [
+        0.7071067811865476
+      ],
+      "rewards": [
+        0.2
+      ],
+      "total_reward": 0.2,
+      "success": false,
+      "total_steps": 1,
+      "llm_generation_time": 6.45398211479187,
+      "mapping_time": 0.6227009296417236,
+      "effective_actions": 1,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-23T18:09:51.429389"
+    },
+    {
+      "episode_id": 7,
+      "task_instruction": "I need a bathrobe in size large, cotton material, soft and absorbent, under $50",
+      "task_attributes": {
+        "size": "large",
+        "material": "cotton",
+        "features": [
+          "soft",
+          "absorbent"
+        ],
+        "max_price": 50
+      },
+      "start_time": "2025-12-23T18:09:51.429432",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5773502691896258
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for bathrobes with required specifications",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find bathrobes that match size large, cotton material, and under $50 price point"
+        }
+      ],
+      "mapped_actions": [
+        "search"
+      ],
+      "mapping_confidences": [
+        0.5773502691896258
+      ],
+      "rewards": [
+        0.2
+      ],
+      "total_reward": 0.2,
+      "success": false,
+      "total_steps": 1,
+      "llm_generation_time": 6.49402117729187,
+      "mapping_time": 0.6412420272827148,
+      "effective_actions": 1,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-23T18:09:58.565779"
+    },
+    {
+      "episode_id": 8,
+      "task_instruction": "I need a travel pillow with memory foam, neck support, machine washable under $25",
+      "task_attributes": {
+        "material": "memory foam",
+        "features": [
+          "neck support",
+          "machine washable"
+        ],
+        "max_price": 25
+      },
+      "start_time": "2025-12-23T18:09:58.565849",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 1.0
+        },
+        {
+          "step": 2,
+          "action": "click_item_0",
+          "action_id": 1,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.0
+        },
+        {
+          "step": 3,
+          "action": "click_description",
+          "action_id": 10,
+          "reward": -0.1,
+          "cumulative_reward": 0.4,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.0
+        },
+        {
+          "step": 4,
+          "action": "click_reviews",
+          "action_id": 12,
+          "reward": -0.1,
+          "cumulative_reward": 0.30000000000000004,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.8164965809277261
+        },
+        {
+          "step": 5,
+          "action": "click_description",
+          "action_id": 10,
+          "reward": -0.1,
+          "cumulative_reward": 0.20000000000000004,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.0
+        },
+        {
+          "step": 6,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 0.7000000000000001,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 1.0
+        },
+        {
+          "step": 7,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 1.7000000000000002,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.0
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for travel pillows with memory foam",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find travel pillows matching the requirements of memory foam, neck support, machine washable, and under $25"
+        },
+        {
+          "subgoal": "Check product descriptions for neck support feature",
+          "action_type": "click_description",
+          "priority": 8,
+          "reasoning": "Verify products provide proper neck support as required"
+        },
+        {
+          "subgoal": "Verify machine washable feature",
+          "action_type": "click_features",
+          "priority": 7,
+          "reasoning": "Confirm products are machine washable as specified"
+        },
+        {
+          "subgoal": "Read reviews for comfort and quality",
+          "action_type": "click_reviews",
+          "priority": 6,
+          "reasoning": "Ensure products are comfortable and durable based on user experiences"
+        },
+        {
+          "subgoal": "Select best product under $25",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Choose the product that best meets all requirements within budget"
+        },
+        {
+          "subgoal": "Add selected product to cart",
+          "action_type": "add_to_cart",
+          "priority": 5,
+          "reasoning": "Proceed with purchase of the selected travel pillow"
+        },
+        {
+          "subgoal": "Complete purchase",
+          "action_type": "checkout",
+          "priority": 4,
+          "reasoning": "Finalize the transaction to acquire the travel pillow"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_0",
+        "click_description",
+        "click_reviews",
+        "click_description",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        1.0,
+        0.0,
+        0.0,
+        0.8164965809277261,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        -0.1,
+        -0.1,
+        -0.1,
+        0.5,
+        1.0
+      ],
+      "total_reward": 1.7000000000000002,
+      "success": true,
+      "total_steps": 7,
+      "llm_generation_time": 13.620166063308716,
+      "mapping_time": 8.678201913833618,
+      "effective_actions": 4,
+      "action_effectiveness": 0.5714285714285714,
+      "end_time": "2025-12-23T18:10:20.865128"
+    },
+    {
+      "episode_id": 9,
+      "task_instruction": "I need sunglasses with UV400 protection, polarized lenses, metal frame under $50",
+      "task_attributes": {
+        "features": [
+          "UV400 protection",
+          "polarized"
+        ],
+        "frame_material": "metal",
+        "max_price": 50
+      },
+      "start_time": "2025-12-23T18:10:20.865192",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 1.0
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for UV400 polarized sunglasses with metal frame under $50",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find sunglasses matching all specified requirements: UV400 protection, polarized lenses, metal frame, and under $50"
+        }
+      ],
+      "mapped_actions": [
+        "search"
+      ],
+      "mapping_confidences": [
+        1.0
+      ],
+      "rewards": [
+        0.2
+      ],
+      "total_reward": 0.2,
+      "success": false,
+      "total_steps": 1,
+      "llm_generation_time": 7.078742027282715,
+      "mapping_time": 0.5727951526641846,
+      "effective_actions": 1,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-23T18:10:28.517359"
+    }
+  ],
+  "end_time": "2025-12-23T18:10:28.517403",
+  "statistics": {
+    "total_episodes": 10,
+    "successful_episodes": 2,
+    "success_rate": 0.2,
+    "avg_steps": 2.8,
+    "avg_reward": 0.45000000000000007,
+    "avg_llm_subgoals": 2.8,
+    "avg_mapped_actions": 2.8,
+    "avg_llm_time": 9.170565176010133,
+    "avg_mapping_time": 3.240188789367676,
+    "avg_mapping_confidence": 0.6734600683180998,
+    "avg_action_effectiveness": 0.8428571428571429
+  }
+}

@@ -112,12 +112,15 @@ class TextEncoder(nn.Module):
         """Text encoding forward pass"""
         tokens = self.tokenize(text)
 
+        # Get device from embedding layer
+        device = self.embedding.weight.device
+
         if len(tokens) == 0:
             # Return zero vector for empty text
-            return torch.zeros(1, self.fc.out_features)
+            return torch.zeros(1, self.fc.out_features, device=device)
 
-        # Convert to tensor
-        token_tensor = torch.tensor(tokens, dtype=torch.long)
+        # Convert to tensor on correct device
+        token_tensor = torch.tensor(tokens, dtype=torch.long, device=device)
 
         # Embedding
         embedded = self.embedding(token_tensor)

@@ -23,17 +23,20 @@ class LLMPlanner:
             config: Configuration dict with LLM parameters
         """
         self.config = config
-        self.temperature = config.get('temperature', 0.7)
-        self.max_tokens = config.get('max_tokens', 2048)
-        self.chain_of_thought = config.get('chain_of_thought', True)
+
+        # Get LLM configuration
+        llm_config = config.get('llm', {})
+        self.temperature = llm_config.get('temperature', 0.7)
+        self.max_tokens = llm_config.get('max_tokens', 2048)
+        self.chain_of_thought = llm_config.get('chain_of_thought', True)
 
         # Get provider configuration
-        self.provider = config.get('provider', 'claude')
-        provider_config = config.get(self.provider, {})
+        self.provider = llm_config.get('provider', 'claude')
+        provider_config = llm_config.get(self.provider, {})
 
         self.api_key = provider_config.get('api_key', '')
         self.model_name = provider_config.get('model', 'claude-3-7-sonnet-20250219')
-        self.base_url = config.get('base_url', 'https://tbnx.plus7.plus/v1')
+        self.base_url = llm_config.get('base_url', 'https://tbnx.plus7.plus/v1')
 
         # Initialize OpenAI-compatible client
         if self.api_key:
@@ -135,7 +138,12 @@ class LLMPlanner:
                 "\nThink step-by-step and generate subgoals as a JSON array."
                 "\n\nIMPORTANT: Return ONLY valid JSON. Each subgoal MUST be an object with these fields:"
                 "\n- subgoal: string (description)"
-                "\n- action_type: string (must be one of: search, click, click_description, click_features, click_reviews, click_back, add_to_cart, checkout)"
+                "\n- action_type: string (MUST be one of: search, click, add_to_cart, checkout, back)"
+                "\n  * search: search for products"
+                "\n  * click: click on a product from search results"
+                "\n  * add_to_cart: add current product to cart"
+                "\n  * checkout: complete the purchase"
+                "\n  * back: go back to previous page"
                 "\n- priority: integer (1-10)"
                 "\n- reasoning: string (why needed)"
                 "\n\nExample format:"
@@ -151,21 +159,22 @@ class LLMPlanner:
         return "\n".join(prompt_parts)
 
     def _get_system_prompt(self) -> str:
-        """Get system prompt"""
+        """Get system prompt (optimized with Few-shot examples for improved consistency)"""
         return """You are an intelligent task planner for an AI agent navigating a web shopping environment.
 
-Your role is to:
-1. Analyze the given task instruction
-2. Understand the current environment state
-3. Generate a sequence of actionable subgoals that will lead to task completion
-4. Consider the available actions when planning
+CHAIN-OF-THOUGHT PLANNING (对齐README.md § 2.2):
+Before generating subgoals, think step-by-step:
+1. What is the final goal? (e.g., "buy a red t-shirt under $30 with good reviews")
+2. What constraints exist? (price, attributes, ratings)
+3. What are the necessary stages? (search → filter → examine → verify → purchase)
+4. What could go wrong? (no results, wrong item, out of stock)
 
 Key principles:
-- Break down complex tasks into simple, executable subgoals
-- Ensure subgoals are ordered logically
-- Each subgoal should be specific and actionable
-- Consider edge cases and potential failures
-- Provide clear reasoning for each subgoal
+- ALWAYS break down tasks into 5-8 executable subgoals (NEVER just 1-2!)
+- Even simple tasks need multiple verification and purchase steps
+- Ensure subgoals form a COMPLETE plan: search → select → verify → add to cart → checkout
+- Each subgoal should be specific, actionable, and verifiable
+- Use Chain-of-Thought: explain WHY each subgoal is necessary
 
 IMPORTANT: You MUST use ONLY these action types:
 - "search": Search for products (first step)
@@ -177,7 +186,7 @@ IMPORTANT: You MUST use ONLY these action types:
 - "add_to_cart": Add item to shopping cart
 - "checkout": Complete purchase
 
-Output format: JSON array of subgoal objects. Each object MUST have these exact fields:
+Output format: JSON array with EXACTLY 5-8 subgoal objects. Each object MUST have these exact fields:
 {
   "subgoal": "clear description of what to do",
   "action_type": "one of the action types above (REQUIRED)",
@@ -185,27 +194,157 @@ Output format: JSON array of subgoal objects. Each object MUST have these exact 
   "reasoning": "explanation of why this subgoal is needed"
 }
 
-Example:
+FEW-SHOT EXAMPLES (FOLLOW THIS PATTERN):
+
+Example 1 - Simple task:
+Task: "Find a red cotton t-shirt under $30 with at least 4-star reviews"
+Output (6 subgoals):
 [
   {
-    "subgoal": "Search for red t-shirt",
+    "subgoal": "Search for red cotton t-shirt",
     "action_type": "search",
     "priority": 10,
-    "reasoning": "First need to find matching products"
+    "reasoning": "Need to find products matching the color and material"
   },
   {
-    "subgoal": "Click on first search result",
+    "subgoal": "Filter results by price under $30",
     "action_type": "click",
     "priority": 9,
-    "reasoning": "Need to view product details"
+    "reasoning": "Narrow down options to budget-friendly items"
   },
   {
-    "subgoal": "Add selected item to cart",
-    "action_type": "add_to_cart",
+    "subgoal": "Select a product with good ratings",
+    "action_type": "click",
     "priority": 8,
-    "reasoning": "Prepare for purchase"
+    "reasoning": "Choose a product that meets the 4-star requirement"
+  },
+  {
+    "subgoal": "Check product reviews to verify quality",
+    "action_type": "click_reviews",
+    "priority": 7,
+    "reasoning": "Confirm the product actually has good reviews"
+  },
+  {
+    "subgoal": "Add selected t-shirt to cart",
+    "action_type": "add_to_cart",
+    "priority": 6,
+    "reasoning": "Prepare the item for purchase"
+  },
+  {
+    "subgoal": "Complete checkout to finalize purchase",
+    "action_type": "checkout",
+    "priority": 5,
+    "reasoning": "Complete the transaction"
   }
 ]
+
+Example 2 - Medium complexity task:
+Task: "Find blue jeans in size 32x32, straight fit, made of denim under $60"
+Output (7 subgoals):
+[
+  {
+    "subgoal": "Search for blue jeans",
+    "action_type": "search",
+    "priority": 10,
+    "reasoning": "Initial search to find jeans products"
+  },
+  {
+    "subgoal": "Filter by size 32x32",
+    "action_type": "click",
+    "priority": 9,
+    "reasoning": "Narrow down to the requested size"
+  },
+  {
+    "subgoal": "Filter by straight fit style",
+    "action_type": "click",
+    "priority": 8,
+    "reasoning": "Ensure the fit matches requirements"
+  },
+  {
+    "subgoal": "Select a product under $60",
+    "action_type": "click",
+    "priority": 7,
+    "reasoning": "Choose a product within budget"
+  },
+  {
+    "subgoal": "View product description to verify denim material",
+    "action_type": "click_description",
+    "priority": 6,
+    "reasoning": "Confirm the material is denim as required"
+  },
+  {
+    "subgoal": "Add jeans to shopping cart",
+    "action_type": "add_to_cart",
+    "priority": 5,
+    "reasoning": "Prepare for purchase"
+  },
+  {
+    "subgoal": "Proceed to checkout",
+    "action_type": "checkout",
+    "priority": 4,
+    "reasoning": "Finalize the purchase"
+  }
+]
+
+Example 3 - Complex task:
+Task: "I want a facial cleanser for sensitive skin, fragrance-free, 8oz bottle under $20"
+Output (8 subgoals):
+[
+  {
+    "subgoal": "Search for facial cleanser for sensitive skin",
+    "action_type": "search",
+    "priority": 10,
+    "reasoning": "Find products in the facial cleanser category for sensitive skin"
+  },
+  {
+    "subgoal": "Filter results for fragrance-free options",
+    "action_type": "click",
+    "priority": 9,
+    "reasoning": "Fragrance-free is critical for sensitive skin"
+  },
+  {
+    "subgoal": "Filter by price under $20",
+    "action_type": "click",
+    "priority": 8,
+    "reasoning": "Stay within budget constraint"
+  },
+  {
+    "subgoal": "Select a product that appears to meet criteria",
+    "action_type": "click",
+    "priority": 7,
+    "reasoning": "Choose a promising candidate"
+  },
+  {
+    "subgoal": "Check product features to verify 8oz size",
+    "action_type": "click_features",
+    "priority": 6,
+    "reasoning": "Confirm the bottle size matches requirement"
+  },
+  {
+    "subgoal": "Read product description to ensure fragrance-free",
+    "action_type": "click_description",
+    "priority": 5,
+    "reasoning": "Double-check fragrance-free claim"
+  },
+  {
+    "subgoal": "Add cleanser to cart",
+    "action_type": "add_to_cart",
+    "priority": 4,
+    "reasoning": "Prepare for checkout"
+  },
+  {
+    "subgoal": "Complete checkout process",
+    "action_type": "checkout",
+    "priority": 3,
+    "reasoning": "Finalize purchase"
+  }
+]
+
+CRITICAL REMINDER:
+- ALWAYS generate 5-8 subgoals, NEVER just 1-2
+- ALWAYS include the final checkout step
+- ALWAYS include verification steps (check description/features/reviews)
+- Follow the pattern shown in examples above
 """
 
     def _parse_llm_response(self, response_text: str) -> List[Dict[str, Any]]:
@@ -341,6 +480,150 @@ Provide updated subgoals as a JSON array."""
         except Exception as e:
             print(f"Error adjusting subgoals: {e}")
             return current_subgoals[1:]  # Fallback: remove first subgoal
+
+    def replan(
+        self,
+        original_goal: str,
+        completed_subgoals: List[Dict[str, Any]],
+        failed_subgoal: Dict[str, Any],
+        current_state: str,
+        failure_reason: str = ""
+    ) -> List[Dict[str, Any]]:
+        """
+        🎯 CORE INNOVATION #1: Dynamic Replanning
+
+        When a subgoal fails, generate NEW subgoals based on:
+        - Original task goal
+        - What has been completed
+        - What failed and why
+        - Current environment state
+
+        This is the KEY difference from Exp#6 (static planning).
+
+        Args:
+            original_goal: The original task instruction
+            completed_subgoals: List of successfully completed subgoals
+            failed_subgoal: The subgoal that just failed
+            current_state: Current environment observation
+            failure_reason: Why the subgoal failed
+
+        Returns:
+            New list of subgoals to achieve the original goal
+        """
+        if not self.api_available:
+            print("Warning: Replanning requires LLM API. Using fallback.")
+            return self._fallback_replan(original_goal, completed_subgoals)
+
+        try:
+            # Construct replan prompt
+            completed_str = "\n".join([
+                f"{i+1}. {sg.get('subgoal', 'N/A')} ({sg.get('action_type', 'N/A')}) - ✓ COMPLETED"
+                for i, sg in enumerate(completed_subgoals)
+            ])
+
+            failed_str = f"{failed_subgoal.get('subgoal', 'N/A')} ({failed_subgoal.get('action_type', 'N/A')}) - ✗ FAILED"
+            if failure_reason:
+                failed_str += f"\nReason: {failure_reason}"
+
+            prompt = f"""DYNAMIC REPLANNING TASK
+
+Original Goal: {original_goal}
+
+Execution History:
+{completed_str if completed_str else "(No subgoals completed yet)"}
+
+Failed Subgoal:
+{failed_str}
+
+Current State:
+{current_state}
+
+TASK: Generate NEW subgoals to achieve the original goal, considering:
+1. What has already been completed
+2. Why the last subgoal failed
+3. The current environment state
+4. Alternative approaches to achieve the goal
+
+Generate 3-6 NEW subgoals as a JSON array, starting from the current state.
+Each subgoal should include:
+- "subgoal": clear description
+- "action_type": MUST be one of [search, click, add_to_cart, checkout, back]
+  * search: search for products
+  * click: click on a product from search results
+  * add_to_cart: add current product to cart
+  * checkout: complete the purchase
+  * back: go back to previous page
+- "priority": 1-5
+- "reasoning": why this subgoal helps recover from failure
+
+CRITICAL:
+- DO NOT repeat failed actions
+- Consider alternative products if the current one doesn't match
+- ALWAYS end with checkout if task requires purchase
+- Be adaptive based on current state
+
+Return ONLY the JSON array."""
+
+            response = self.client.chat.completions.create(
+                model=self.model_name,
+                messages=[
+                    {"role": "system", "content": self._get_system_prompt()},
+                    {"role": "user", "content": prompt}
+                ],
+                temperature=self.temperature,
+                max_tokens=self.max_tokens
+            )
+
+            new_subgoals = self._parse_llm_response(
+                response.choices[0].message.content
+            )
+
+            print(f"✓ Replanned: Generated {len(new_subgoals)} new subgoals")
+            return new_subgoals
+
+        except Exception as e:
+            print(f"Error during replanning: {e}")
+            return self._fallback_replan(original_goal, completed_subgoals)
+
+    def _fallback_replan(
+        self,
+        original_goal: str,
+        completed_subgoals: List[Dict[str, Any]]
+    ) -> List[Dict[str, Any]]:
+        """
+        Fallback replanning when LLM is not available
+
+        Simple strategy:
+        1. Try alternative product (click_item_1 instead of click_item_0)
+        2. Add checkout if not completed
+        """
+        fallback_subgoals = [
+            {
+                "subgoal": "Try alternative product",
+                "action_type": "click",
+                "priority": 3,
+                "reasoning": "Previous product may not match, try next option"
+            },
+            {
+                "subgoal": "Check product details",
+                "action_type": "click_description",
+                "priority": 2,
+                "reasoning": "Verify product matches requirements"
+            },
+            {
+                "subgoal": "Add to cart",
+                "action_type": "add_to_cart",
+                "priority": 1,
+                "reasoning": "Add selected product to cart"
+            },
+            {
+                "subgoal": "Complete purchase",
+                "action_type": "checkout",
+                "priority": 1,
+                "reasoning": "Finalize the purchase"
+            }
+        ]
+        return fallback_subgoals
 
     def reset(self):
         """Reset planner state"""

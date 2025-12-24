@@ -1,0 +1,4281 @@
+{
+  "experiment_id": "exp05_20251223_183742",
+  "config": {
+    "llm": {
+      "base_url": "https://tbnx.plus7.plus/v1",
+      "provider": "claude",
+      "claude": {
+        "api_key": "sk-yH4qHNYVp1kXGa8B97Ia2lysOVoyDaefq23bZOYNY21hlCin",
+        "model": "claude-3-7-sonnet-20250219"
+      },
+      "gemini": {
+        "api_key": "sk-2QZ0ezYLgtNcT8aAF4enXSLYCAAiVKyM2qE5gNYJH9NRNXWA",
+        "model": "gemini-2.5-flash"
+      },
+      "gpt": {
+        "api_key": "sk-69g5gT70VzcSbHoBBPd3PCxC1p9sx0RG3zrlayWMfZO4ltuG",
+        "model": "gpt-4o"
+      },
+      "temperature": 0.7,
+      "max_tokens": 2048,
+      "chain_of_thought": true
+    },
+    "rl": {
+      "algorithm": "PPO",
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "n_steps": 2048,
+      "batch_size": 64,
+      "n_epochs": 10,
+      "max_grad_norm": 0.5
+    },
+    "rl_executor": {
+      "state_dim": 256,
+      "hidden_dim": 256,
+      "action_dim": 50,
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "value_coef": 0.5,
+      "entropy_coef": 0.01,
+      "n_epochs": 10,
+      "batch_size": 64,
+      "buffer_capacity": 10000
+    },
+    "environment": {
+      "type": "webshop",
+      "max_steps": 100,
+      "render": false,
+      "webshop": {
+        "num_products": 1000,
+        "max_product_name_length": 50,
+        "search_results_limit": 10
+      },
+      "alfred": {
+        "scene_type": "kitchen",
+        "visual_resolution": [
+          224,
+          224
+        ]
+      }
+    },
+    "hierarchical": {
+      "max_subgoals": 10,
+      "subgoal_timeout": 20,
+      "subgoal_reward_scale": 0.1,
+      "enable_dynamic_adjustment": true
+    },
+    "training": {
+      "total_timesteps": 1000000,
+      "eval_freq": 10000,
+      "save_freq": 50000,
+      "log_interval": 100,
+      "n_eval_episodes": 10,
+      "seed": 42
+    },
+    "evaluation": {
+      "num_episodes": 100,
+      "metrics": [
+        "success_rate",
+        "average_reward",
+        "average_steps",
+        "subgoal_completion_rate"
+      ]
+    },
+    "paths": {
+      "data_dir": "./data",
+      "model_save_dir": "./experiments/models",
+      "log_dir": "./experiments/logs",
+      "tensorboard_dir": "./experiments/tensorboard"
+    },
+    "logging": {
+      "use_wandb": false,
+      "wandb_project": "hierarchical_rl_llm",
+      "log_level": "INFO"
+    }
+  },
+  "start_time": "2025-12-23T18:37:42.964306",
+  "training_episodes": [
+    {
+      "episode_id": 0,
+      "task_instruction": "I want a black leather jacket in size large with good reviews",
+      "start_time": "2025-12-23T18:37:42.964324",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 42,
+          "action_name": "click_item_41",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 20,
+          "action_name": "click_item_19",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 32,
+          "action_name": "click_item_31",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 46,
+          "action_name": "click_item_45",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 5,
+          "action_name": "click_item_4",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 1,
+          "action": 45,
+          "action_name": "click_item_44",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 1,
+          "action": 25,
+          "action_name": "click_item_24",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 1,
+          "action": 0,
+          "action_name": "search",
+          "reward": 0.2,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 1,
+          "action": 48,
+          "action_name": "click_item_47",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 10,
+          "subgoal_idx": 1,
+          "action": 33,
+          "action_name": "click_item_32",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 11,
+          "subgoal_idx": 2,
+          "action": 5,
+          "action_name": "click_item_4",
+          "reward": 0.3,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 12,
+          "subgoal_idx": 2,
+          "action": 2,
+          "action_name": "click_item_1",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 13,
+          "subgoal_idx": 2,
+          "action": 26,
+          "action_name": "click_item_25",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 14,
+          "subgoal_idx": 2,
+          "action": 39,
+          "action_name": "click_item_38",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 15,
+          "subgoal_idx": 2,
+          "action": 22,
+          "action_name": "click_item_21",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 16,
+          "subgoal_idx": 3,
+          "action": 22,
+          "action_name": "click_item_21",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 17,
+          "subgoal_idx": 3,
+          "action": 48,
+          "action_name": "click_item_47",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 18,
+          "subgoal_idx": 3,
+          "action": 5,
+          "action_name": "click_item_4",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 19,
+          "subgoal_idx": 3,
+          "action": 12,
+          "action_name": "click_item_11",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 20,
+          "subgoal_idx": 3,
+          "action": 46,
+          "action_name": "click_item_45",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 21,
+          "subgoal_idx": 4,
+          "action": 23,
+          "action_name": "click_item_22",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 22,
+          "subgoal_idx": 4,
+          "action": 44,
+          "action_name": "click_item_43",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 23,
+          "subgoal_idx": 4,
+          "action": 42,
+          "action_name": "click_item_41",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 24,
+          "subgoal_idx": 4,
+          "action": 36,
+          "action_name": "click_item_35",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 25,
+          "subgoal_idx": 4,
+          "action": 41,
+          "action_name": "click_item_40",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 26,
+          "subgoal_idx": 5,
+          "action": 48,
+          "action_name": "click_item_47",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 27,
+          "subgoal_idx": 5,
+          "action": 4,
+          "action_name": "click_item_3",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 28,
+          "subgoal_idx": 5,
+          "action": 46,
+          "action_name": "click_item_45",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 29,
+          "subgoal_idx": 5,
+          "action": 3,
+          "action_name": "click_item_2",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 30,
+          "subgoal_idx": 5,
+          "action": 5,
+          "action_name": "click_item_4",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -2.3000000000000007,
+      "success": false,
+      "total_steps": 30,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for black leather jacket",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find black leather jackets that match the user's requirements"
+        },
+        {
+          "subgoal": "Filter results for size large",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "User specifically requested size large"
+        },
+        {
+          "subgoal": "Sort by customer ratings",
+          "action_type": "click",
+          "priority": 7,
+          "reasoning": "User wants jackets with good reviews"
+        },
+        {
+          "subgoal": "Examine product details",
+          "action_type": "click_description",
+          "priority": 6,
+          "reasoning": "Need to verify the jacket is black leather and available in large"
+        },
+        {
+          "subgoal": "Check customer reviews",
+          "action_type": "click_reviews",
+          "priority": 9,
+          "reasoning": "User specifically wants a jacket with good reviews"
+        },
+        {
+          "subgoal": "Add selected jacket to cart",
+          "action_type": "add_to_cart",
+          "priority": 5,
+          "reasoning": "After finding suitable jacket, add to cart for purchase"
+        }
+      ],
+      "llm_generation_time": 14.926769733428955,
+      "end_time": "2025-12-23T18:37:57.907158"
+    },
+    {
+      "episode_id": 1,
+      "task_instruction": "Find a red cotton t-shirt under $30 with at least 4-star reviews",
+      "start_time": "2025-12-23T18:37:57.907217",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 43,
+          "action_name": "click_item_42",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 27,
+          "action_name": "click_item_26",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 7,
+          "action_name": "click_item_6",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 9,
+          "action_name": "click_item_8",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 37,
+          "action_name": "click_item_36",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.5,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for red cotton t-shirt under $30 with good reviews",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching all criteria: red color, cotton material, under $30 price, and 4+ star reviews"
+        }
+      ],
+      "llm_generation_time": 9.348194122314453,
+      "end_time": "2025-12-23T18:38:07.261877"
+    },
+    {
+      "episode_id": 2,
+      "task_instruction": "I want a facial cleanser for sensitive skin, fragrance-free, 8oz bottle under $20",
+      "start_time": "2025-12-23T18:38:07.261968",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 27,
+          "action_name": "click_item_26",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 5,
+          "action_name": "click_item_4",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 2,
+          "action_name": "click_item_1",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 8,
+          "action_name": "click_item_7",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 9,
+          "action_name": "click_item_8",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 1,
+          "action": 3,
+          "action_name": "click_item_2",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 1,
+          "action": 8,
+          "action_name": "click_item_7",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 1,
+          "action": 6,
+          "action_name": "click_item_5",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 1,
+          "action": 0,
+          "action_name": "search",
+          "reward": 0.2,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 10,
+          "subgoal_idx": 1,
+          "action": 0,
+          "action_name": "search",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 11,
+          "subgoal_idx": 2,
+          "action": 15,
+          "action_name": "click_item_14",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 12,
+          "subgoal_idx": 2,
+          "action": 32,
+          "action_name": "click_item_31",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 13,
+          "subgoal_idx": 2,
+          "action": 12,
+          "action_name": "click_item_11",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 14,
+          "subgoal_idx": 2,
+          "action": 35,
+          "action_name": "click_item_34",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 15,
+          "subgoal_idx": 2,
+          "action": 13,
+          "action_name": "click_item_12",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 16,
+          "subgoal_idx": 3,
+          "action": 4,
+          "action_name": "click_item_3",
+          "reward": 0.3,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 17,
+          "subgoal_idx": 3,
+          "action": 37,
+          "action_name": "click_item_36",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 18,
+          "subgoal_idx": 3,
+          "action": 41,
+          "action_name": "click_item_40",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 19,
+          "subgoal_idx": 3,
+          "action": 34,
+          "action_name": "click_item_33",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 20,
+          "subgoal_idx": 3,
+          "action": 46,
+          "action_name": "click_item_45",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 21,
+          "subgoal_idx": 4,
+          "action": 3,
+          "action_name": "click_item_2",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 22,
+          "subgoal_idx": 4,
+          "action": 40,
+          "action_name": "click_item_39",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 23,
+          "subgoal_idx": 4,
+          "action": 48,
+          "action_name": "click_item_47",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 24,
+          "subgoal_idx": 4,
+          "action": 0,
+          "action_name": "search",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 25,
+          "subgoal_idx": 4,
+          "action": 27,
+          "action_name": "click_item_26",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 26,
+          "subgoal_idx": 5,
+          "action": 34,
+          "action_name": "click_item_33",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 27,
+          "subgoal_idx": 5,
+          "action": 41,
+          "action_name": "click_item_40",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 28,
+          "subgoal_idx": 5,
+          "action": 4,
+          "action_name": "click_item_3",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 29,
+          "subgoal_idx": 5,
+          "action": 19,
+          "action_name": "click_item_18",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 30,
+          "subgoal_idx": 5,
+          "action": 45,
+          "action_name": "click_item_44",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 31,
+          "subgoal_idx": 6,
+          "action": 1,
+          "action_name": "click_item_0",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 32,
+          "subgoal_idx": 6,
+          "action": 22,
+          "action_name": "click_item_21",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 33,
+          "subgoal_idx": 6,
+          "action": 7,
+          "action_name": "click_item_6",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 34,
+          "subgoal_idx": 6,
+          "action": 19,
+          "action_name": "click_item_18",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 35,
+          "subgoal_idx": 6,
+          "action": 22,
+          "action_name": "click_item_21",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -2.800000000000001,
+      "success": false,
+      "total_steps": 35,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for facial cleanser for sensitive skin",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching the core requirement of facial cleanser for sensitive skin"
+        },
+        {
+          "subgoal": "Filter results for fragrance-free options",
+          "action_type": "search",
+          "priority": 9,
+          "reasoning": "Fragrance-free is a specific requirement that needs to be included in search criteria"
+        },
+        {
+          "subgoal": "Check product sizes for 8oz options",
+          "action_type": "click_description",
+          "priority": 8,
+          "reasoning": "Need to verify product size matches the 8oz requirement"
+        },
+        {
+          "subgoal": "Compare prices to find options under $20",
+          "action_type": "click_description",
+          "priority": 7,
+          "reasoning": "Need to ensure price meets the budget constraint of under $20"
+        },
+        {
+          "subgoal": "Read product descriptions for sensitive skin claims",
+          "action_type": "click_description",
+          "priority": 6,
+          "reasoning": "Verify products are specifically formulated for sensitive skin"
+        },
+        {
+          "subgoal": "Check product reviews for sensitive skin experiences",
+          "action_type": "click_reviews",
+          "priority": 5,
+          "reasoning": "Reviews can confirm if product works well for sensitive skin in practice"
+        },
+        {
+          "subgoal": "Select best matching product",
+          "action_type": "add_to_cart",
+          "priority": 4,
+          "reasoning": "After evaluation, select the product that best meets all criteria"
+        }
+      ],
+      "llm_generation_time": 11.477268934249878,
+      "end_time": "2025-12-23T18:38:18.765788"
+    },
+    {
+      "episode_id": 3,
+      "task_instruction": "Find blue jeans in size 32x32, straight fit, made of denim under $60",
+      "start_time": "2025-12-23T18:38:18.765878",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 45,
+          "action_name": "click_item_44",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 27,
+          "action_name": "click_item_26",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 38,
+          "action_name": "click_item_37",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 40,
+          "action_name": "click_item_39",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 16,
+          "action_name": "click_item_15",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.5,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for blue jeans in size 32x32 straight fit under $60",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching all specified criteria: blue jeans, size 32x32, straight fit, denim material, under $60"
+        }
+      ],
+      "llm_generation_time": 8.813716888427734,
+      "end_time": "2025-12-23T18:38:27.586801"
+    },
+    {
+      "episode_id": 4,
+      "task_instruction": "I want a gaming mouse with RGB lighting and at least 16000 DPI, budget $80",
+      "start_time": "2025-12-23T18:38:27.586888",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 1,
+          "action_name": "click_item_0",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 43,
+          "action_name": "click_item_42",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 3,
+          "action_name": "click_item_2",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 24,
+          "action_name": "click_item_23",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 36,
+          "action_name": "click_item_35",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.5,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for gaming mouse with RGB lighting and 16000+ DPI",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find gaming mice that match the requirements of RGB lighting and at least 16000 DPI within $80 budget"
+        }
+      ],
+      "llm_generation_time": 5.833370208740234,
+      "end_time": "2025-12-23T18:38:33.426089"
+    },
+    {
+      "episode_id": 5,
+      "task_instruction": "I want a gaming mouse with RGB lighting and at least 16000 DPI, budget $80",
+      "start_time": "2025-12-23T18:38:33.507228",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 24,
+          "action_name": "click_item_23",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 22,
+          "action_name": "click_item_21",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 29,
+          "action_name": "click_item_28",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 4,
+          "action_name": "click_item_3",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 38,
+          "action_name": "click_item_37",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 1,
+          "action": 16,
+          "action_name": "click_item_15",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 1,
+          "action": 49,
+          "action_name": "click_item_48",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 1,
+          "action": 22,
+          "action_name": "click_item_21",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 1,
+          "action": 7,
+          "action_name": "click_item_6",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 10,
+          "subgoal_idx": 1,
+          "action": 6,
+          "action_name": "click_item_5",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 11,
+          "subgoal_idx": 2,
+          "action": 23,
+          "action_name": "click_item_22",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 12,
+          "subgoal_idx": 2,
+          "action": 14,
+          "action_name": "click_item_13",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 13,
+          "subgoal_idx": 2,
+          "action": 5,
+          "action_name": "click_item_4",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 14,
+          "subgoal_idx": 2,
+          "action": 8,
+          "action_name": "click_item_7",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 15,
+          "subgoal_idx": 2,
+          "action": 13,
+          "action_name": "click_item_12",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 16,
+          "subgoal_idx": 3,
+          "action": 20,
+          "action_name": "click_item_19",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 17,
+          "subgoal_idx": 3,
+          "action": 22,
+          "action_name": "click_item_21",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 18,
+          "subgoal_idx": 3,
+          "action": 36,
+          "action_name": "click_item_35",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 19,
+          "subgoal_idx": 3,
+          "action": 30,
+          "action_name": "click_item_29",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 20,
+          "subgoal_idx": 3,
+          "action": 0,
+          "action_name": "search",
+          "reward": 0.2,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 21,
+          "subgoal_idx": 4,
+          "action": 0,
+          "action_name": "search",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 22,
+          "subgoal_idx": 4,
+          "action": 26,
+          "action_name": "click_item_25",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 23,
+          "subgoal_idx": 4,
+          "action": 34,
+          "action_name": "click_item_33",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 24,
+          "subgoal_idx": 4,
+          "action": 5,
+          "action_name": "click_item_4",
+          "reward": 0.3,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 25,
+          "subgoal_idx": 4,
+          "action": 43,
+          "action_name": "click_item_42",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 26,
+          "subgoal_idx": 5,
+          "action": 27,
+          "action_name": "click_item_26",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 27,
+          "subgoal_idx": 5,
+          "action": 23,
+          "action_name": "click_item_22",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 28,
+          "subgoal_idx": 5,
+          "action": 4,
+          "action_name": "click_item_3",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 29,
+          "subgoal_idx": 5,
+          "action": 17,
+          "action_name": "click_item_16",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 30,
+          "subgoal_idx": 5,
+          "action": 2,
+          "action_name": "click_item_1",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 31,
+          "subgoal_idx": 6,
+          "action": 32,
+          "action_name": "click_item_31",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 32,
+          "subgoal_idx": 6,
+          "action": 24,
+          "action_name": "click_item_23",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 33,
+          "subgoal_idx": 6,
+          "action": 33,
+          "action_name": "click_item_32",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 34,
+          "subgoal_idx": 6,
+          "action": 23,
+          "action_name": "click_item_22",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 35,
+          "subgoal_idx": 6,
+          "action": 0,
+          "action_name": "search",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -2.8000000000000016,
+      "success": false,
+      "total_steps": 35,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for gaming mouse with RGB lighting and 16000+ DPI",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find gaming mice that match the requirements of RGB lighting and at least 16000 DPI within $80 budget"
+        },
+        {
+          "subgoal": "Review search results for suitable options",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options that meet the criteria"
+        },
+        {
+          "subgoal": "Check detailed specifications of promising mice",
+          "action_type": "click_features",
+          "priority": 8,
+          "reasoning": "Verify DPI specifications and RGB lighting features"
+        },
+        {
+          "subgoal": "Read reviews of potential options",
+          "action_type": "click_reviews",
+          "priority": 7,
+          "reasoning": "Evaluate user experiences and reliability"
+        },
+        {
+          "subgoal": "Compare prices against $80 budget",
+          "action_type": "click_description",
+          "priority": 6,
+          "reasoning": "Ensure options are within budget constraints"
+        },
+        {
+          "subgoal": "Select best option that meets all requirements",
+          "action_type": "add_to_cart",
+          "priority": 5,
+          "reasoning": "Choose the optimal gaming mouse with RGB lighting, 16000+ DPI within $80"
+        },
+        {
+          "subgoal": "Complete purchase",
+          "action_type": "checkout",
+          "priority": 4,
+          "reasoning": "Finalize the purchase of the selected gaming mouse"
+        }
+      ],
+      "llm_generation_time": 13.84994888305664,
+      "end_time": "2025-12-23T18:38:47.382577"
+    },
+    {
+      "episode_id": 6,
+      "task_instruction": "Find running shoes for men, size 10, with cushioning support under $100",
+      "start_time": "2025-12-23T18:38:47.382629",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 11,
+          "action_name": "click_item_10",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 35,
+          "action_name": "click_item_34",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 6,
+          "action_name": "click_item_5",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 12,
+          "action_name": "click_item_11",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 22,
+          "action_name": "click_item_21",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.5,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for men's running shoes with size 10, cushioning, under $100",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching all requirements: men's running shoes, size 10, cushioning support, under $100"
+        }
+      ],
+      "llm_generation_time": 5.759284973144531,
+      "end_time": "2025-12-23T18:38:53.145001"
+    },
+    {
+      "episode_id": 7,
+      "task_instruction": "I want a facial cleanser for sensitive skin, fragrance-free, 8oz bottle under $20",
+      "start_time": "2025-12-23T18:38:53.145042",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 10,
+          "action_name": "click_item_9",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 5,
+          "action_name": "click_item_4",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 10,
+          "action_name": "click_item_9",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 39,
+          "action_name": "click_item_38",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 9,
+          "action_name": "click_item_8",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.5,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for facial cleanser for sensitive skin",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching the requirements of facial cleanser for sensitive skin that's fragrance-free, 8oz, and under $20"
+        }
+      ],
+      "llm_generation_time": 19.509130001068115,
+      "end_time": "2025-12-23T18:39:12.661251"
+    },
+    {
+      "episode_id": 8,
+      "task_instruction": "I want a black leather jacket in size large with good reviews",
+      "start_time": "2025-12-23T18:39:12.661323",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 40,
+          "action_name": "click_item_39",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 12,
+          "action_name": "click_item_11",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 45,
+          "action_name": "click_item_44",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 2,
+          "action_name": "click_item_1",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 2,
+          "action_name": "click_item_1",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 1,
+          "action": 7,
+          "action_name": "click_item_6",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 1,
+          "action": 7,
+          "action_name": "click_item_6",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 1,
+          "action": 25,
+          "action_name": "click_item_24",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 1,
+          "action": 49,
+          "action_name": "click_item_48",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 10,
+          "subgoal_idx": 1,
+          "action": 1,
+          "action_name": "click_item_0",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 11,
+          "subgoal_idx": 2,
+          "action": 3,
+          "action_name": "click_item_2",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 12,
+          "subgoal_idx": 2,
+          "action": 37,
+          "action_name": "click_item_36",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 13,
+          "subgoal_idx": 2,
+          "action": 25,
+          "action_name": "click_item_24",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 14,
+          "subgoal_idx": 2,
+          "action": 29,
+          "action_name": "click_item_28",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 15,
+          "subgoal_idx": 2,
+          "action": 15,
+          "action_name": "click_item_14",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 16,
+          "subgoal_idx": 3,
+          "action": 9,
+          "action_name": "click_item_8",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 17,
+          "subgoal_idx": 3,
+          "action": 24,
+          "action_name": "click_item_23",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 18,
+          "subgoal_idx": 3,
+          "action": 23,
+          "action_name": "click_item_22",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 19,
+          "subgoal_idx": 3,
+          "action": 33,
+          "action_name": "click_item_32",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 20,
+          "subgoal_idx": 3,
+          "action": 3,
+          "action_name": "click_item_2",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 21,
+          "subgoal_idx": 4,
+          "action": 42,
+          "action_name": "click_item_41",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 22,
+          "subgoal_idx": 4,
+          "action": 15,
+          "action_name": "click_item_14",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 23,
+          "subgoal_idx": 4,
+          "action": 3,
+          "action_name": "click_item_2",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 24,
+          "subgoal_idx": 4,
+          "action": 1,
+          "action_name": "click_item_0",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 25,
+          "subgoal_idx": 4,
+          "action": 31,
+          "action_name": "click_item_30",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 26,
+          "subgoal_idx": 5,
+          "action": 7,
+          "action_name": "click_item_6",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 27,
+          "subgoal_idx": 5,
+          "action": 24,
+          "action_name": "click_item_23",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 28,
+          "subgoal_idx": 5,
+          "action": 48,
+          "action_name": "click_item_47",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 29,
+          "subgoal_idx": 5,
+          "action": 16,
+          "action_name": "click_item_15",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 30,
+          "subgoal_idx": 5,
+          "action": 47,
+          "action_name": "click_item_46",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 31,
+          "subgoal_idx": 6,
+          "action": 32,
+          "action_name": "click_item_31",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 32,
+          "subgoal_idx": 6,
+          "action": 1,
+          "action_name": "click_item_0",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 33,
+          "subgoal_idx": 6,
+          "action": 2,
+          "action_name": "click_item_1",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 34,
+          "subgoal_idx": 6,
+          "action": 3,
+          "action_name": "click_item_2",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 35,
+          "subgoal_idx": 6,
+          "action": 25,
+          "action_name": "click_item_24",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -3.5000000000000018,
+      "success": false,
+      "total_steps": 35,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for black leather jacket",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find black leather jackets to begin the shopping process"
+        },
+        {
+          "subgoal": "Filter for size large",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Customer specifically wants size large"
+        },
+        {
+          "subgoal": "Sort by customer ratings",
+          "action_type": "click",
+          "priority": 7,
+          "reasoning": "Customer wants jackets with good reviews"
+        },
+        {
+          "subgoal": "Check reviews of promising options",
+          "action_type": "click_reviews",
+          "priority": 6,
+          "reasoning": "Verify that reviews are positive before selecting"
+        },
+        {
+          "subgoal": "View product details",
+          "action_type": "click_description",
+          "priority": 5,
+          "reasoning": "Confirm product meets all requirements"
+        },
+        {
+          "subgoal": "Add selected jacket to cart",
+          "action_type": "add_to_cart",
+          "priority": 3,
+          "reasoning": "Once suitable jacket is found, add to cart"
+        },
+        {
+          "subgoal": "Complete purchase",
+          "action_type": "checkout",
+          "priority": 1,
+          "reasoning": "Final step after confirming selection"
+        }
+      ],
+      "llm_generation_time": 12.877103090286255,
+      "end_time": "2025-12-23T18:39:25.565450"
+    },
+    {
+      "episode_id": 9,
+      "task_instruction": "I need a travel pillow with memory foam, neck support, machine washable under $25",
+      "start_time": "2025-12-23T18:39:25.565524",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 32,
+          "action_name": "click_item_31",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 6,
+          "action_name": "click_item_5",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 26,
+          "action_name": "click_item_25",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 20,
+          "action_name": "click_item_19",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 46,
+          "action_name": "click_item_45",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.5,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for travel pillows with memory foam, neck support, and machine washable under $25",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching all the specified criteria: memory foam material, neck support design, machine washable feature, and price under $25"
+        }
+      ],
+      "llm_generation_time": 9.736086130142212,
+      "end_time": "2025-12-23T18:39:35.306868"
+    },
+    {
+      "episode_id": 10,
+      "task_instruction": "I want a facial cleanser for sensitive skin, fragrance-free, 8oz bottle under $20",
+      "start_time": "2025-12-23T18:39:35.365752",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 20,
+          "action_name": "click_item_19",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 37,
+          "action_name": "click_item_36",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 24,
+          "action_name": "click_item_23",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 43,
+          "action_name": "click_item_42",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 23,
+          "action_name": "click_item_22",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.5,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for facial cleanser for sensitive skin",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching the specific requirements: facial cleanser, sensitive skin, fragrance-free, 8oz, under $20"
+        }
+      ],
+      "llm_generation_time": 6.081283092498779,
+      "end_time": "2025-12-23T18:39:41.455667"
+    },
+    {
+      "episode_id": 11,
+      "task_instruction": "Find a wireless phone charger, fast charging 15W, works with iPhone, under $30",
+      "start_time": "2025-12-23T18:39:41.455744",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 32,
+          "action_name": "click_item_31",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 11,
+          "action_name": "click_item_10",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 9,
+          "action_name": "click_item_8",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 42,
+          "action_name": "click_item_41",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 20,
+          "action_name": "click_item_19",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.5,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for wireless phone charger 15W iPhone under $30",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find wireless chargers that meet all requirements: 15W fast charging, iPhone compatibility, and under $30"
+        }
+      ],
+      "llm_generation_time": 6.861476182937622,
+      "end_time": "2025-12-23T18:39:48.320211"
+    },
+    {
+      "episode_id": 12,
+      "task_instruction": "I need sunglasses with UV400 protection, polarized lenses, metal frame under $50",
+      "start_time": "2025-12-23T18:39:48.320250",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 46,
+          "action_name": "click_item_45",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 10,
+          "action_name": "click_item_9",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 40,
+          "action_name": "click_item_39",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 41,
+          "action_name": "click_item_40",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 44,
+          "action_name": "click_item_43",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.5,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for UV400 polarized sunglasses metal frame under $50",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching all requirements: UV400 protection, polarized lenses, metal frame, and under $50"
+        }
+      ],
+      "llm_generation_time": 7.303564071655273,
+      "end_time": "2025-12-23T18:39:55.629609"
+    },
+    {
+      "episode_id": 13,
+      "task_instruction": "Find a laptop with at least 16GB RAM and 512GB SSD storage under $1000",
+      "start_time": "2025-12-23T18:39:55.629669",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 11,
+          "action_name": "click_item_10",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 24,
+          "action_name": "click_item_23",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 31,
+          "action_name": "click_item_30",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 37,
+          "action_name": "click_item_36",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 29,
+          "action_name": "click_item_28",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.5,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for laptops with specifications",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find laptops matching the requirements of 16GB RAM, 512GB SSD, and under $1000"
+        }
+      ],
+      "llm_generation_time": 6.241346120834351,
+      "end_time": "2025-12-23T18:40:01.878361"
+    },
+    {
+      "episode_id": 14,
+      "task_instruction": "Find a protein powder, chocolate flavor, whey isolate, 2lb container under $35",
+      "start_time": "2025-12-23T18:40:01.878500",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 10,
+          "action_name": "click_item_9",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 25,
+          "action_name": "click_item_24",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 27,
+          "action_name": "click_item_26",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 5,
+          "action_name": "click_item_4",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 7,
+          "action_name": "click_item_6",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.5,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for chocolate whey isolate protein powder 2lb under $35",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find protein powders matching all specified criteria (chocolate flavor, whey isolate, 2lb container, under $35)"
+        }
+      ],
+      "llm_generation_time": 6.806498050689697,
+      "end_time": "2025-12-23T18:40:08.691809"
+    },
+    {
+      "episode_id": 15,
+      "task_instruction": "I need running shorts for women, size medium, with pockets, quick-dry material under $30",
+      "start_time": "2025-12-23T18:40:08.691874",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 49,
+          "action_name": "click_item_48",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 3,
+          "action_name": "click_item_2",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 14,
+          "action_name": "click_item_13",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 9,
+          "action_name": "click_item_8",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 21,
+          "action_name": "click_item_20",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 1,
+          "action": 36,
+          "action_name": "click_item_35",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 1,
+          "action": 39,
+          "action_name": "click_item_38",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 1,
+          "action": 5,
+          "action_name": "click_item_4",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 1,
+          "action": 4,
+          "action_name": "click_item_3",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 10,
+          "subgoal_idx": 1,
+          "action": 22,
+          "action_name": "click_item_21",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 11,
+          "subgoal_idx": 2,
+          "action": 25,
+          "action_name": "click_item_24",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 12,
+          "subgoal_idx": 2,
+          "action": 18,
+          "action_name": "click_item_17",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 13,
+          "subgoal_idx": 2,
+          "action": 48,
+          "action_name": "click_item_47",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 14,
+          "subgoal_idx": 2,
+          "action": 41,
+          "action_name": "click_item_40",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 15,
+          "subgoal_idx": 2,
+          "action": 6,
+          "action_name": "click_item_5",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 16,
+          "subgoal_idx": 3,
+          "action": 26,
+          "action_name": "click_item_25",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 17,
+          "subgoal_idx": 3,
+          "action": 34,
+          "action_name": "click_item_33",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 18,
+          "subgoal_idx": 3,
+          "action": 21,
+          "action_name": "click_item_20",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 19,
+          "subgoal_idx": 3,
+          "action": 31,
+          "action_name": "click_item_30",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 20,
+          "subgoal_idx": 3,
+          "action": 8,
+          "action_name": "click_item_7",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 21,
+          "subgoal_idx": 4,
+          "action": 24,
+          "action_name": "click_item_23",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 22,
+          "subgoal_idx": 4,
+          "action": 31,
+          "action_name": "click_item_30",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 23,
+          "subgoal_idx": 4,
+          "action": 48,
+          "action_name": "click_item_47",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 24,
+          "subgoal_idx": 4,
+          "action": 2,
+          "action_name": "click_item_1",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 25,
+          "subgoal_idx": 4,
+          "action": 17,
+          "action_name": "click_item_16",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 26,
+          "subgoal_idx": 5,
+          "action": 49,
+          "action_name": "click_item_48",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 27,
+          "subgoal_idx": 5,
+          "action": 22,
+          "action_name": "click_item_21",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 28,
+          "subgoal_idx": 5,
+          "action": 48,
+          "action_name": "click_item_47",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 29,
+          "subgoal_idx": 5,
+          "action": 10,
+          "action_name": "click_item_9",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 30,
+          "subgoal_idx": 5,
+          "action": 40,
+          "action_name": "click_item_39",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 31,
+          "subgoal_idx": 6,
+          "action": 47,
+          "action_name": "click_item_46",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 32,
+          "subgoal_idx": 6,
+          "action": 20,
+          "action_name": "click_item_19",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 33,
+          "subgoal_idx": 6,
+          "action": 42,
+          "action_name": "click_item_41",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 34,
+          "subgoal_idx": 6,
+          "action": 37,
+          "action_name": "click_item_36",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 35,
+          "subgoal_idx": 6,
+          "action": 34,
+          "action_name": "click_item_33",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 36,
+          "subgoal_idx": 7,
+          "action": 5,
+          "action_name": "click_item_4",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 37,
+          "subgoal_idx": 7,
+          "action": 41,
+          "action_name": "click_item_40",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 38,
+          "subgoal_idx": 7,
+          "action": 41,
+          "action_name": "click_item_40",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 39,
+          "subgoal_idx": 7,
+          "action": 44,
+          "action_name": "click_item_43",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 40,
+          "subgoal_idx": 7,
+          "action": 26,
+          "action_name": "click_item_25",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 41,
+          "subgoal_idx": 8,
+          "action": 17,
+          "action_name": "click_item_16",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 42,
+          "subgoal_idx": 8,
+          "action": 47,
+          "action_name": "click_item_46",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 43,
+          "subgoal_idx": 8,
+          "action": 25,
+          "action_name": "click_item_24",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 44,
+          "subgoal_idx": 8,
+          "action": 48,
+          "action_name": "click_item_47",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 45,
+          "subgoal_idx": 8,
+          "action": 32,
+          "action_name": "click_item_31",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -4.5,
+      "success": false,
+      "total_steps": 45,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for women's running shorts with pockets",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching the core requirements: women's running shorts with pockets"
+        },
+        {
+          "subgoal": "Filter results for medium size",
+          "action_type": "search",
+          "priority": 9,
+          "reasoning": "Need to ensure the shorts are available in medium size"
+        },
+        {
+          "subgoal": "Filter results for quick-dry material",
+          "action_type": "search",
+          "priority": 8,
+          "reasoning": "Quick-dry material is a specific requirement"
+        },
+        {
+          "subgoal": "Filter results for items under $30",
+          "action_type": "search",
+          "priority": 7,
+          "reasoning": "Need to stay within budget constraint"
+        },
+        {
+          "subgoal": "Examine product details of matching items",
+          "action_type": "click_description",
+          "priority": 6,
+          "reasoning": "Verify product features match all requirements"
+        },
+        {
+          "subgoal": "Check product features for pocket details",
+          "action_type": "click_features",
+          "priority": 5,
+          "reasoning": "Confirm pocket size and functionality"
+        },
+        {
+          "subgoal": "Read reviews for quality assessment",
+          "action_type": "click_reviews",
+          "priority": 4,
+          "reasoning": "Verify product quality and fit from customer experiences"
+        },
+        {
+          "subgoal": "Select best matching product",
+          "action_type": "add_to_cart",
+          "priority": 3,
+          "reasoning": "Choose product that meets all criteria"
+        },
+        {
+          "subgoal": "Complete purchase",
+          "action_type": "checkout",
+          "priority": 2,
+          "reasoning": "Finalize transaction for selected product"
+        }
+      ],
+      "llm_generation_time": 11.813477277755737,
+      "end_time": "2025-12-23T18:40:20.532151"
+    },
+    {
+      "episode_id": 16,
+      "task_instruction": "I need wireless bluetooth headphones with noise cancellation, budget is $150",
+      "start_time": "2025-12-23T18:40:20.532193",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 47,
+          "action_name": "click_item_46",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 39,
+          "action_name": "click_item_38",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 6,
+          "action_name": "click_item_5",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 35,
+          "action_name": "click_item_34",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 31,
+          "action_name": "click_item_30",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 1,
+          "action": 11,
+          "action_name": "click_item_10",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 1,
+          "action": 40,
+          "action_name": "click_item_39",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 1,
+          "action": 37,
+          "action_name": "click_item_36",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 1,
+          "action": 15,
+          "action_name": "click_item_14",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 10,
+          "subgoal_idx": 1,
+          "action": 36,
+          "action_name": "click_item_35",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 11,
+          "subgoal_idx": 2,
+          "action": 15,
+          "action_name": "click_item_14",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 12,
+          "subgoal_idx": 2,
+          "action": 32,
+          "action_name": "click_item_31",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 13,
+          "subgoal_idx": 2,
+          "action": 18,
+          "action_name": "click_item_17",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 14,
+          "subgoal_idx": 2,
+          "action": 21,
+          "action_name": "click_item_20",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 15,
+          "subgoal_idx": 2,
+          "action": 20,
+          "action_name": "click_item_19",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 16,
+          "subgoal_idx": 3,
+          "action": 48,
+          "action_name": "click_item_47",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 17,
+          "subgoal_idx": 3,
+          "action": 0,
+          "action_name": "search",
+          "reward": 0.2,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 18,
+          "subgoal_idx": 3,
+          "action": 47,
+          "action_name": "click_item_46",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 19,
+          "subgoal_idx": 3,
+          "action": 31,
+          "action_name": "click_item_30",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 20,
+          "subgoal_idx": 3,
+          "action": 12,
+          "action_name": "click_item_11",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 21,
+          "subgoal_idx": 4,
+          "action": 45,
+          "action_name": "click_item_44",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 22,
+          "subgoal_idx": 4,
+          "action": 2,
+          "action_name": "click_item_1",
+          "reward": 0.3,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 23,
+          "subgoal_idx": 4,
+          "action": 29,
+          "action_name": "click_item_28",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 24,
+          "subgoal_idx": 4,
+          "action": 18,
+          "action_name": "click_item_17",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 25,
+          "subgoal_idx": 4,
+          "action": 17,
+          "action_name": "click_item_16",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 26,
+          "subgoal_idx": 5,
+          "action": 19,
+          "action_name": "click_item_18",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 27,
+          "subgoal_idx": 5,
+          "action": 41,
+          "action_name": "click_item_40",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 28,
+          "subgoal_idx": 5,
+          "action": 34,
+          "action_name": "click_item_33",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 29,
+          "subgoal_idx": 5,
+          "action": 1,
+          "action_name": "click_item_0",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 30,
+          "subgoal_idx": 5,
+          "action": 13,
+          "action_name": "click_item_12",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 31,
+          "subgoal_idx": 6,
+          "action": 17,
+          "action_name": "click_item_16",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 32,
+          "subgoal_idx": 6,
+          "action": 26,
+          "action_name": "click_item_25",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 33,
+          "subgoal_idx": 6,
+          "action": 22,
+          "action_name": "click_item_21",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 34,
+          "subgoal_idx": 6,
+          "action": 10,
+          "action_name": "click_item_9",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 35,
+          "subgoal_idx": 6,
+          "action": 35,
+          "action_name": "click_item_34",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -2.8000000000000016,
+      "success": false,
+      "total_steps": 35,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for wireless bluetooth headphones with noise cancellation under $150",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find headphones matching all requirements: wireless, bluetooth, noise cancellation, and within $150 budget"
+        },
+        {
+          "subgoal": "Review search results to identify promising options",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine products that match search criteria to compare features and prices"
+        },
+        {
+          "subgoal": "Check product features for noise cancellation technology",
+          "action_type": "click_features",
+          "priority": 8,
+          "reasoning": "Verify noise cancellation capability as it's a specific requirement"
+        },
+        {
+          "subgoal": "Read product reviews for real-world performance",
+          "action_type": "click_reviews",
+          "priority": 7,
+          "reasoning": "Understand actual user experience with noise cancellation and overall quality"
+        },
+        {
+          "subgoal": "Compare multiple options within budget",
+          "action_type": "click_back",
+          "priority": 6,
+          "reasoning": "Need to evaluate multiple products to find best value within $150 budget"
+        },
+        {
+          "subgoal": "Select final headphone choice",
+          "action_type": "add_to_cart",
+          "priority": 5,
+          "reasoning": "After evaluation, select the best option that meets all requirements"
+        },
+        {
+          "subgoal": "Complete purchase",
+          "action_type": "checkout",
+          "priority": 4,
+          "reasoning": "Finalize the transaction to acquire the selected headphones"
+        }
+      ],
+      "llm_generation_time": 11.648874998092651,
+      "end_time": "2025-12-23T18:40:32.205631"
+    },
+    {
+      "episode_id": 17,
+      "task_instruction": "Find a red cotton t-shirt under $30 with at least 4-star reviews",
+      "start_time": "2025-12-23T18:40:32.205700",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 3,
+          "action_name": "click_item_2",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 26,
+          "action_name": "click_item_25",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 3,
+          "action_name": "click_item_2",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 23,
+          "action_name": "click_item_22",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 26,
+          "action_name": "click_item_25",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.5,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for red cotton t-shirt under $30 with good reviews",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching all criteria: red color, cotton material, under $30 price, and at least 4-star reviews"
+        }
+      ],
+      "llm_generation_time": 6.451436996459961,
+      "end_time": "2025-12-23T18:40:38.665097"
+    },
+    {
+      "episode_id": 18,
+      "task_instruction": "Find a laptop with at least 16GB RAM and 512GB SSD storage under $1000",
+      "start_time": "2025-12-23T18:40:38.665177",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 49,
+          "action_name": "click_item_48",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 17,
+          "action_name": "click_item_16",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 14,
+          "action_name": "click_item_13",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 27,
+          "action_name": "click_item_26",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 0,
+          "action_name": "search",
+          "reward": 0.2,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.2,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for laptops with 16GB RAM, 512GB SSD under $1000",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find laptops matching the specific requirements of at least 16GB RAM, 512GB SSD storage, and under $1000"
+        }
+      ],
+      "llm_generation_time": 7.466778755187988,
+      "end_time": "2025-12-23T18:40:46.137155"
+    },
+    {
+      "episode_id": 19,
+      "task_instruction": "Find a stainless steel water bottle, 32oz capacity, BPA-free and under $25",
+      "start_time": "2025-12-23T18:40:46.137227",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 37,
+          "action_name": "click_item_36",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 48,
+          "action_name": "click_item_47",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 7,
+          "action_name": "click_item_6",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 22,
+          "action_name": "click_item_21",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 31,
+          "action_name": "click_item_30",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.5,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for stainless steel water bottle 32oz BPA-free",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching all key requirements: stainless steel material, 32oz capacity, and BPA-free"
+        }
+      ],
+      "llm_generation_time": 6.840329885482788,
+      "end_time": "2025-12-23T18:40:52.986092"
+    }
+  ],
+  "evaluation_episodes": [
+    {
+      "episode_id": 0,
+      "task_instruction": "I want a gaming mouse with RGB lighting and at least 16000 DPI, budget $80",
+      "start_time": "2025-12-23T18:40:53.044972",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 46,
+          "action_name": "click_item_45",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 2,
+          "action_name": "click_item_1",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 16,
+          "action_name": "click_item_15",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 6,
+          "action_name": "click_item_5",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 48,
+          "action_name": "click_item_47",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 1,
+          "action": 27,
+          "action_name": "click_item_26",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 1,
+          "action": 46,
+          "action_name": "click_item_45",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 1,
+          "action": 25,
+          "action_name": "click_item_24",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 1,
+          "action": 24,
+          "action_name": "click_item_23",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 10,
+          "subgoal_idx": 1,
+          "action": 35,
+          "action_name": "click_item_34",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 11,
+          "subgoal_idx": 2,
+          "action": 35,
+          "action_name": "click_item_34",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 12,
+          "subgoal_idx": 2,
+          "action": 49,
+          "action_name": "click_item_48",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 13,
+          "subgoal_idx": 2,
+          "action": 42,
+          "action_name": "click_item_41",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 14,
+          "subgoal_idx": 2,
+          "action": 35,
+          "action_name": "click_item_34",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 15,
+          "subgoal_idx": 2,
+          "action": 0,
+          "action_name": "search",
+          "reward": 0.2,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 16,
+          "subgoal_idx": 3,
+          "action": 44,
+          "action_name": "click_item_43",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 17,
+          "subgoal_idx": 3,
+          "action": 18,
+          "action_name": "click_item_17",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 18,
+          "subgoal_idx": 3,
+          "action": 47,
+          "action_name": "click_item_46",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 19,
+          "subgoal_idx": 3,
+          "action": 42,
+          "action_name": "click_item_41",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 20,
+          "subgoal_idx": 3,
+          "action": 19,
+          "action_name": "click_item_18",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 21,
+          "subgoal_idx": 4,
+          "action": 40,
+          "action_name": "click_item_39",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 22,
+          "subgoal_idx": 4,
+          "action": 46,
+          "action_name": "click_item_45",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 23,
+          "subgoal_idx": 4,
+          "action": 21,
+          "action_name": "click_item_20",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 24,
+          "subgoal_idx": 4,
+          "action": 41,
+          "action_name": "click_item_40",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 25,
+          "subgoal_idx": 4,
+          "action": 20,
+          "action_name": "click_item_19",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 26,
+          "subgoal_idx": 5,
+          "action": 19,
+          "action_name": "click_item_18",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 27,
+          "subgoal_idx": 5,
+          "action": 41,
+          "action_name": "click_item_40",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 28,
+          "subgoal_idx": 5,
+          "action": 49,
+          "action_name": "click_item_48",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 29,
+          "subgoal_idx": 5,
+          "action": 43,
+          "action_name": "click_item_42",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 30,
+          "subgoal_idx": 5,
+          "action": 38,
+          "action_name": "click_item_37",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 31,
+          "subgoal_idx": 6,
+          "action": 5,
+          "action_name": "click_item_4",
+          "reward": 0.3,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 32,
+          "subgoal_idx": 6,
+          "action": 7,
+          "action_name": "click_item_6",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 33,
+          "subgoal_idx": 6,
+          "action": 39,
+          "action_name": "click_item_38",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 34,
+          "subgoal_idx": 6,
+          "action": 14,
+          "action_name": "click_item_13",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 35,
+          "subgoal_idx": 6,
+          "action": 0,
+          "action_name": "search",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -2.800000000000002,
+      "success": false,
+      "total_steps": 35,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for gaming mouse with RGB and 16000+ DPI",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find gaming mice that match the requirements of RGB lighting and at least 16000 DPI within $80 budget"
+        },
+        {
+          "subgoal": "Review search results for suitable options",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine specific products that meet the criteria"
+        },
+        {
+          "subgoal": "Check product specifications",
+          "action_type": "click_features",
+          "priority": 8,
+          "reasoning": "Verify DPI specifications and RGB lighting features"
+        },
+        {
+          "subgoal": "Read product reviews",
+          "action_type": "click_reviews",
+          "priority": 7,
+          "reasoning": "Assess quality and reliability based on user experiences"
+        },
+        {
+          "subgoal": "Compare multiple options",
+          "action_type": "click_back",
+          "priority": 6,
+          "reasoning": "Need to evaluate multiple products to find best value within budget"
+        },
+        {
+          "subgoal": "Select final product",
+          "action_type": "add_to_cart",
+          "priority": 5,
+          "reasoning": "Choose the best gaming mouse that meets all requirements under $80"
+        },
+        {
+          "subgoal": "Complete purchase",
+          "action_type": "checkout",
+          "priority": 4,
+          "reasoning": "Finalize the purchase of the selected gaming mouse"
+        }
+      ],
+      "llm_generation_time": 10.892331838607788,
+      "end_time": "2025-12-23T18:41:03.956531"
+    },
+    {
+      "episode_id": 1,
+      "task_instruction": "Find a dog bed for large breed, washable cover, orthopedic support, under $80",
+      "start_time": "2025-12-23T18:41:03.956579",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 26,
+          "action_name": "click_item_25",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 6,
+          "action_name": "click_item_5",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 24,
+          "action_name": "click_item_23",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 14,
+          "action_name": "click_item_13",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 16,
+          "action_name": "click_item_15",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.5,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for orthopedic dog bed large breed washable under $80",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find dog beds that match all requirements: large breed size, orthopedic support, washable cover, and under $80"
+        }
+      ],
+      "llm_generation_time": 12.569399118423462,
+      "end_time": "2025-12-23T18:41:16.530273"
+    },
+    {
+      "episode_id": 2,
+      "task_instruction": "I want a coffee maker with programmable timer, 12-cup capacity, thermal carafe under $100",
+      "start_time": "2025-12-23T18:41:16.530395",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 7,
+          "action_name": "click_item_6",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 48,
+          "action_name": "click_item_47",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 21,
+          "action_name": "click_item_20",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 11,
+          "action_name": "click_item_10",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 48,
+          "action_name": "click_item_47",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 1,
+          "action": 0,
+          "action_name": "search",
+          "reward": 0.2,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 1,
+          "action": 36,
+          "action_name": "click_item_35",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 1,
+          "action": 6,
+          "action_name": "click_item_5",
+          "reward": 0.3,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 1,
+          "action": 47,
+          "action_name": "click_item_46",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 10,
+          "subgoal_idx": 1,
+          "action": 42,
+          "action_name": "click_item_41",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 11,
+          "subgoal_idx": 2,
+          "action": 1,
+          "action_name": "click_item_0",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 12,
+          "subgoal_idx": 2,
+          "action": 18,
+          "action_name": "click_item_17",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 13,
+          "subgoal_idx": 2,
+          "action": 1,
+          "action_name": "click_item_0",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 14,
+          "subgoal_idx": 2,
+          "action": 13,
+          "action_name": "click_item_12",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 15,
+          "subgoal_idx": 2,
+          "action": 33,
+          "action_name": "click_item_32",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 16,
+          "subgoal_idx": 3,
+          "action": 5,
+          "action_name": "click_item_4",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 17,
+          "subgoal_idx": 3,
+          "action": 39,
+          "action_name": "click_item_38",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 18,
+          "subgoal_idx": 3,
+          "action": 14,
+          "action_name": "click_item_13",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 19,
+          "subgoal_idx": 3,
+          "action": 36,
+          "action_name": "click_item_35",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 20,
+          "subgoal_idx": 3,
+          "action": 46,
+          "action_name": "click_item_45",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 21,
+          "subgoal_idx": 4,
+          "action": 40,
+          "action_name": "click_item_39",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 22,
+          "subgoal_idx": 4,
+          "action": 21,
+          "action_name": "click_item_20",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 23,
+          "subgoal_idx": 4,
+          "action": 1,
+          "action_name": "click_item_0",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 24,
+          "subgoal_idx": 4,
+          "action": 31,
+          "action_name": "click_item_30",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 25,
+          "subgoal_idx": 4,
+          "action": 15,
+          "action_name": "click_item_14",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 26,
+          "subgoal_idx": 5,
+          "action": 41,
+          "action_name": "click_item_40",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 27,
+          "subgoal_idx": 5,
+          "action": 43,
+          "action_name": "click_item_42",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 28,
+          "subgoal_idx": 5,
+          "action": 13,
+          "action_name": "click_item_12",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 29,
+          "subgoal_idx": 5,
+          "action": 35,
+          "action_name": "click_item_34",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 30,
+          "subgoal_idx": 5,
+          "action": 44,
+          "action_name": "click_item_43",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 31,
+          "subgoal_idx": 6,
+          "action": 25,
+          "action_name": "click_item_24",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 32,
+          "subgoal_idx": 6,
+          "action": 28,
+          "action_name": "click_item_27",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 33,
+          "subgoal_idx": 6,
+          "action": 3,
+          "action_name": "click_item_2",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 34,
+          "subgoal_idx": 6,
+          "action": 27,
+          "action_name": "click_item_26",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 35,
+          "subgoal_idx": 6,
+          "action": 18,
+          "action_name": "click_item_17",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 36,
+          "subgoal_idx": 7,
+          "action": 33,
+          "action_name": "click_item_32",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 37,
+          "subgoal_idx": 7,
+          "action": 48,
+          "action_name": "click_item_47",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 38,
+          "subgoal_idx": 7,
+          "action": 1,
+          "action_name": "click_item_0",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 39,
+          "subgoal_idx": 7,
+          "action": 36,
+          "action_name": "click_item_35",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 40,
+          "subgoal_idx": 7,
+          "action": 35,
+          "action_name": "click_item_34",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -3.3000000000000016,
+      "success": false,
+      "total_steps": 40,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for coffee makers with specified features",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find coffee makers matching all requirements: programmable timer, 12-cup capacity, thermal carafe, under $100"
+        },
+        {
+          "subgoal": "Click on promising coffee maker listings",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine specific products that appear to meet criteria"
+        },
+        {
+          "subgoal": "Check product descriptions for feature verification",
+          "action_type": "click_description",
+          "priority": 8,
+          "reasoning": "Confirm product has all required features (programmable timer, 12-cup capacity, thermal carafe)"
+        },
+        {
+          "subgoal": "Examine product features section",
+          "action_type": "click_features",
+          "priority": 7,
+          "reasoning": "Get detailed specifications to ensure all requirements are met"
+        },
+        {
+          "subgoal": "Read customer reviews",
+          "action_type": "click_reviews",
+          "priority": 6,
+          "reasoning": "Evaluate product quality and reliability based on user experiences"
+        },
+        {
+          "subgoal": "Return to search results if product doesn't meet criteria",
+          "action_type": "click_back",
+          "priority": 5,
+          "reasoning": "Continue search if current product doesn't match all requirements"
+        },
+        {
+          "subgoal": "Add suitable coffee maker to cart",
+          "action_type": "add_to_cart",
+          "priority": 4,
+          "reasoning": "Select product that meets all criteria for purchase"
+        },
+        {
+          "subgoal": "Complete purchase",
+          "action_type": "checkout",
+          "priority": 3,
+          "reasoning": "Finalize purchase of selected coffee maker"
+        }
+      ],
+      "llm_generation_time": 13.255373239517212,
+      "end_time": "2025-12-23T18:41:29.811909"
+    },
+    {
+      "episode_id": 3,
+      "task_instruction": "Find a red cotton t-shirt under $30 with at least 4-star reviews",
+      "start_time": "2025-12-23T18:41:29.811958",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 36,
+          "action_name": "click_item_35",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 11,
+          "action_name": "click_item_10",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 2,
+          "action_name": "click_item_1",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 19,
+          "action_name": "click_item_18",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 16,
+          "action_name": "click_item_15",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.5,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for red cotton t-shirt under $30 with 4+ stars",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching all criteria: red color, cotton material, under $30 price, and 4+ star reviews"
+        }
+      ],
+      "llm_generation_time": 6.911211967468262,
+      "end_time": "2025-12-23T18:41:36.725299"
+    },
+    {
+      "episode_id": 4,
+      "task_instruction": "I need sunglasses with UV400 protection, polarized lenses, metal frame under $50",
+      "start_time": "2025-12-23T18:41:36.725326",
+      "steps": [
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "action": 30,
+          "action_name": "click_item_29",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "action": 33,
+          "action_name": "click_item_32",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "action": 35,
+          "action_name": "click_item_34",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "action": 45,
+          "action_name": "click_item_44",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "action": 8,
+          "action_name": "click_item_7",
+          "reward": -0.1,
+          "terminated": false,
+          "truncated": false
+        }
+      ],
+      "total_reward": -0.5,
+      "success": false,
+      "total_steps": 5,
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for sunglasses with UV400 protection, polarized lenses, metal frame under $50",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products that match all requirements: UV400 protection, polarized lenses, metal frame, and under $50"
+        }
+      ],
+      "llm_generation_time": 6.511693954467773,
+      "end_time": "2025-12-23T18:41:43.243463"
+    }
+  ],
+  "end_time": "2025-12-23T18:41:43.684305"
+}

@@ -1,0 +1,327 @@
+{
+  "experiment_id": "exp01_20251223_174656",
+  "config": {
+    "llm": {
+      "base_url": "https://tbnx.plus7.plus/v1",
+      "provider": "claude",
+      "claude": {
+        "api_key": "sk-yH4qHNYVp1kXGa8B97Ia2lysOVoyDaefq23bZOYNY21hlCin",
+        "model": "claude-3-7-sonnet-20250219"
+      },
+      "gemini": {
+        "api_key": "sk-2QZ0ezYLgtNcT8aAF4enXSLYCAAiVKyM2qE5gNYJH9NRNXWA",
+        "model": "gemini-2.5-flash"
+      },
+      "gpt": {
+        "api_key": "sk-69g5gT70VzcSbHoBBPd3PCxC1p9sx0RG3zrlayWMfZO4ltuG",
+        "model": "gpt-4o"
+      },
+      "temperature": 0.7,
+      "max_tokens": 2048,
+      "chain_of_thought": true
+    },
+    "rl": {
+      "algorithm": "PPO",
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "n_steps": 2048,
+      "batch_size": 64,
+      "n_epochs": 10,
+      "max_grad_norm": 0.5
+    },
+    "environment": {
+      "type": "webshop",
+      "max_steps": 100,
+      "render": false,
+      "webshop": {
+        "num_products": 1000,
+        "max_product_name_length": 50,
+        "search_results_limit": 10
+      },
+      "alfred": {
+        "scene_type": "kitchen",
+        "visual_resolution": [
+          224,
+          224
+        ]
+      }
+    },
+    "hierarchical": {
+      "max_subgoals": 10,
+      "subgoal_timeout": 20,
+      "subgoal_reward_scale": 0.1,
+      "enable_dynamic_adjustment": true
+    },
+    "training": {
+      "total_timesteps": 1000000,
+      "eval_freq": 10000,
+      "save_freq": 50000,
+      "log_interval": 100,
+      "n_eval_episodes": 10,
+      "seed": 42
+    },
+    "evaluation": {
+      "num_episodes": 100,
+      "metrics": [
+        "success_rate",
+        "average_reward",
+        "average_steps",
+        "subgoal_completion_rate"
+      ]
+    },
+    "paths": {
+      "data_dir": "./data",
+      "model_save_dir": "./experiments/models",
+      "log_dir": "./experiments/logs",
+      "tensorboard_dir": "./experiments/tensorboard"
+    },
+    "logging": {
+      "use_wandb": false,
+      "wandb_project": "hierarchical_rl_llm",
+      "log_level": "INFO"
+    }
+  },
+  "start_time": "2025-12-23T17:46:56.733227",
+  "episodes": [
+    {
+      "episode_id": 0,
+      "task_instruction": "Find blue jeans in size 32x32, straight fit, made of denim under $60",
+      "task_attributes": {
+        "color": "black",
+        "material": "leather",
+        "size": "large",
+        "min_rating": 4.0
+      },
+      "start_time": "2025-12-23T17:46:56.733252",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results"
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for blue jeans with specific criteria",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to search for blue jeans matching the required specifications (size 32x32, straight fit, denim material, under $60)"
+        }
+      ],
+      "mapped_actions": [
+        "search"
+      ],
+      "rewards": [
+        0.2
+      ],
+      "total_reward": 0.2,
+      "success": false,
+      "total_steps": 1,
+      "llm_generation_time": 47.256810903549194,
+      "end_time": "2025-12-23T17:47:43.991098"
+    },
+    {
+      "episode_id": 1,
+      "task_instruction": "I want a gaming mouse with RGB lighting and at least 16000 DPI, budget $80",
+      "task_attributes": {
+        "color": "red",
+        "material": "cotton",
+        "max_price": 30,
+        "min_rating": 4.0
+      },
+      "start_time": "2025-12-23T17:47:43.991208",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results"
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for gaming mice with RGB lighting and high DPI",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find gaming mice that meet the requirements of RGB lighting and at least 16000 DPI within $80 budget"
+        }
+      ],
+      "mapped_actions": [
+        "search"
+      ],
+      "rewards": [
+        0.2
+      ],
+      "total_reward": 0.2,
+      "success": false,
+      "total_steps": 1,
+      "llm_generation_time": 5.20389199256897,
+      "end_time": "2025-12-23T17:47:49.195732"
+    },
+    {
+      "episode_id": 2,
+      "task_instruction": "I want a gaming mouse with RGB lighting and at least 16000 DPI, budget $80",
+      "task_attributes": {
+        "skin_type": "sensitive",
+        "features": [
+          "fragrance-free"
+        ],
+        "size": "8oz",
+        "max_price": 20
+      },
+      "start_time": "2025-12-23T17:47:49.195795",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results"
+        },
+        {
+          "step": 2,
+          "action": "click_item_0",
+          "action_id": 1,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail"
+        },
+        {
+          "step": 3,
+          "action": "click_item_0",
+          "action_id": 1,
+          "reward": -0.1,
+          "cumulative_reward": 0.4,
+          "done": false,
+          "page": "product_detail"
+        },
+        {
+          "step": 4,
+          "action": "click_item_0",
+          "action_id": 1,
+          "reward": -0.1,
+          "cumulative_reward": 0.30000000000000004,
+          "done": false,
+          "page": "product_detail"
+        },
+        {
+          "step": 5,
+          "action": "back",
+          "action_id": 52,
+          "reward": 0.0,
+          "cumulative_reward": 0.30000000000000004,
+          "done": false,
+          "page": "search_results"
+        },
+        {
+          "step": 6,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": -0.1,
+          "cumulative_reward": 0.20000000000000004,
+          "done": false,
+          "page": "search_results"
+        },
+        {
+          "step": 7,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": -0.5,
+          "cumulative_reward": -0.29999999999999993,
+          "done": false,
+          "page": "search_results"
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for gaming mouse with RGB lighting and 16000+ DPI under $80",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find gaming mice that match all requirements: RGB lighting, 16000+ DPI, and under $80 budget"
+        },
+        {
+          "subgoal": "Review search results for suitable options",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Examine the most promising options that meet all criteria"
+        },
+        {
+          "subgoal": "Check detailed specifications of potential mice",
+          "action_type": "click_features",
+          "priority": 8,
+          "reasoning": "Verify DPI specifications and RGB features match requirements"
+        },
+        {
+          "subgoal": "Read reviews of promising options",
+          "action_type": "click_reviews",
+          "priority": 7,
+          "reasoning": "Ensure quality and reliability based on user experiences"
+        },
+        {
+          "subgoal": "Compare top choices",
+          "action_type": "click_back",
+          "priority": 6,
+          "reasoning": "Compare multiple options that meet requirements to find best value"
+        },
+        {
+          "subgoal": "Select final mouse choice",
+          "action_type": "add_to_cart",
+          "priority": 5,
+          "reasoning": "Add the best option that meets all requirements to cart"
+        },
+        {
+          "subgoal": "Complete purchase",
+          "action_type": "checkout",
+          "priority": 4,
+          "reasoning": "Finalize purchase of selected gaming mouse"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_0",
+        "click_item_0",
+        "click_item_0",
+        "back",
+        "add_to_cart",
+        "checkout"
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        -0.1,
+        -0.1,
+        0.0,
+        -0.1,
+        -0.5
+      ],
+      "total_reward": -0.29999999999999993,
+      "success": false,
+      "total_steps": 7,
+      "llm_generation_time": 10.13785195350647,
+      "end_time": "2025-12-23T17:47:59.334262"
+    }
+  ],
+  "end_time": "2025-12-23T17:47:59.334282",
+  "statistics": {
+    "total_episodes": 3,
+    "successful_episodes": 0,
+    "success_rate": 0.0,
+    "avg_steps": 3.0,
+    "avg_reward": 0.03333333333333336,
+    "avg_llm_subgoals": 3.0,
+    "avg_mapped_actions": 3.0,
+    "avg_llm_time": 20.866184949874878
+  }
+}

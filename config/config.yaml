@@ -21,6 +21,13 @@ llm:
     api_key: "sk-69g5gT70VzcSbHoBBPd3PCxC1p9sx0RG3zrlayWMfZO4ltuG"
     model: "gpt-4o"  # or "gpt-5", "o1", "o3"
 
+  # Alibaba Cloud DashScope Configuration (for embeddings)
+  alibaba_cloud:
+    api_key: "sk-6bfb0a180e794208a403f17f99d035da"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    embedding_model: "text-embedding-v4"
+    embedding_dimension: 1024
+
   # Common parameters
   temperature: 0.7
   max_tokens: 2048
@@ -37,6 +44,21 @@ rl:
   batch_size: 64
   n_epochs: 10
   max_grad_norm: 0.5
+
+# RL Executor Configuration (for PPO-based low-level executor)
+rl_executor:
+  state_dim: 256  # State encoding dimension
+  hidden_dim: 256  # Hidden layer dimension
+  action_dim: 50  # Action space size (will be set dynamically)
+  learning_rate: 0.0003
+  gamma: 0.99  # Discount factor
+  gae_lambda: 0.95  # GAE parameter for advantage estimation
+  clip_range: 0.2  # PPO clip range
+  value_coef: 0.5  # Value loss coefficient
+  entropy_coef: 0.01  # Entropy bonus coefficient
+  n_epochs: 10  # Number of PPO update epochs
+  batch_size: 64  # Batch size for training
+  buffer_capacity: 10000  # Experience buffer capacity
 
 # Environment Configuration
 environment:

@@ -94,13 +94,19 @@ class WebShopSimpleEnv(gym.Env):
         """重置环境"""
         super().reset(seed=seed)
 
-        # 选择一个随机指令
-        if self.instructions:
-            self.current_instruction = random.choice(self.instructions)
+        # 支持通过options指定instruction（修复Bug #1）
+        if options and 'instruction' in options:
+            self.current_instruction = options['instruction']
             # Support both 'instruction_text' (new format) and 'instruction' (old format)
             self.goal = self.current_instruction.get('instruction_text') or \
                        self.current_instruction.get('instruction', 'Find a product')
+        elif self.instructions:
+            # 如果没有指定，则随机选择
+            self.current_instruction = random.choice(self.instructions)
+            self.goal = self.current_instruction.get('instruction_text') or \
+                       self.current_instruction.get('instruction', 'Find a product')
         else:
+            self.current_instruction = {}
             self.goal = "Find and purchase a product"
 
         # 重置状态

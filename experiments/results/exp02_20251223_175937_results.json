@@ -1,0 +1,497 @@
+{
+  "experiment_id": "exp02_20251223_175937",
+  "config": {
+    "llm": {
+      "base_url": "https://tbnx.plus7.plus/v1",
+      "provider": "claude",
+      "claude": {
+        "api_key": "sk-yH4qHNYVp1kXGa8B97Ia2lysOVoyDaefq23bZOYNY21hlCin",
+        "model": "claude-3-7-sonnet-20250219"
+      },
+      "gemini": {
+        "api_key": "sk-2QZ0ezYLgtNcT8aAF4enXSLYCAAiVKyM2qE5gNYJH9NRNXWA",
+        "model": "gemini-2.5-flash"
+      },
+      "gpt": {
+        "api_key": "sk-69g5gT70VzcSbHoBBPd3PCxC1p9sx0RG3zrlayWMfZO4ltuG",
+        "model": "gpt-4o"
+      },
+      "temperature": 0.7,
+      "max_tokens": 2048,
+      "chain_of_thought": true
+    },
+    "rl": {
+      "algorithm": "PPO",
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "n_steps": 2048,
+      "batch_size": 64,
+      "n_epochs": 10,
+      "max_grad_norm": 0.5
+    },
+    "environment": {
+      "type": "webshop",
+      "max_steps": 100,
+      "render": false,
+      "webshop": {
+        "num_products": 1000,
+        "max_product_name_length": 50,
+        "search_results_limit": 10
+      },
+      "alfred": {
+        "scene_type": "kitchen",
+        "visual_resolution": [
+          224,
+          224
+        ]
+      }
+    },
+    "hierarchical": {
+      "max_subgoals": 10,
+      "subgoal_timeout": 20,
+      "subgoal_reward_scale": 0.1,
+      "enable_dynamic_adjustment": true
+    },
+    "training": {
+      "total_timesteps": 1000000,
+      "eval_freq": 10000,
+      "save_freq": 50000,
+      "log_interval": 100,
+      "n_eval_episodes": 10,
+      "seed": 42
+    },
+    "evaluation": {
+      "num_episodes": 100,
+      "metrics": [
+        "success_rate",
+        "average_reward",
+        "average_steps",
+        "subgoal_completion_rate"
+      ]
+    },
+    "paths": {
+      "data_dir": "./data",
+      "model_save_dir": "./experiments/models",
+      "log_dir": "./experiments/logs",
+      "tensorboard_dir": "./experiments/tensorboard"
+    },
+    "logging": {
+      "use_wandb": false,
+      "wandb_project": "hierarchical_rl_llm",
+      "log_level": "INFO"
+    }
+  },
+  "start_time": "2025-12-23T17:59:37.533226",
+  "episodes": [
+    {
+      "episode_id": 0,
+      "task_instruction": "I want a black leather jacket in size large with good reviews",
+      "task_attributes": {
+        "color": "black",
+        "material": "leather",
+        "size": "large",
+        "min_rating": 4.0
+      },
+      "start_time": "2025-12-23T17:59:37.533252",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results"
+        },
+        {
+          "step": 2,
+          "action": "click_item_0",
+          "action_id": 1,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail"
+        },
+        {
+          "step": 3,
+          "action": "click_item_0",
+          "action_id": 1,
+          "reward": -0.1,
+          "cumulative_reward": 0.4,
+          "done": false,
+          "page": "product_detail"
+        },
+        {
+          "step": 4,
+          "action": "click_item_0",
+          "action_id": 1,
+          "reward": -0.1,
+          "cumulative_reward": 0.30000000000000004,
+          "done": false,
+          "page": "product_detail"
+        },
+        {
+          "step": 5,
+          "action": "click_item_0",
+          "action_id": 1,
+          "reward": -0.1,
+          "cumulative_reward": 0.20000000000000004,
+          "done": false,
+          "page": "product_detail"
+        },
+        {
+          "step": 6,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 0.7000000000000001,
+          "done": false,
+          "page": "product_detail"
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for black leather jacket",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find black leather jackets available on the site"
+        },
+        {
+          "subgoal": "Filter for size large",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Need to find jackets in the requested size large"
+        },
+        {
+          "subgoal": "Sort by customer ratings",
+          "action_type": "click",
+          "priority": 7,
+          "reasoning": "Need to find jackets with good reviews"
+        },
+        {
+          "subgoal": "Check product reviews",
+          "action_type": "click_reviews",
+          "priority": 9,
+          "reasoning": "Need to verify the jacket has good reviews"
+        },
+        {
+          "subgoal": "View product details",
+          "action_type": "click_description",
+          "priority": 6,
+          "reasoning": "Need to confirm product specifications and materials"
+        },
+        {
+          "subgoal": "Add selected jacket to cart",
+          "action_type": "add_to_cart",
+          "priority": 5,
+          "reasoning": "After finding suitable jacket, add it to shopping cart"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_0",
+        "click_item_0",
+        "click_item_0",
+        "click_item_0",
+        "add_to_cart"
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        -0.1,
+        -0.1,
+        -0.1,
+        0.5
+      ],
+      "total_reward": 0.7000000000000001,
+      "success": false,
+      "total_steps": 6,
+      "llm_generation_time": 9.072500944137573,
+      "end_time": "2025-12-23T17:59:46.606700"
+    },
+    {
+      "episode_id": 1,
+      "task_instruction": "Find a red cotton t-shirt under $30 with at least 4-star reviews",
+      "task_attributes": {
+        "color": "red",
+        "material": "cotton",
+        "max_price": 30,
+        "min_rating": 4.0
+      },
+      "start_time": "2025-12-23T17:59:46.606769",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results"
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for red cotton t-shirt under $30 with good reviews",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching all criteria: red color, cotton material, under $30, and well-reviewed"
+        }
+      ],
+      "mapped_actions": [
+        "search"
+      ],
+      "rewards": [
+        0.2
+      ],
+      "total_reward": 0.2,
+      "success": false,
+      "total_steps": 1,
+      "llm_generation_time": 8.499012231826782,
+      "end_time": "2025-12-23T17:59:55.106855"
+    },
+    {
+      "episode_id": 2,
+      "task_instruction": "I want a facial cleanser for sensitive skin, fragrance-free, 8oz bottle under $20",
+      "task_attributes": {
+        "skin_type": "sensitive",
+        "features": [
+          "fragrance-free"
+        ],
+        "size": "8oz",
+        "max_price": 20
+      },
+      "start_time": "2025-12-23T17:59:55.106920",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "action_id": 0,
+          "reward": -0.1,
+          "cumulative_reward": 0.1,
+          "done": false,
+          "page": "search_results"
+        },
+        {
+          "step": 3,
+          "action": "click_item_0",
+          "action_id": 1,
+          "reward": 0.3,
+          "cumulative_reward": 0.4,
+          "done": false,
+          "page": "product_detail"
+        },
+        {
+          "step": 4,
+          "action": "click_item_0",
+          "action_id": 1,
+          "reward": -0.1,
+          "cumulative_reward": 0.30000000000000004,
+          "done": false,
+          "page": "product_detail"
+        },
+        {
+          "step": 5,
+          "action": "click_item_0",
+          "action_id": 1,
+          "reward": -0.1,
+          "cumulative_reward": 0.20000000000000004,
+          "done": false,
+          "page": "product_detail"
+        },
+        {
+          "step": 6,
+          "action": "click_item_0",
+          "action_id": 1,
+          "reward": -0.1,
+          "cumulative_reward": 0.10000000000000003,
+          "done": false,
+          "page": "product_detail"
+        },
+        {
+          "step": 7,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 0.6000000000000001,
+          "done": false,
+          "page": "product_detail"
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for facial cleanser for sensitive skin",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find products matching the core requirement of facial cleanser for sensitive skin"
+        },
+        {
+          "subgoal": "Filter results for fragrance-free options",
+          "action_type": "search",
+          "priority": 8,
+          "reasoning": "Fragrance-free is a specific requirement that needs to be verified"
+        },
+        {
+          "subgoal": "Check product sizes for 8oz options",
+          "action_type": "click_description",
+          "priority": 7,
+          "reasoning": "Need to verify the size requirement of 8oz"
+        },
+        {
+          "subgoal": "Verify price is under $20",
+          "action_type": "click_description",
+          "priority": 9,
+          "reasoning": "Must ensure products meet the budget constraint of under $20"
+        },
+        {
+          "subgoal": "Read product reviews for effectiveness",
+          "action_type": "click_reviews",
+          "priority": 6,
+          "reasoning": "Verify product works well for sensitive skin based on user experiences"
+        },
+        {
+          "subgoal": "Check product ingredients",
+          "action_type": "click_features",
+          "priority": 5,
+          "reasoning": "Confirm product is suitable for sensitive skin by examining ingredients"
+        },
+        {
+          "subgoal": "Select best matching product",
+          "action_type": "add_to_cart",
+          "priority": 4,
+          "reasoning": "Choose product that meets all requirements"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "search",
+        "click_item_0",
+        "click_item_0",
+        "click_item_0",
+        "click_item_0",
+        "add_to_cart"
+      ],
+      "rewards": [
+        0.2,
+        -0.1,
+        0.3,
+        -0.1,
+        -0.1,
+        -0.1,
+        0.5
+      ],
+      "total_reward": 0.6000000000000001,
+      "success": false,
+      "total_steps": 7,
+      "llm_generation_time": 10.337671995162964,
+      "end_time": "2025-12-23T18:00:05.446366"
+    },
+    {
+      "episode_id": 3,
+      "task_instruction": "Find blue jeans in size 32x32, straight fit, made of denim under $60",
+      "task_attributes": {
+        "color": "blue",
+        "size": "32x32",
+        "fit": "straight",
+        "material": "denim",
+        "max_price": 60
+      },
+      "start_time": "2025-12-23T18:00:05.446418",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results"
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for blue jeans 32x32 straight fit under $60",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find jeans matching all specified criteria: blue color, 32x32 size, straight fit, denim material, and price under $60"
+        }
+      ],
+      "mapped_actions": [
+        "search"
+      ],
+      "rewards": [
+        0.2
+      ],
+      "total_reward": 0.2,
+      "success": false,
+      "total_steps": 1,
+      "llm_generation_time": 5.435819149017334,
+      "end_time": "2025-12-23T18:00:10.883811"
+    },
+    {
+      "episode_id": 4,
+      "task_instruction": "I want a gaming mouse with RGB lighting and at least 16000 DPI, budget $80",
+      "task_attributes": {
+        "type": "gaming",
+        "features": [
+          "RGB lighting"
+        ],
+        "min_dpi": 16000,
+        "max_price": 80
+      },
+      "start_time": "2025-12-23T18:00:10.883884",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results"
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for gaming mouse with RGB lighting and 16000+ DPI",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find gaming mice that match the requirements of RGB lighting and at least 16000 DPI within $80 budget"
+        }
+      ],
+      "mapped_actions": [
+        "search"
+      ],
+      "rewards": [
+        0.2
+      ],
+      "total_reward": 0.2,
+      "success": false,
+      "total_steps": 1,
+      "llm_generation_time": 6.127237796783447,
+      "end_time": "2025-12-23T18:00:17.012574"
+    }
+  ],
+  "end_time": "2025-12-23T18:00:17.012724",
+  "statistics": {
+    "total_episodes": 5,
+    "successful_episodes": 0,
+    "success_rate": 0.0,
+    "avg_steps": 3.2,
+    "avg_reward": 0.38,
+    "avg_llm_subgoals": 3.2,
+    "avg_mapped_actions": 3.2,
+    "avg_llm_time": 7.8944484233856205
+  }
+}
