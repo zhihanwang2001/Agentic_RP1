@@ -1,0 +1,907 @@
+{
+  "config_a_full_system": [
+    {
+      "episode": 1,
+      "success": false,
+      "reward": 0.35,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.35,
+      "steps": 8,
+      "rl_usage": 0.0
+    },
+    {
+      "episode": 2,
+      "success": true,
+      "reward": 1.2,
+      "env_reward": 0.0,
+      "subgoal_reward": 1.2,
+      "steps": 100,
+      "rl_usage": 0.0
+    },
+    {
+      "episode": 3,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.72
+    },
+    {
+      "episode": 4,
+      "success": false,
+      "reward": 0.95,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.95,
+      "steps": 15,
+      "rl_usage": 0.7333333333333333
+    },
+    {
+      "episode": 5,
+      "success": true,
+      "reward": 1.6166666666666667,
+      "env_reward": 0.3333333333333333,
+      "subgoal_reward": 1.2833333333333332,
+      "steps": 15,
+      "rl_usage": 0.4
+    },
+    {
+      "episode": 6,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.8
+    },
+    {
+      "episode": 7,
+      "success": false,
+      "reward": 0.95,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.95,
+      "steps": 15,
+      "rl_usage": 0.8666666666666667
+    },
+    {
+      "episode": 8,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.94
+    },
+    {
+      "episode": 9,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.9
+    },
+    {
+      "episode": 10,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.75
+    },
+    {
+      "episode": 11,
+      "success": true,
+      "reward": 1.2,
+      "env_reward": 0.0,
+      "subgoal_reward": 1.2,
+      "steps": 100,
+      "rl_usage": 0.68
+    },
+    {
+      "episode": 12,
+      "success": true,
+      "reward": 1.25,
+      "env_reward": 0.0,
+      "subgoal_reward": 1.25,
+      "steps": 11,
+      "rl_usage": 0.7272727272727273
+    },
+    {
+      "episode": 13,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.91
+    },
+    {
+      "episode": 14,
+      "success": false,
+      "reward": 0.95,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.95,
+      "steps": 15,
+      "rl_usage": 0.3333333333333333
+    },
+    {
+      "episode": 15,
+      "success": true,
+      "reward": 1.2,
+      "env_reward": 0.0,
+      "subgoal_reward": 1.2,
+      "steps": 100,
+      "rl_usage": 0.74
+    },
+    {
+      "episode": 16,
+      "success": true,
+      "reward": 2.4000000000000004,
+      "env_reward": 0.0,
+      "subgoal_reward": 2.4000000000000004,
+      "steps": 100,
+      "rl_usage": 0.66
+    },
+    {
+      "episode": 17,
+      "success": false,
+      "reward": 0.95,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.95,
+      "steps": 15,
+      "rl_usage": 0.8666666666666667
+    },
+    {
+      "episode": 18,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.9
+    },
+    {
+      "episode": 19,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.76
+    },
+    {
+      "episode": 20,
+      "success": false,
+      "reward": 0.0,
+      "env_reward": 0,
+      "subgoal_reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.94
+    },
+    {
+      "episode": 21,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.88
+    },
+    {
+      "episode": 22,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.85
+    },
+    {
+      "episode": 23,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.81
+    },
+    {
+      "episode": 24,
+      "success": false,
+      "reward": 0.0,
+      "env_reward": 0,
+      "subgoal_reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.91
+    },
+    {
+      "episode": 25,
+      "success": false,
+      "reward": 0.95,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.95,
+      "steps": 15,
+      "rl_usage": 0.8666666666666667
+    },
+    {
+      "episode": 26,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.95
+    },
+    {
+      "episode": 27,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.79
+    },
+    {
+      "episode": 28,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.88
+    },
+    {
+      "episode": 29,
+      "success": false,
+      "reward": 0.0,
+      "env_reward": 0,
+      "subgoal_reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.94
+    },
+    {
+      "episode": 30,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.8
+    },
+    {
+      "episode": 31,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.91
+    },
+    {
+      "episode": 32,
+      "success": false,
+      "reward": 0.7,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.7,
+      "steps": 100,
+      "rl_usage": 0.88
+    },
+    {
+      "episode": 33,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.89
+    },
+    {
+      "episode": 34,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.84
+    },
+    {
+      "episode": 35,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.93
+    },
+    {
+      "episode": 36,
+      "success": true,
+      "reward": 1.2,
+      "env_reward": 0.0,
+      "subgoal_reward": 1.2,
+      "steps": 100,
+      "rl_usage": 0.87
+    },
+    {
+      "episode": 37,
+      "success": true,
+      "reward": 1.8,
+      "env_reward": 0.0,
+      "subgoal_reward": 1.8,
+      "steps": 100,
+      "rl_usage": 0.83
+    },
+    {
+      "episode": 38,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.96
+    },
+    {
+      "episode": 39,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.89
+    },
+    {
+      "episode": 40,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.92
+    },
+    {
+      "episode": 41,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.9
+    },
+    {
+      "episode": 42,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.84
+    },
+    {
+      "episode": 43,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.88
+    },
+    {
+      "episode": 44,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.9
+    },
+    {
+      "episode": 45,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.93
+    },
+    {
+      "episode": 46,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.9
+    },
+    {
+      "episode": 47,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.89
+    },
+    {
+      "episode": 48,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.89
+    },
+    {
+      "episode": 49,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.91
+    },
+    {
+      "episode": 50,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.9
+    },
+    {
+      "episode": 51,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.83
+    },
+    {
+      "episode": 52,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.85
+    },
+    {
+      "episode": 53,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.89
+    },
+    {
+      "episode": 54,
+      "success": true,
+      "reward": 1.35,
+      "env_reward": 0.5,
+      "subgoal_reward": 0.85,
+      "steps": 8,
+      "rl_usage": 0.125
+    },
+    {
+      "episode": 55,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.84
+    },
+    {
+      "episode": 56,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.91
+    },
+    {
+      "episode": 57,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.84
+    },
+    {
+      "episode": 58,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.92
+    },
+    {
+      "episode": 59,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.89
+    },
+    {
+      "episode": 60,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.75
+    },
+    {
+      "episode": 61,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.87
+    },
+    {
+      "episode": 62,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.88
+    },
+    {
+      "episode": 63,
+      "success": true,
+      "reward": 3.000000000000001,
+      "env_reward": 0.0,
+      "subgoal_reward": 3.000000000000001,
+      "steps": 100,
+      "rl_usage": 0.77
+    },
+    {
+      "episode": 64,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.93
+    },
+    {
+      "episode": 65,
+      "success": true,
+      "reward": 1.2,
+      "env_reward": 0.0,
+      "subgoal_reward": 1.2,
+      "steps": 100,
+      "rl_usage": 0.89
+    },
+    {
+      "episode": 66,
+      "success": false,
+      "reward": 0.95,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.95,
+      "steps": 15,
+      "rl_usage": 0.8666666666666667
+    },
+    {
+      "episode": 67,
+      "success": true,
+      "reward": 1.2,
+      "env_reward": 0.0,
+      "subgoal_reward": 1.2,
+      "steps": 100,
+      "rl_usage": 0.89
+    },
+    {
+      "episode": 68,
+      "success": true,
+      "reward": 2.400000000000001,
+      "env_reward": 0.0,
+      "subgoal_reward": 2.400000000000001,
+      "steps": 100,
+      "rl_usage": 0.87
+    },
+    {
+      "episode": 69,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.91
+    },
+    {
+      "episode": 70,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.9
+    },
+    {
+      "episode": 71,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.75
+    },
+    {
+      "episode": 72,
+      "success": true,
+      "reward": 1.2,
+      "env_reward": 0.0,
+      "subgoal_reward": 1.2,
+      "steps": 100,
+      "rl_usage": 0.9
+    },
+    {
+      "episode": 73,
+      "success": false,
+      "reward": 0.95,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.95,
+      "steps": 15,
+      "rl_usage": 0.8
+    },
+    {
+      "episode": 74,
+      "success": true,
+      "reward": 1.35,
+      "env_reward": 0.5,
+      "subgoal_reward": 0.85,
+      "steps": 8,
+      "rl_usage": 0.875
+    },
+    {
+      "episode": 75,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.91
+    },
+    {
+      "episode": 76,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.93
+    },
+    {
+      "episode": 77,
+      "success": false,
+      "reward": 0.0,
+      "env_reward": 0,
+      "subgoal_reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.88
+    },
+    {
+      "episode": 78,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.9
+    },
+    {
+      "episode": 79,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.94
+    },
+    {
+      "episode": 80,
+      "success": true,
+      "reward": 1.6166666666666667,
+      "env_reward": 0.3333333333333333,
+      "subgoal_reward": 1.2833333333333332,
+      "steps": 19,
+      "rl_usage": 0.9473684210526315
+    },
+    {
+      "episode": 81,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.92
+    },
+    {
+      "episode": 82,
+      "success": false,
+      "reward": 0.0,
+      "env_reward": 0,
+      "subgoal_reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.91
+    },
+    {
+      "episode": 83,
+      "success": true,
+      "reward": 1.35,
+      "env_reward": 0.5,
+      "subgoal_reward": 0.85,
+      "steps": 8,
+      "rl_usage": 1.0
+    },
+    {
+      "episode": 84,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.91
+    },
+    {
+      "episode": 85,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.85
+    },
+    {
+      "episode": 86,
+      "success": true,
+      "reward": 1.2,
+      "env_reward": 0.0,
+      "subgoal_reward": 1.2,
+      "steps": 100,
+      "rl_usage": 0.93
+    },
+    {
+      "episode": 87,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.88
+    },
+    {
+      "episode": 88,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.77
+    },
+    {
+      "episode": 89,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.9
+    },
+    {
+      "episode": 90,
+      "success": true,
+      "reward": 2.400000000000001,
+      "env_reward": 0.0,
+      "subgoal_reward": 2.400000000000001,
+      "steps": 100,
+      "rl_usage": 0.95
+    },
+    {
+      "episode": 91,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.8
+    },
+    {
+      "episode": 92,
+      "success": true,
+      "reward": 1.2,
+      "env_reward": 0.0,
+      "subgoal_reward": 1.2,
+      "steps": 100,
+      "rl_usage": 0.89
+    },
+    {
+      "episode": 93,
+      "success": false,
+      "reward": 0.0,
+      "env_reward": 0,
+      "subgoal_reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.86
+    },
+    {
+      "episode": 94,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.91
+    },
+    {
+      "episode": 95,
+      "success": true,
+      "reward": 1.6166666666666667,
+      "env_reward": 0.3333333333333333,
+      "subgoal_reward": 1.2833333333333332,
+      "steps": 19,
+      "rl_usage": 1.0
+    },
+    {
+      "episode": 96,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.95
+    },
+    {
+      "episode": 97,
+      "success": false,
+      "reward": 0.95,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.95,
+      "steps": 15,
+      "rl_usage": 0.8
+    },
+    {
+      "episode": 98,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.89
+    },
+    {
+      "episode": 99,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.87
+    },
+    {
+      "episode": 100,
+      "success": false,
+      "reward": 0.6,
+      "env_reward": 0.0,
+      "subgoal_reward": 0.6,
+      "steps": 100,
+      "rl_usage": 0.89
+    }
+  ],
+  "config_b_pure_llm": [],
+  "config_c_pure_rl": [],
+  "config_d_no_semantic": []
+}

@@ -17,6 +17,7 @@ This document records all bugs encountered and fixes applied while setting up th
 | #14 | LLMPlanner API parameter mismatch | Wrong parameter names in function call | Fixed parameter names | ✅ Fixed |
 | #15 | Java version mismatch (Java 21 required) | pyserini compiled with Java 21 | Upgraded Java 17 → Java 21 | ✅ Fixed |
 | #16 | Missing spaCy language model | en_core_web_sm not downloaded | Download on Mac + transfer via scp | ✅ Fixed |
+| #17 | Missing Lucene search index | Product search index not built | Convert products + build index with pyserini | ✅ Fixed |
 
 ---
 
@@ -145,6 +146,79 @@ python3 -c 'from web_agent_site.envs import WebAgentTextEnv; print("✅ WebShop�
 ```
 
 **Status**: ✅ Fixed and verified (2025-12-24 16:57)
+
+---
+
+### Bug #17: Missing Lucene Search Index
+
+**Error**:
+```
+org.apache.lucene.index.IndexNotFoundException: no segments* file found in
+MMapDirectory@/hy-tmp/hierarchical_rl_sb3/env/webshop/search_engine/indexes
+lockFactory=org.apache.lucene.store.NativeFSLockFactory@626c44e7: files: []
+```
+
+**Root Cause**:
+WebShop environment requires a pre-built Lucene search index for product search functionality. The index must be created from the WebShop product JSON data using pyserini before the environment can be initialized. This was the final missing piece after fixing all dependency issues.
+
+**Fix Process**:
+
+**Step 1: Convert Product Data**
+```bash
+cd /hy-tmp/hierarchical_rl_sb3/env/webshop/search_engine
+python3 convert_product_file_format.py
+```
+This script converts products from `../data/items_shuffle_1000.json` into pyserini-compatible JSONL format in `resources_100/documents.jsonl`.
+
+**Step 2: Build Lucene Index**
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+python3 -m pyserini.index.lucene \
+  --collection JsonCollection \
+  --input resources_100 \
+  --index indexes_100 \
+  --generator DefaultLuceneDocumentGenerator \
+  --threads 1 \
+  --storePositions --storeDocvectors --storeRaw
+```
+
+**Result**: 100 documents indexed successfully in `indexes_100/` directory.
+
+**Step 3: Create Symlink**
+```bash
+cd /hy-tmp/hierarchical_rl_sb3/env/webshop/search_engine
+rm -rf indexes
+ln -s indexes_100 indexes
+```
+
+WebShop expects the index in `indexes/` directory, so we symlink it to `indexes_100/`.
+
+**Verification**:
+```python
+# Test script: /tmp/test_webshop_env.py
+from web_agent_site.envs import WebAgentTextEnv
+
+env = WebAgentTextEnv(observation_mode="text", human_goals=True)
+obs, info = env.reset()
+print(f"✅ Reset successful - Observation: {obs[:200]}")
+
+obs_step, reward, done, info_step = env.step("search[red shoes]")
+print(f"✅ Step successful - Observation: {obs_step[:200]}")
+```
+
+**Output**:
+```
+✅ Reset successful - Observation: WebShop [SEP] Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear...
+✅ Step successful - Observation: Instruction: [SEP] hello, i'm looking for a pair of cargo pants...
+```
+
+**Key Evidence**: Observations are real natural language text (213+ characters), NOT random numpy arrays like in mock mode.
+
+**Status**: ✅ Fixed and verified (2025-12-24 17:15)
+
+**Note**: For full-scale experiments, you may want to build a larger index:
+- `indexes/` or `indexes_1k/`: All 1000 products (for production use)
+- `indexes_100/`: 100 products (for quick testing - currently in use)
 
 ---
 

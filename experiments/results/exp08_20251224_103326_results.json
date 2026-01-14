@@ -1,0 +1,25 @@
+{
+  "experiment_id": "exp08_20251224_103326",
+  "method": "Hierarchical LLM+RL Collaboration (Exp#8)",
+  "alignment": {
+    "readme_sections": [
+      "5.1",
+      "2",
+      "3.1"
+    ],
+    "todo_tasks": [
+      "3.2",
+      "5.3",
+      "4.2"
+    ],
+    "research_value": "Core Innovation - First LLM+RL hierarchical co-training"
+  },
+  "episodes": 20,
+  "success_rate": 0.65,
+  "avg_reward": 1.315,
+  "avg_rl_usage_rate": 0.5723214285714285,
+  "policy_statistics": {
+    "total_experiences": 99,
+    "unique_actions": 5,
+    "action_distribution": {
+      "add_to_cart": 

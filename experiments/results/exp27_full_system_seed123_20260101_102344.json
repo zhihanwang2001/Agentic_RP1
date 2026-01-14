@@ -1,0 +1,512 @@
+{
+  "experiment": "exp27_full_system_seed123",
+  "seed": 123,
+  "num_episodes": 50,
+  "success_rate": 0.0,
+  "avg_reward": 0.0026666666666666666,
+  "avg_steps": 81.64,
+  "avg_rl_usage": 0.0,
+  "episodes": [
+    {
+      "episode": 1,
+      "instruction": "hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 8,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 2,
+      "instruction": "i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 3,
+      "instruction": "i need some draw string shorts that are official cleveland university. the need to be small and charcoal along with being machine washable, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 4,
+      "instruction": "i am looking fresh scent body lotion for dry skin, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 5,
+      "instruction": "i need a 120 ml hair mask treatment, and price lower than 140.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 6,
+      "instruction": "i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 7,
+      "instruction": "i am looking fresh scent body lotion for dry skin, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 8,
+      "instruction": "show me an one organic hair growth serum roller set for all hair types, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.03333333333333333,
+      "steps": 8,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 9,
+      "instruction": "i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.03333333333333333,
+      "steps": 8,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 10,
+      "instruction": "i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 11,
+      "instruction": "i want to buy a folding storage box ottoman which i can easily install and has faux leather, the size of it should be 60x40x40cm, and price lower than 160.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 12,
+      "instruction": "i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 13,
+      "instruction": "show me an one organic hair growth serum roller set for all hair types, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.03333333333333333,
+      "steps": 8,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 14,
+      "instruction": "i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 15,
+      "instruction": "place order for a pack of 12 blue diamond almonds that is gluten free and has the pecan flavor, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 16,
+      "instruction": "i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 17,
+      "instruction": "i am looking fresh scent body lotion for dry skin, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 18,
+      "instruction": "i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 19,
+      "instruction": "i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 20,
+      "instruction": "i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 21,
+      "instruction": "i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 22,
+      "instruction": "hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 8,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 23,
+      "instruction": "i need some draw string shorts that are official cleveland university. the need to be small and charcoal along with being machine washable, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 24,
+      "instruction": "i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 25,
+      "instruction": "i am looking fresh scent body lotion for dry skin, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 26,
+      "instruction": "place order for a pack of 12 blue diamond almonds that is gluten free and has the pecan flavor, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 8,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 27,
+      "instruction": "i need some draw string shorts that are official cleveland university. the need to be small and charcoal along with being machine washable, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 28,
+      "instruction": "hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 8,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 29,
+      "instruction": "i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 30,
+      "instruction": "i need some draw string shorts that are official cleveland university. the need to be small and charcoal along with being machine washable, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 31,
+      "instruction": "i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 32,
+      "instruction": "i need a 120 ml hair mask treatment, and price lower than 140.00 dollars",
+      "success": false,
+      "reward": 0.03333333333333333,
+      "steps": 8,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 33,
+      "instruction": "i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 34,
+      "instruction": "show me an one organic hair growth serum roller set for all hair types, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 35,
+      "instruction": "i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 36,
+      "instruction": "i want to buy a folding storage box ottoman which i can easily install and has faux leather, the size of it should be 60x40x40cm, and price lower than 160.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 37,
+      "instruction": "i am looking for a gluten free, 100% vegan plant based protein shake that is soy-free, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 38,
+      "instruction": "i am looking for a gluten free, 100% vegan plant based protein shake that is soy-free, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 39,
+      "instruction": "hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 10,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 40,
+      "instruction": "place order for a pack of 12 blue diamond almonds that is gluten free and has the pecan flavor, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 8,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 41,
+      "instruction": "i am looking for a gluten free, 100% vegan plant based protein shake that is soy-free, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 42,
+      "instruction": "i am looking for a gluten free, 100% vegan plant based protein shake that is soy-free, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 43,
+      "instruction": "show me an one organic hair growth serum roller set for all hair types, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 44,
+      "instruction": "i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 45,
+      "instruction": "i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 46,
+      "instruction": "i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 47,
+      "instruction": "show me an one organic hair growth serum roller set for all hair types, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 48,
+      "instruction": "i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 49,
+      "instruction": "i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    },
+    {
+      "episode": 50,
+      "instruction": "i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage_rate": 0.0,
+      "rl_avg_confidence": 0.0,
+      "seed": 123
+    }
+  ],
+  "timestamp": "20260101_102344"
+}

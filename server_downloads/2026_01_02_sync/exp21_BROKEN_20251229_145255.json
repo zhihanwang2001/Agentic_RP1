@@ -1,0 +1,4613 @@
+{
+  "experiment": "exp21_pure_llm_fixed",
+  "description": "Pure LLM baseline with correct implementation",
+  "config": "LLM direct action generation + Action Formatter",
+  "timestamp": "20251229_145255",
+  "total_episodes": 100,
+  "success_count": 0,
+  "success_rate": 0.0,
+  "avg_reward": 0.0,
+  "avg_steps": 100.0,
+  "episodes": [
+    {
+      "episode": 1,
+      "instruction": "Instruction: hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        }
+      ]
+    },
+    {
+      "episode": 2,
+      "instruction": "Instruction: i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        }
+      ]
+    },
+    {
+      "episode": 3,
+      "instruction": "Instruction: i need some draw string shorts that are official cleveland university. the need to be small and charcoal along with being machine washable, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        }
+      ]
+    },
+    {
+      "episode": 4,
+      "instruction": "Instruction: i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        }
+      ]
+    },
+    {
+      "episode": 5,
+      "instruction": "Instruction: i need a 120 ml hair mask treatment, and price lower than 140.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        }
+      ]
+    },
+    {
+      "episode": 6,
+      "instruction": "Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 80.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        }
+      ]
+    },
+    {
+      "episode": 7,
+      "instruction": "Instruction: i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        }
+      ]
+    },
+    {
+      "episode": 8,
+      "instruction": "Instruction: show me an one organic hair growth serum roller set for all hair types, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        }
+      ]
+    },
+    {
+      "episode": 9,
+      "instruction": "Instruction: i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        }
+      ]
+    },
+    {
+      "episode": 10,
+      "instruction": "Instruction: i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        }
+      ]
+    },
+    {
+      "episode": 11,
+      "instruction": "Instruction: i want to buy a folding storage box ottoman which i can easily install and has faux leather, the size of it should be 60x40x40cm, and price lower than 170.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        }
+      ]
+    },
+    {
+      "episode": 12,
+      "instruction": "Instruction: i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        }
+      ]
+    },
+    {
+      "episode": 13,
+      "instruction": "Instruction: show me an one organic hair growth serum roller set for all hair types, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        }
+      ]
+    },
+    {
+      "episode": 14,
+      "instruction": "Instruction: i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        }
+      ]
+    },
+    {
+      "episode": 15,
+      "instruction": "Instruction: place order for a pack of 12 blue diamond almonds that is gluten free and has the pecan flavor, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        }
+      ]
+    },
+    {
+      "episode": 16,
+      "instruction": "Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 80.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        }
+      ]
+    },
+    {
+      "episode": 17,
+      "instruction": "Instruction: i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        }
+      ]
+    },
+    {
+      "episode": 18,
+      "instruction": "Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 80.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        }
+      ]
+    },
+    {
+      "episode": 19,
+      "instruction": "Instruction: i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        }
+      ]
+    },
+    {
+      "episode": 20,
+      "instruction": "Instruction: i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        }
+      ]
+    },
+    {
+      "episode": 21,
+      "instruction": "Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 80.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        }
+      ]
+    },
+    {
+      "episode": 22,
+      "instruction": "Instruction: hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        }
+      ]
+    },
+    {
+      "episode": 23,
+      "instruction": "Instruction: i need some draw string shorts that are official cleveland university. the need to be small and charcoal along with being machine washable, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        }
+      ]
+    },
+    {
+      "episode": 24,
+      "instruction": "Instruction: i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        }
+      ]
+    },
+    {
+      "episode": 25,
+      "instruction": "Instruction: i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        }
+      ]
+    },
+    {
+      "episode": 26,
+      "instruction": "Instruction: place order for a pack of 12 blue diamond almonds that is gluten free and has the pecan flavor, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        }
+      ]
+    },
+    {
+      "episode": 27,
+      "instruction": "Instruction: i need some draw string shorts that are official cleveland university. the need to be small and charcoal along with being machine washable, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        }
+      ]
+    },
+    {
+      "episode": 28,
+      "instruction": "Instruction: hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        }
+      ]
+    },
+    {
+      "episode": 29,
+      "instruction": "Instruction: i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        }
+      ]
+    },
+    {
+      "episode": 30,
+      "instruction": "Instruction: i need some draw string shorts that are official cleveland university. the need to be small and charcoal along with being machine washable, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        }
+      ]
+    },
+    {
+      "episode": 31,
+      "instruction": "Instruction: i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        }
+      ]
+    },
+    {
+      "episode": 32,
+      "instruction": "Instruction: i need a 120 ml hair mask treatment, and price lower than 140.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        }
+      ]
+    },
+    {
+      "episode": 33,
+      "instruction": "Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 80.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        }
+      ]
+    },
+    {
+      "episode": 34,
+      "instruction": "Instruction: show me an one organic hair growth serum roller set for all hair types, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        }
+      ]
+    },
+    {
+      "episode": 35,
+      "instruction": "Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 80.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        }
+      ]
+    },
+    {
+      "episode": 36,
+      "instruction": "Instruction: i want to buy a folding storage box ottoman which i can easily install and has faux leather, the size of it should be 60x40x40cm, and price lower than 170.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        }
+      ]
+    },
+    {
+      "episode": 37,
+      "instruction": "Instruction: i am looking for a gluten free, 100% vegan plant based protein shake that is soy-free, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        }
+      ]
+    },
+    {
+      "episode": 38,
+      "instruction": "Instruction: i am looking for a gluten free, 100% vegan plant based protein shake that is soy-free, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        }
+      ]
+    },
+    {
+      "episode": 39,
+      "instruction": "Instruction: hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        }
+      ]
+    },
+    {
+      "episode": 40,
+      "instruction": "Instruction: place order for a pack of 12 blue diamond almonds that is gluten free and has the pecan flavor, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        }
+      ]
+    },
+    {
+      "episode": 41,
+      "instruction": "Instruction: i am looking for a gluten free, 100% vegan plant based protein shake that is soy-free, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        }
+      ]
+    },
+    {
+      "episode": 42,
+      "instruction": "Instruction: i am looking for a gluten free, 100% vegan plant based protein shake that is soy-free, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        }
+      ]
+    },
+    {
+      "episode": 43,
+      "instruction": "Instruction: show me an one organic hair growth serum roller set for all hair types, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        }
+      ]
+    },
+    {
+      "episode": 44,
+      "instruction": "Instruction: i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        }
+      ]
+    },
+    {
+      "episode": 45,
+      "instruction": "Instruction: i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        }
+      ]
+    },
+    {
+      "episode": 46,
+      "instruction": "Instruction: i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        }
+      ]
+    },
+    {
+      "episode": 47,
+      "instruction": "Instruction: show me an one organic hair growth serum roller set for all hair types, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        }
+      ]
+    },
+    {
+      "episode": 48,
+      "instruction": "Instruction: i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        }
+      ]
+    },
+    {
+      "episode": 49,
+      "instruction": "Instruction: i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        }
+      ]
+    },
+    {
+      "episode": 50,
+      "instruction": "Instruction: i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        }
+      ]
+    },
+    {
+      "episode": 51,
+      "instruction": "Instruction: i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        }
+      ]
+    },
+    {
+      "episode": 52,
+      "instruction": "Instruction: i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        }
+      ]
+    },
+    {
+      "episode": 53,
+      "instruction": "Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 80.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        }
+      ]
+    },
+    {
+      "episode": 54,
+      "instruction": "Instruction: i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        }
+      ]
+    },
+    {
+      "episode": 55,
+      "instruction": "Instruction: i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        }
+      ]
+    },
+    {
+      "episode": 56,
+      "instruction": "Instruction: i am looking for a gluten free, 100% vegan plant based protein shake that is soy-free, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        }
+      ]
+    },
+    {
+      "episode": 57,
+      "instruction": "Instruction: hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        }
+      ]
+    },
+    {
+      "episode": 58,
+      "instruction": "Instruction: i need a 120 ml hair mask treatment, and price lower than 140.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        }
+      ]
+    },
+    {
+      "episode": 59,
+      "instruction": "Instruction: hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        }
+      ]
+    },
+    {
+      "episode": 60,
+      "instruction": "Instruction: i need some draw string shorts that are official cleveland university. the need to be small and charcoal along with being machine washable, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        }
+      ]
+    },
+    {
+      "episode": 61,
+      "instruction": "Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 80.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        }
+      ]
+    },
+    {
+      "episode": 62,
+      "instruction": "Instruction: i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        }
+      ]
+    },
+    {
+      "episode": 63,
+      "instruction": "Instruction: show me an one organic hair growth serum roller set for all hair types, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        }
+      ]
+    },
+    {
+      "episode": 64,
+      "instruction": "Instruction: place order for a pack of 12 blue diamond almonds that is gluten free and has the pecan flavor, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        }
+      ]
+    },
+    {
+      "episode": 65,
+      "instruction": "Instruction: i want to buy a folding storage box ottoman which i can easily install and has faux leather, the size of it should be 60x40x40cm, and price lower than 170.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        }
+      ]
+    },
+    {
+      "episode": 66,
+      "instruction": "Instruction: i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        }
+      ]
+    },
+    {
+      "episode": 67,
+      "instruction": "Instruction: hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        }
+      ]
+    },
+    {
+      "episode": 68,
+      "instruction": "Instruction: show me an one organic hair growth serum roller set for all hair types, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        }
+      ]
+    },
+    {
+      "episode": 69,
+      "instruction": "Instruction: i am looking for a gluten free, 100% vegan plant based protein shake that is soy-free, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        }
+      ]
+    },
+    {
+      "episode": 70,
+      "instruction": "Instruction: i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 80.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for x-large, red color women faux fur lined winter warm jacket coat,"
+        }
+      ]
+    },
+    {
+      "episode": 71,
+      "instruction": "Instruction: i need some draw string shorts that are official cleveland university. the need to be small and charcoal along with being machine washable, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        }
+      ]
+    },
+    {
+      "episode": 72,
+      "instruction": "Instruction: i want to buy a folding storage box ottoman which i can easily install and has faux leather, the size of it should be 60x40x40cm, and price lower than 170.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        }
+      ]
+    },
+    {
+      "episode": 73,
+      "instruction": "Instruction: i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        }
+      ]
+    },
+    {
+      "episode": 74,
+      "instruction": "Instruction: i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        }
+      ]
+    },
+    {
+      "episode": 75,
+      "instruction": "Instruction: i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        }
+      ]
+    },
+    {
+      "episode": 76,
+      "instruction": "Instruction: hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        }
+      ]
+    },
+    {
+      "episode": 77,
+      "instruction": "Instruction: i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        }
+      ]
+    },
+    {
+      "episode": 78,
+      "instruction": "Instruction: i am looking for a gluten free, 100% vegan plant based protein shake that is soy-free, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        }
+      ]
+    },
+    {
+      "episode": 79,
+      "instruction": "Instruction: i am looking for a gluten free, 100% vegan plant based protein shake that is soy-free, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a gluten free, 100% vegan plant based protein shake that is soy-"
+        }
+      ]
+    },
+    {
+      "episode": 80,
+      "instruction": "Instruction: i need a 120 ml hair mask treatment, and price lower than 140.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        }
+      ]
+    },
+    {
+      "episode": 81,
+      "instruction": "Instruction: i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        }
+      ]
+    },
+    {
+      "episode": 82,
+      "instruction": "Instruction: i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        }
+      ]
+    },
+    {
+      "episode": 83,
+      "instruction": "Instruction: i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking for a pair of men's size 10.5 black loafers with rubber soles, and p"
+        }
+      ]
+    },
+    {
+      "episode": 84,
+      "instruction": "Instruction: place order for a pack of 12 blue diamond almonds that is gluten free and has the pecan flavor, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        }
+      ]
+    },
+    {
+      "episode": 85,
+      "instruction": "Instruction: i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        }
+      ]
+    },
+    {
+      "episode": 86,
+      "instruction": "Instruction: hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        }
+      ]
+    },
+    {
+      "episode": 87,
+      "instruction": "Instruction: hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        }
+      ]
+    },
+    {
+      "episode": 88,
+      "instruction": "Instruction: i need some draw string shorts that are official cleveland university. the need to be small and charcoal along with being machine washable, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        }
+      ]
+    },
+    {
+      "episode": 89,
+      "instruction": "Instruction: place order for a pack of 12 blue diamond almonds that is gluten free and has the pecan flavor, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        }
+      ]
+    },
+    {
+      "episode": 90,
+      "instruction": "Instruction: show me an one organic hair growth serum roller set for all hair types, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] show me an one organic hair growth serum roller set for all hair types, and price"
+        }
+      ]
+    },
+    {
+      "episode": 91,
+      "instruction": "Instruction: i need some draw string shorts that are official cleveland university. the need to be small and charcoal along with being machine washable, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need some draw string shorts that are official cleveland university. the need t"
+        }
+      ]
+    },
+    {
+      "episode": 92,
+      "instruction": "Instruction: hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] hello, i'm looking for a pair of cargo pants for everyday casual wear? but also h"
+        }
+      ]
+    },
+    {
+      "episode": 93,
+      "instruction": "Instruction: i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30."
+        }
+      ]
+    },
+    {
+      "episode": 94,
+      "instruction": "Instruction: place order for a pack of 12 blue diamond almonds that is gluten free and has the pecan flavor, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        }
+      ]
+    },
+    {
+      "episode": 95,
+      "instruction": "Instruction: i need a 120 ml hair mask treatment, and price lower than 140.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need a 120 ml hair mask treatment, and price lower than 140.00 dollars [SEP] Ba"
+        }
+      ]
+    },
+    {
+      "episode": 96,
+      "instruction": "Instruction: i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        }
+      ]
+    },
+    {
+      "episode": 97,
+      "instruction": "Instruction: i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dol"
+        }
+      ]
+    },
+    {
+      "episode": 98,
+      "instruction": "Instruction: place order for a pack of 12 blue diamond almonds that is gluten free and has the pecan flavor, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] place order for a pack of 12 blue diamond almonds that is gluten free and has the"
+        }
+      ]
+    },
+    {
+      "episode": 99,
+      "instruction": "Instruction: i want to buy a folding storage box ottoman which i can easily install and has faux leather, the size of it should be 60x40x40cm, and price lower than 170.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i want to buy a folding storage box ottoman which i can easily install and has fa"
+        }
+      ]
+    },
+    {
+      "episode": 100,
+      "instruction": "Instruction: i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "done": false,
+      "truncated": true,
+      "trajectory_preview": [
+        {
+          "step": 0,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 1,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 3,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        },
+        {
+          "step": 4,
+          "action": "search",
+          "formatted_action": "search[direct llm action]",
+          "reward": 0.0,
+          "obs_preview": "Instruction: [SEP] i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price low"
+        }
+      ]
+    }
+  ]
+}

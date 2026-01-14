@@ -64,7 +64,9 @@ class EmbeddingBasedRLPolicy:
         if self.api_key:
             self.client = OpenAI(
                 api_key=self.api_key,
-                base_url=self.base_url
+                base_url=self.base_url,
+                timeout=30.0,  # ✅ Set 30 second timeout for API calls
+                max_retries=2   # ✅ Retry up to 2 times on failure
             )
             self.embeddings_available = True
             print(f"✓ Embedding-based RL Policy initialized with Alibaba Cloud {self.embedding_model}")
@@ -99,6 +101,11 @@ class EmbeddingBasedRLPolicy:
         Returns:
             Embedding vector (numpy array)
         """
+        # Validate input text (Bug #20 fix)
+        if text is None or not text or not text.strip():
+            print(f"Warning: Empty/null text provided to get_embedding(), using fallback")
+            return self._simple_embedding("default placeholder text")
+
         # Check cache first
         if text in self.embedding_cache:
             return self.embedding_cache[text]
@@ -110,7 +117,7 @@ class EmbeddingBasedRLPolicy:
         try:
             response = self.client.embeddings.create(
                 model=self.embedding_model,
-                input=text[:8000]  # Limit text length
+                input=text.strip()[:8000]  # Limit text length, strip whitespace
             )
             embedding = np.array(response.data[0].embedding)
 
@@ -199,9 +206,23 @@ class EmbeddingBasedRLPolicy:
             action = step.get('action', '')
             step_reward = step.get('reward', 0.0)
 
+            # Validate text inputs before embedding (Bug #21 fix: dimension mismatch)
+            if not state_text or not state_text.strip():
+                print(f"Warning: Skipping experience with empty state text")
+                continue
+            if not subgoal_text or not subgoal_text.strip():
+                print(f"Warning: Skipping experience with empty subgoal text")
+                continue
+
             # Get embeddings
             state_emb = self.get_embedding(state_text)
             subgoal_emb = self.get_embedding(subgoal_text)
+
+            # Double-check embedding dimensions (defensive programming)
+            if len(state_emb) != self.embedding_dimension or len(subgoal_emb) != self.embedding_dimension:
+                print(f"Warning: Skipping experience due to embedding dimension mismatch")
+                print(f"  State embedding: {len(state_emb)}D, Subgoal embedding: {len(subgoal_emb)}D, Expected: {self.embedding_dimension}D")
+                continue
 
             # Store experience
             self.experiences.append({

@@ -1,0 +1,460 @@
+{
+  "episodes": [
+    {
+      "episode": 51,
+      "success": true,
+      "reward": 0.95,
+      "steps": 14,
+      "rl_usage": 0.0,
+      "num_subgoals": 7,
+      "loop_detected": 1
+    },
+    {
+      "episode": 52,
+      "success": true,
+      "reward": 0.95,
+      "steps": 14,
+      "rl_usage": 0.0,
+      "num_subgoals": 7,
+      "loop_detected": 2
+    },
+    {
+      "episode": 53,
+      "success": true,
+      "reward": 1.2,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals": 8,
+      "loop_detected": 17
+    },
+    {
+      "episode": 54,
+      "success": true,
+      "reward": 0.95,
+      "steps": 14,
+      "rl_usage": 21.428571428571427,
+      "num_subgoals": 7,
+      "loop_detected": 18
+    },
+    {
+      "episode": 55,
+      "success": true,
+      "reward": 2.283333333333333,
+      "steps": 14,
+      "rl_usage": 14.285714285714285,
+      "num_subgoals": 7,
+      "loop_detected": 19
+    },
+    {
+      "episode": 56,
+      "success": true,
+      "reward": 1.2,
+      "steps": 100,
+      "rl_usage": 82.0,
+      "num_subgoals": 8,
+      "loop_detected": 34
+    },
+    {
+      "episode": 57,
+      "success": true,
+      "reward": 0.95,
+      "steps": 14,
+      "rl_usage": 57.14285714285714,
+      "num_subgoals": 7,
+      "loop_detected": 35
+    },
+    {
+      "episode": 58,
+      "success": true,
+      "reward": 2.283333333333333,
+      "steps": 14,
+      "rl_usage": 71.42857142857143,
+      "num_subgoals": 7,
+      "loop_detected": 36
+    },
+    {
+      "episode": 59,
+      "success": true,
+      "reward": 2.283333333333333,
+      "steps": 14,
+      "rl_usage": 50.0,
+      "num_subgoals": 7,
+      "loop_detected": 37
+    },
+    {
+      "episode": 60,
+      "success": true,
+      "reward": 0.95,
+      "steps": 14,
+      "rl_usage": 71.42857142857143,
+      "num_subgoals": 7,
+      "loop_detected": 38
+    },
+    {
+      "episode": 61,
+      "success": true,
+      "reward": 1.2,
+      "steps": 100,
+      "rl_usage": 89.0,
+      "num_subgoals": 8,
+      "loop_detected": 53
+    },
+    {
+      "episode": 62,
+      "success": false,
+      "reward": 0.85,
+      "steps": 100,
+      "rl_usage": 94.0,
+      "num_subgoals": 7,
+      "loop_detected": 68
+    },
+    {
+      "episode": 63,
+      "success": true,
+      "reward": 1.8166666666666667,
+      "steps": 14,
+      "rl_usage": 78.57142857142857,
+      "num_subgoals": 7,
+      "loop_detected": 70
+    },
+    {
+      "episode": 64,
+      "success": true,
+      "reward": 0.95,
+      "steps": 14,
+      "rl_usage": 42.857142857142854,
+      "num_subgoals": 7,
+      "loop_detected": 71
+    },
+    {
+      "episode": 65,
+      "success": true,
+      "reward": 2.283333333333333,
+      "steps": 14,
+      "rl_usage": 35.714285714285715,
+      "num_subgoals": 7,
+      "loop_detected": 72
+    },
+    {
+      "episode": 66,
+      "success": true,
+      "reward": 1.2,
+      "steps": 100,
+      "rl_usage": 94.0,
+      "num_subgoals": 8,
+      "loop_detected": 88
+    },
+    {
+      "episode": 67,
+      "success": true,
+      "reward": 0.95,
+      "steps": 14,
+      "rl_usage": 50.0,
+      "num_subgoals": 7,
+      "loop_detected": 89
+    },
+    {
+      "episode": 68,
+      "success": true,
+      "reward": 1.2,
+      "steps": 100,
+      "rl_usage": 91.0,
+      "num_subgoals": 8,
+      "loop_detected": 105
+    },
+    {
+      "episode": 69,
+      "success": true,
+      "reward": 0.95,
+      "steps": 14,
+      "rl_usage": 21.428571428571427,
+      "num_subgoals": 7,
+      "loop_detected": 106
+    },
+    {
+      "episode": 70,
+      "success": false,
+      "reward": 0.85,
+      "steps": 100,
+      "rl_usage": 91.0,
+      "num_subgoals": 7,
+      "loop_detected": 122
+    },
+    {
+      "episode": 71,
+      "success": true,
+      "reward": 1.2,
+      "steps": 100,
+      "rl_usage": 89.0,
+      "num_subgoals": 8,
+      "loop_detected": 138
+    },
+    {
+      "episode": 72,
+      "success": true,
+      "reward": 0.95,
+      "steps": 10,
+      "rl_usage": 30.0,
+      "num_subgoals": 7,
+      "loop_detected": 139
+    },
+    {
+      "episode": 73,
+      "success": true,
+      "reward": 1.2,
+      "steps": 100,
+      "rl_usage": 89.0,
+      "num_subgoals": 8,
+      "loop_detected": 155
+    },
+    {
+      "episode": 74,
+      "success": true,
+      "reward": 0.95,
+      "steps": 19,
+      "rl_usage": 94.73684210526315,
+      "num_subgoals": 7,
+      "loop_detected": 157
+    },
+    {
+      "episode": 75,
+      "success": true,
+      "reward": 0.95,
+      "steps": 14,
+      "rl_usage": 42.857142857142854,
+      "num_subgoals": 7,
+      "loop_detected": 158
+    },
+    {
+      "episode": 76,
+      "success": false,
+      "reward": 0.6,
+      "steps": 100,
+      "rl_usage": 85.0,
+      "num_subgoals": 7,
+      "loop_detected": 173
+    },
+    {
+      "episode": 77,
+      "success": true,
+      "reward": 1.2,
+      "steps": 100,
+      "rl_usage": 91.0,
+      "num_subgoals": 8,
+      "loop_detected": 189
+    },
+    {
+      "episode": 78,
+      "success": true,
+      "reward": 0.95,
+      "steps": 9,
+      "rl_usage": 33.33333333333333,
+      "num_subgoals": 7,
+      "loop_detected": 190
+    },
+    {
+      "episode": 79,
+      "success": false,
+      "reward": 0.6,
+      "steps": 100,
+      "rl_usage": 94.0,
+      "num_subgoals": 7,
+      "loop_detected": 203
+    },
+    {
+      "episode": 80,
+      "success": true,
+      "reward": 1.2,
+      "steps": 100,
+      "rl_usage": 89.0,
+      "num_subgoals": 8,
+      "loop_detected": 219
+    },
+    {
+      "episode": 81,
+      "success": true,
+      "reward": 1.2,
+      "steps": 100,
+      "rl_usage": 82.0,
+      "num_subgoals": 8,
+      "loop_detected": 234
+    },
+    {
+      "episode": 82,
+      "success": true,
+      "reward": 1.8166666666666667,
+      "steps": 15,
+      "rl_usage": 73.33333333333333,
+      "num_subgoals": 7,
+      "loop_detected": 235
+    },
+    {
+      "episode": 83,
+      "success": true,
+      "reward": 1.175,
+      "steps": 12,
+      "rl_usage": 83.33333333333334,
+      "num_subgoals": 7,
+      "loop_detected": 236
+    },
+    {
+      "episode": 84,
+      "success": true,
+      "reward": 1.8166666666666667,
+      "steps": 14,
+      "rl_usage": 100.0,
+      "num_subgoals": 7,
+      "loop_detected": 238
+    },
+    {
+      "episode": 85,
+      "success": true,
+      "reward": 1.5,
+      "steps": 100,
+      "rl_usage": 89.0,
+      "num_subgoals": 8,
+      "loop_detected": 254
+    },
+    {
+      "episode": 86,
+      "success": false,
+      "reward": 0.6,
+      "steps": 100,
+      "rl_usage": 92.0,
+      "num_subgoals": 7,
+      "loop_detected": 269
+    },
+    {
+      "episode": 87,
+      "success": true,
+      "reward": 1.2,
+      "steps": 100,
+      "rl_usage": 86.0,
+      "num_subgoals": 8,
+      "loop_detected": 284
+    },
+    {
+      "episode": 88,
+      "success": false,
+      "reward": 0.85,
+      "steps": 100,
+      "rl_usage": 88.0,
+      "num_subgoals": 8,
+      "loop_detected": 300
+    },
+    {
+      "episode": 89,
+      "success": true,
+      "reward": 0.95,
+      "steps": 9,
+      "rl_usage": 33.33333333333333,
+      "num_subgoals": 7,
+      "loop_detected": 301
+    },
+    {
+      "episode": 90,
+      "success": true,
+      "reward": 1.6166666666666667,
+      "steps": 19,
+      "rl_usage": 84.21052631578947,
+      "num_subgoals": 7,
+      "loop_detected": 302
+    },
+    {
+      "episode": 91,
+      "success": true,
+      "reward": 1.2,
+      "steps": 100,
+      "rl_usage": 91.0,
+      "num_subgoals": 8,
+      "loop_detected": 317
+    },
+    {
+      "episode": 92,
+      "success": true,
+      "reward": 2.15,
+      "steps": 11,
+      "rl_usage": 63.63636363636363,
+      "num_subgoals": 7,
+      "loop_detected": 318
+    },
+    {
+      "episode": 93,
+      "success": true,
+      "reward": 1.8166666666666667,
+      "steps": 15,
+      "rl_usage": 86.66666666666667,
+      "num_subgoals": 7,
+      "loop_detected": 320
+    },
+    {
+      "episode": 94,
+      "success": true,
+      "reward": 0.95,
+      "steps": 14,
+      "rl_usage": 92.85714285714286,
+      "num_subgoals": 7,
+      "loop_detected": 322
+    },
+    {
+      "episode": 95,
+      "success": true,
+      "reward": 1.2,
+      "steps": 100,
+      "rl_usage": 91.0,
+      "num_subgoals": 8,
+      "loop_detected": 338
+    },
+    {
+      "episode": 96,
+      "success": true,
+      "reward": 1.2,
+      "steps": 100,
+      "rl_usage": 92.0,
+      "num_subgoals": 7,
+      "loop_detected": 354
+    },
+    {
+      "episode": 97,
+      "success": true,
+      "reward": 1.8166666666666667,
+      "steps": 9,
+      "rl_usage": 88.88888888888889,
+      "num_subgoals": 7,
+      "loop_detected": 355
+    },
+    {
+      "episode": 98,
+      "success": true,
+      "reward": 0.95,
+      "steps": 9,
+      "rl_usage": 77.77777777777779,
+      "num_subgoals": 7,
+      "loop_detected": 356
+    },
+    {
+      "episode": 99,
+      "success": true,
+      "reward": 0.95,
+      "steps": 9,
+      "rl_usage": 66.66666666666666,
+      "num_subgoals": 7,
+      "loop_detected": 357
+    },
+    {
+      "episode": 100,
+      "success": true,
+      "reward": 1.2,
+      "steps": 100,
+      "rl_usage": 91.0,
+      "num_subgoals": 7,
+      "loop_detected": 373
+    }
+  ],
+  "metadata": {
+    "timestamp": "20251227_104540",
+    "start_episode": 51,
+    "end_episode": 100,
+    "total_episodes": 50
+  }
+}

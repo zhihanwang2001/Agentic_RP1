@@ -1,0 +1,5707 @@
+{
+  "experiment": "exp25_no_subgoal_controller",
+  "checkpoint_episode": 50,
+  "timestamp": "2025-12-31T12:22:13.976421",
+  "results_so_far": [
+    {
+      "episode": 1,
+      "instruction": "hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32155023653590886,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32155023653590886,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32155023653590886,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32155023653590886,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32155023653590886,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32155023653590886,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32155023653590886,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32155023653590886,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32155023653590886,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32155023653590886,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 2,
+      "instruction": "i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant 1.6 oz",
+          "action": "search[cruelty free woody deodorant 1.6 oz]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32578613380003424,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant 1.6 oz",
+          "action": "search[cruelty free woody deodorant 1.6 oz]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32578613380003424,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant 1.6 oz",
+          "action": "search[cruelty free woody deodorant 1.6 oz]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32578613380003424,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant 1.6 oz",
+          "action": "search[cruelty free woody deodorant 1.6 oz]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32578613380003424,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant 1.6 oz",
+          "action": "search[cruelty free woody deodorant 1.6 oz]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32578613380003424,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant 1.6 oz",
+          "action": "search[cruelty free woody deodorant 1.6 oz]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32578613380003424,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant 1.6 oz",
+          "action": "search[cruelty free woody deodorant 1.6 oz]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32578613380003424,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant 1.6 oz",
+          "action": "search[cruelty free woody deodorant 1.6 oz]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32578613380003424,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant 1.6 oz",
+          "action": "search[cruelty free woody deodorant 1.6 oz]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32578613380003424,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant 1.6 oz",
+          "action": "search[cruelty free woody deodorant 1.6 oz]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32578613380003424,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 3,
+      "instruction": "i need some draw string shorts that are official cleveland university. the need to be small and charcoal along with being machine washable, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 6,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 4,
+      "instruction": "i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 5,
+      "instruction": "i need a 120 ml hair mask treatment, and price lower than 140.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32739227469133614,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32739227469133614,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32739227469133614,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32739227469133614,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32739227469133614,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32739227469133614,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32739227469133614,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32739227469133614,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32739227469133614,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32739227469133614,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 6,
+      "instruction": "i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 80.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 1,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 7,
+      "instruction": "i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 8,
+      "instruction": "show me an one organic hair growth serum roller set for all hair types, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 1,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.29655294292389056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.29655294292389056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.29655294292389056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.29655294292389056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.29655294292389056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.29655294292389056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.29655294292389056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.29655294292389056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.29655294292389056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.29655294292389056,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 9,
+      "instruction": "i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33905468699000463,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33905468699000463,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33905468699000463,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33905468699000463,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33905468699000463,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33905468699000463,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33905468699000463,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33905468699000463,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33905468699000463,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33905468699000463,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 10,
+      "instruction": "i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 1,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 11,
+      "instruction": "i want to buy a folding storage box ottoman which i can easily install and has faux leather, the size of it should be 60x40x40cm, and price lower than 170.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with faux leather",
+          "action": "search[folding storage ottoman with faux leather]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.500757386193576,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with faux leather",
+          "action": "search[folding storage ottoman with faux leather]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.500757386193576,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with faux leather",
+          "action": "search[folding storage ottoman with faux leather]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.500757386193576,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with faux leather",
+          "action": "search[folding storage ottoman with faux leather]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.500757386193576,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with faux leather",
+          "action": "search[folding storage ottoman with faux leather]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.500757386193576,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with faux leather",
+          "action": "search[folding storage ottoman with faux leather]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.500757386193576,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with faux leather",
+          "action": "search[folding storage ottoman with faux leather]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.500757386193576,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with faux leather",
+          "action": "search[folding storage ottoman with faux leather]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.500757386193576,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with faux leather",
+          "action": "search[folding storage ottoman with faux leather]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.500757386193576,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with faux leather",
+          "action": "search[folding storage ottoman with faux leather]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.500757386193576,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 12,
+      "instruction": "i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30435534730799235,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30435534730799235,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30435534730799235,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30435534730799235,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30435534730799235,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30435534730799235,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30435534730799235,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30435534730799235,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30435534730799235,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30435534730799235,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 13,
+      "instruction": "show me an one organic hair growth serum roller set for all hair types, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32230546854332376,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32230546854332376,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32230546854332376,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32230546854332376,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32230546854332376,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32230546854332376,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32230546854332376,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32230546854332376,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32230546854332376,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32230546854332376,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 14,
+      "instruction": "i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 1,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 15,
+      "instruction": "place order for a pack of 12 blue diamond almonds that is gluten free and has the pecan flavor, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Blue Diamond almonds pecan flavor",
+          "action": "search[blue diamond almonds pecan flavor]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32022794998428056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Blue Diamond almonds pecan flavor",
+          "action": "search[blue diamond almonds pecan flavor]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32022794998428056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Blue Diamond almonds pecan flavor",
+          "action": "search[blue diamond almonds pecan flavor]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32022794998428056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Blue Diamond almonds pecan flavor",
+          "action": "search[blue diamond almonds pecan flavor]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32022794998428056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Blue Diamond almonds pecan flavor",
+          "action": "search[blue diamond almonds pecan flavor]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32022794998428056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Blue Diamond almonds pecan flavor",
+          "action": "search[blue diamond almonds pecan flavor]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32022794998428056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Blue Diamond almonds pecan flavor",
+          "action": "search[blue diamond almonds pecan flavor]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32022794998428056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Blue Diamond almonds pecan flavor",
+          "action": "search[blue diamond almonds pecan flavor]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32022794998428056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Blue Diamond almonds pecan flavor",
+          "action": "search[blue diamond almonds pecan flavor]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32022794998428056,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Blue Diamond almonds pecan flavor",
+          "action": "search[blue diamond almonds pecan flavor]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32022794998428056,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 16,
+      "instruction": "i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 80.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 1,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3323841283204226,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3323841283204226,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3323841283204226,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3323841283204226,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3323841283204226,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3323841283204226,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3323841283204226,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3323841283204226,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3323841283204226,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3323841283204226,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 17,
+      "instruction": "i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 18,
+      "instruction": "i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 80.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 1,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3363026283748567,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3363026283748567,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3363026283748567,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3363026283748567,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3363026283748567,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3363026283748567,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3363026283748567,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3363026283748567,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3363026283748567,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter coat in x-large under $80",
+          "action": "search[women's red faux fur lined winter coat in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3363026283748567,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 19,
+      "instruction": "i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 1,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3263683476763963,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3263683476763963,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3263683476763963,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3263683476763963,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3263683476763963,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3263683476763963,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3263683476763963,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3263683476763963,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3263683476763963,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3263683476763963,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 20,
+      "instruction": "i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3122133309779571,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3122133309779571,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3122133309779571,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3122133309779571,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3122133309779571,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3122133309779571,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3122133309779571,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3122133309779571,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3122133309779571,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for pink niuta hair towel wrap",
+          "action": "search[pink niuta hair towel wrap]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3122133309779571,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 21,
+      "instruction": "i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 80.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 1,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 22,
+      "instruction": "hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3137451386939771,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3137451386939771,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3137451386939771,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3137451386939771,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3137451386939771,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3137451386939771,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3137451386939771,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3137451386939771,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3137451386939771,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3137451386939771,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 23,
+      "instruction": "i need some draw string shorts that are official cleveland university. the need to be small and charcoal along with being machine washable, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 7,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 24,
+      "instruction": "i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta hair towel wrap'",
+          "action": "search['pink niuta hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3104653233570605,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta hair towel wrap'",
+          "action": "search['pink niuta hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3104653233570605,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta hair towel wrap'",
+          "action": "search['pink niuta hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3104653233570605,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta hair towel wrap'",
+          "action": "search['pink niuta hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3104653233570605,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta hair towel wrap'",
+          "action": "search['pink niuta hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3104653233570605,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta hair towel wrap'",
+          "action": "search['pink niuta hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3104653233570605,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta hair towel wrap'",
+          "action": "search['pink niuta hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3104653233570605,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta hair towel wrap'",
+          "action": "search['pink niuta hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3104653233570605,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta hair towel wrap'",
+          "action": "search['pink niuta hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3104653233570605,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta hair towel wrap'",
+          "action": "search['pink niuta hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3104653233570605,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 25,
+      "instruction": "i am looking fresh scent body lotion for dry skin, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for fresh scent body lotion for dry skin",
+          "action": "search[fresh scent body lotion for dry skin]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3327544296565191,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 26,
+      "instruction": "place order for a pack of 12 blue diamond almonds that is gluten free and has the pecan flavor, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan gluten free",
+          "action": "search[blue diamond almonds pecan gluten free]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.24179003409827232,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan gluten free",
+          "action": "search[blue diamond almonds pecan gluten free]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.24179003409827232,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan gluten free",
+          "action": "search[blue diamond almonds pecan gluten free]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.24179003409827232,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan gluten free",
+          "action": "search[blue diamond almonds pecan gluten free]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.24179003409827232,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan gluten free",
+          "action": "search[blue diamond almonds pecan gluten free]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.24179003409827232,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan gluten free",
+          "action": "search[blue diamond almonds pecan gluten free]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.24179003409827232,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan gluten free",
+          "action": "search[blue diamond almonds pecan gluten free]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.24179003409827232,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan gluten free",
+          "action": "search[blue diamond almonds pecan gluten free]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.24179003409827232,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan gluten free",
+          "action": "search[blue diamond almonds pecan gluten free]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.24179003409827232,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan gluten free",
+          "action": "search[blue diamond almonds pecan gluten free]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.24179003409827232,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 27,
+      "instruction": "i need some draw string shorts that are official cleveland university. the need to be small and charcoal along with being machine washable, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 8,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2389458163369427,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2389458163369427,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2389458163369427,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2389458163369427,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2389458163369427,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2389458163369427,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2389458163369427,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2389458163369427,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2389458163369427,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2389458163369427,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 28,
+      "instruction": "hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3244143422057869,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3244143422057869,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3244143422057869,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3244143422057869,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3244143422057869,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3244143422057869,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3244143422057869,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3244143422057869,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3244143422057869,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3244143422057869,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 29,
+      "instruction": "i want a pink niuta 2 pack hair towel wrap for dry hair, and price lower than 30.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta 2 pack hair towel wrap'",
+          "action": "search['pink niuta 2 pack hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2921521609194192,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta 2 pack hair towel wrap'",
+          "action": "search['pink niuta 2 pack hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2921521609194192,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta 2 pack hair towel wrap'",
+          "action": "search['pink niuta 2 pack hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2921521609194192,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta 2 pack hair towel wrap'",
+          "action": "search['pink niuta 2 pack hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2921521609194192,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta 2 pack hair towel wrap'",
+          "action": "search['pink niuta 2 pack hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2921521609194192,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta 2 pack hair towel wrap'",
+          "action": "search['pink niuta 2 pack hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2921521609194192,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta 2 pack hair towel wrap'",
+          "action": "search['pink niuta 2 pack hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2921521609194192,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta 2 pack hair towel wrap'",
+          "action": "search['pink niuta 2 pack hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2921521609194192,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta 2 pack hair towel wrap'",
+          "action": "search['pink niuta 2 pack hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2921521609194192,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for 'pink niuta 2 pack hair towel wrap'",
+          "action": "search['pink niuta 2 pack hair towel wrap']",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2921521609194192,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 30,
+      "instruction": "i need some draw string shorts that are official cleveland university. the need to be small and charcoal along with being machine washable, and price lower than 50.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 7,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for Cleveland University drawstring shorts",
+          "action": "search[cleveland university drawstring shorts]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.25154335777950887,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 31,
+      "instruction": "i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 6,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33146152956692787,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33146152956692787,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33146152956692787,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33146152956692787,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33146152956692787,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33146152956692787,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33146152956692787,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33146152956692787,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33146152956692787,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33146152956692787,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 32,
+      "instruction": "i need a 120 ml hair mask treatment, and price lower than 140.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32864779653806997,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32864779653806997,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32864779653806997,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32864779653806997,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32864779653806997,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32864779653806997,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32864779653806997,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32864779653806997,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32864779653806997,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for hair mask 120 ml",
+          "action": "search[hair mask 120 ml]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.32864779653806997,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 33,
+      "instruction": "i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 80.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 1,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33798608446388967,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 34,
+      "instruction": "show me an one organic hair growth serum roller set for all hair types, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 1,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30082252291411504,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30082252291411504,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30082252291411504,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30082252291411504,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30082252291411504,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30082252291411504,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30082252291411504,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30082252291411504,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30082252291411504,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller",
+          "action": "search[organic hair growth serum roller]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.30082252291411504,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 35,
+      "instruction": "i am looking for x-large, red color women faux fur lined winter warm jacket coat, and price lower than 80.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 1,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for women's red faux fur lined winter jacket in x-large under $80",
+          "action": "search[women's red faux fur lined winter jacket in x-large under $80]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33056007483588307,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 36,
+      "instruction": "i want to buy a folding storage box ottoman which i can easily install and has faux leather, the size of it should be 60x40x40cm, and price lower than 170.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with specific requirements",
+          "action": "search[folding storage ottoman with specific requirements]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.282119523311325,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with specific requirements",
+          "action": "search[folding storage ottoman with specific requirements]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.282119523311325,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with specific requirements",
+          "action": "search[folding storage ottoman with specific requirements]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.282119523311325,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with specific requirements",
+          "action": "search[folding storage ottoman with specific requirements]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.282119523311325,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with specific requirements",
+          "action": "search[folding storage ottoman with specific requirements]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.282119523311325,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with specific requirements",
+          "action": "search[folding storage ottoman with specific requirements]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.282119523311325,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with specific requirements",
+          "action": "search[folding storage ottoman with specific requirements]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.282119523311325,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with specific requirements",
+          "action": "search[folding storage ottoman with specific requirements]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.282119523311325,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with specific requirements",
+          "action": "search[folding storage ottoman with specific requirements]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.282119523311325,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for folding storage ottoman with specific requirements",
+          "action": "search[folding storage ottoman with specific requirements]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.282119523311325,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 37,
+      "instruction": "i am looking for a gluten free, 100% vegan plant based protein shake that is soy-free, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 1,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26589522995926457,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26589522995926457,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26589522995926457,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26589522995926457,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26589522995926457,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26589522995926457,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26589522995926457,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26589522995926457,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26589522995926457,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26589522995926457,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 38,
+      "instruction": "i am looking for a gluten free, 100% vegan plant based protein shake that is soy-free, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2680313643111865,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2680313643111865,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2680313643111865,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2680313643111865,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2680313643111865,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2680313643111865,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2680313643111865,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2680313643111865,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2680313643111865,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.2680313643111865,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 39,
+      "instruction": "hello, i'm looking for a pair of cargo pants for everyday casual wear? but also hiking-friendly. also, i want an orange pair please, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.306895161127512,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.306895161127512,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.306895161127512,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.306895161127512,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.306895161127512,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.306895161127512,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.306895161127512,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.306895161127512,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.306895161127512,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for orange cargo pants",
+          "action": "search[orange cargo pants]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.306895161127512,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 40,
+      "instruction": "place order for a pack of 12 blue diamond almonds that is gluten free and has the pecan flavor, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 5,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan",
+          "action": "search[blue diamond almonds pecan]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3040520835988406,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan",
+          "action": "search[blue diamond almonds pecan]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3040520835988406,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan",
+          "action": "search[blue diamond almonds pecan]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3040520835988406,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan",
+          "action": "search[blue diamond almonds pecan]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3040520835988406,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan",
+          "action": "search[blue diamond almonds pecan]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3040520835988406,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan",
+          "action": "search[blue diamond almonds pecan]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3040520835988406,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan",
+          "action": "search[blue diamond almonds pecan]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3040520835988406,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan",
+          "action": "search[blue diamond almonds pecan]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3040520835988406,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan",
+          "action": "search[blue diamond almonds pecan]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3040520835988406,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for blue diamond almonds pecan",
+          "action": "search[blue diamond almonds pecan]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3040520835988406,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 41,
+      "instruction": "i am looking for a gluten free, 100% vegan plant based protein shake that is soy-free, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.27829830388559285,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.27829830388559285,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.27829830388559285,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.27829830388559285,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.27829830388559285,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.27829830388559285,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.27829830388559285,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.27829830388559285,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.27829830388559285,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.27829830388559285,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 42,
+      "instruction": "i am looking for a gluten free, 100% vegan plant based protein shake that is soy-free, and price lower than 40.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 1,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26643818221127175,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26643818221127175,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26643818221127175,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26643818221127175,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26643818221127175,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26643818221127175,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26643818221127175,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26643818221127175,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26643818221127175,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for vegan protein shake",
+          "action": "search[vegan protein shake]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.26643818221127175,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 43,
+      "instruction": "show me an one organic hair growth serum roller set for all hair types, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.31178117632574126,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.31178117632574126,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.31178117632574126,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.31178117632574126,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.31178117632574126,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.31178117632574126,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.31178117632574126,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.31178117632574126,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.31178117632574126,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.31178117632574126,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 44,
+      "instruction": "i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 6,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.34185045882514814,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.34185045882514814,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.34185045882514814,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.34185045882514814,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.34185045882514814,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.34185045882514814,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.34185045882514814,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.34185045882514814,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.34185045882514814,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.34185045882514814,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 45,
+      "instruction": "i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 6,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant",
+          "action": "search[cruelty free deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33279866322881935,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant",
+          "action": "search[cruelty free deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33279866322881935,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant",
+          "action": "search[cruelty free deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33279866322881935,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant",
+          "action": "search[cruelty free deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33279866322881935,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant",
+          "action": "search[cruelty free deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33279866322881935,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant",
+          "action": "search[cruelty free deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33279866322881935,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant",
+          "action": "search[cruelty free deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33279866322881935,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant",
+          "action": "search[cruelty free deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33279866322881935,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant",
+          "action": "search[cruelty free deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33279866322881935,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant",
+          "action": "search[cruelty free deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33279866322881935,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 46,
+      "instruction": "i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 5,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant",
+          "action": "search[cruelty free woody deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3657886611109268,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant",
+          "action": "search[cruelty free woody deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3657886611109268,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant",
+          "action": "search[cruelty free woody deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3657886611109268,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant",
+          "action": "search[cruelty free woody deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3657886611109268,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant",
+          "action": "search[cruelty free woody deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3657886611109268,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant",
+          "action": "search[cruelty free woody deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3657886611109268,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant",
+          "action": "search[cruelty free woody deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3657886611109268,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant",
+          "action": "search[cruelty free woody deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3657886611109268,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant",
+          "action": "search[cruelty free woody deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3657886611109268,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free woody deodorant",
+          "action": "search[cruelty free woody deodorant]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3657886611109268,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 47,
+      "instruction": "show me an one organic hair growth serum roller set for all hair types, and price lower than 60.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33434707631539157,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33434707631539157,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33434707631539157,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33434707631539157,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33434707631539157,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33434707631539157,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33434707631539157,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33434707631539157,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33434707631539157,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for organic hair growth serum roller set",
+          "action": "search[organic hair growth serum roller set]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33434707631539157,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 48,
+      "instruction": "i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 1,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33626188500463866,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33626188500463866,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33626188500463866,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33626188500463866,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33626188500463866,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33626188500463866,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33626188500463866,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33626188500463866,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33626188500463866,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33626188500463866,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 49,
+      "instruction": "i am looking for a pair of men's size 10.5 black loafers with rubber soles, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 1,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for men's black loafers size 10.5 with rubber soles under $70",
+          "action": "search[men's black loafers size 10.5 with rubber soles under $70]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.33945043848136747,
+          "cumulative_reward": 0.0
+        }
+      ]
+    },
+    {
+      "episode": 50,
+      "instruction": "i need cruelty free deodorant that has a woody scent and is 1.6 oz, and price lower than 70.00 dollars",
+      "success": false,
+      "reward": 0.0,
+      "steps": 100,
+      "rl_usage": 0.0,
+      "num_subgoals_generated": 4,
+      "final_subgoal_idx": 0,
+      "done": false,
+      "truncated": true,
+      "trajectory_sample": [
+        {
+          "step": 0,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3368070988081881,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 1,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3368070988081881,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 2,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3368070988081881,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 3,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3368070988081881,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 4,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3368070988081881,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 5,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3368070988081881,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 6,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3368070988081881,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 7,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3368070988081881,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 8,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3368070988081881,
+          "cumulative_reward": 0.0
+        },
+        {
+          "step": 9,
+          "subgoal_idx": 0,
+          "subgoal": "Search for cruelty free deodorant with woody scent",
+          "action": "search[cruelty free deodorant with woody scent]",
+          "reward": 0.0,
+          "used_rl": false,
+          "rl_confidence": 0.3368070988081881,
+          "cumulative_reward": 0.0
+        }
+      ]
+    }
+  ]
+}

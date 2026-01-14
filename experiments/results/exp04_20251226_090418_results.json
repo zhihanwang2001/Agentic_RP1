@@ -1,0 +1,2639 @@
+{
+  "experiment_id": "exp04_20251226_090418",
+  "config": {
+    "llm": {
+      "base_url": "https://tbnx.plus7.plus/v1",
+      "provider": "claude",
+      "claude": {
+        "api_key": "sk-yH4qHNYVp1kXGa8B97Ia2lysOVoyDaefq23bZOYNY21hlCin",
+        "model": "claude-3-7-sonnet-20250219"
+      },
+      "gemini": {
+        "api_key": "sk-2QZ0ezYLgtNcT8aAF4enXSLYCAAiVKyM2qE5gNYJH9NRNXWA",
+        "model": "gemini-2.5-flash"
+      },
+      "gpt": {
+        "api_key": "sk-69g5gT70VzcSbHoBBPd3PCxC1p9sx0RG3zrlayWMfZO4ltuG",
+        "model": "gpt-4o"
+      },
+      "alibaba_cloud": {
+        "api_key": "sk-6bfb0a180e794208a403f17f99d035da",
+        "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "embedding_model": "text-embedding-v4",
+        "embedding_dimension": 1024
+      },
+      "temperature": 0.7,
+      "max_tokens": 2048,
+      "chain_of_thought": true
+    },
+    "rl": {
+      "algorithm": "PPO",
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "n_steps": 2048,
+      "batch_size": 64,
+      "n_epochs": 10,
+      "max_grad_norm": 0.5
+    },
+    "rl_executor": {
+      "state_dim": 256,
+      "hidden_dim": 256,
+      "action_dim": 50,
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "value_coef": 0.5,
+      "entropy_coef": 0.01,
+      "n_epochs": 10,
+      "batch_size": 64,
+      "buffer_capacity": 10000
+    },
+    "environment": {
+      "type": "webshop",
+      "max_steps": 100,
+      "render": false,
+      "webshop": {
+        "num_products": 1000,
+        "max_product_name_length": 50,
+        "search_results_limit": 10
+      },
+      "alfred": {
+        "scene_type": "kitchen",
+        "visual_resolution": [
+          224,
+          224
+        ]
+      }
+    },
+    "hierarchical": {
+      "max_subgoals": 10,
+      "subgoal_timeout": 20,
+      "subgoal_reward_scale": 0.1,
+      "enable_dynamic_adjustment": true
+    },
+    "training": {
+      "total_timesteps": 1000000,
+      "eval_freq": 10000,
+      "save_freq": 50000,
+      "log_interval": 100,
+      "n_eval_episodes": 10,
+      "seed": 42
+    },
+    "evaluation": {
+      "num_episodes": 100,
+      "metrics": [
+        "success_rate",
+        "average_reward",
+        "average_steps",
+        "subgoal_completion_rate"
+      ]
+    },
+    "paths": {
+      "data_dir": "./data",
+      "model_save_dir": "./experiments/models",
+      "log_dir": "./experiments/logs",
+      "tensorboard_dir": "./experiments/tensorboard"
+    },
+    "logging": {
+      "use_wandb": false,
+      "wandb_project": "hierarchical_rl_llm",
+      "log_level": "INFO"
+    }
+  },
+  "start_time": "2025-12-26T09:04:18.747695",
+  "episodes": [
+    {
+      "episode_id": 0,
+      "task_instruction": "I want a black leather jacket in size large with good reviews",
+      "task_attributes": {
+        "color": "black",
+        "material": "leather",
+        "size": "large",
+        "min_rating": 4.0
+      },
+      "start_time": "2025-12-26T09:04:18.747794",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 8.106231689453125e-06,
+      "mapping_time": 2.9931089878082275,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.743806"
+    },
+    {
+      "episode_id": 1,
+      "task_instruction": "Find a red cotton t-shirt under $30 with at least 4-star reviews",
+      "task_attributes": {
+        "color": "red",
+        "material": "cotton",
+        "max_price": 30,
+        "min_rating": 4.0
+      },
+      "start_time": "2025-12-26T09:04:21.743924",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 1.2159347534179688e-05,
+      "mapping_time": 0.0006711483001708984,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.746498"
+    },
+    {
+      "episode_id": 2,
+      "task_instruction": "I want a facial cleanser for sensitive skin, fragrance-free, 8oz bottle under $20",
+      "task_attributes": {
+        "skin_type": "sensitive",
+        "features": [
+          "fragrance-free"
+        ],
+        "size": "8oz",
+        "max_price": 20
+      },
+      "start_time": "2025-12-26T09:04:21.746569",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 6.67572021484375e-06,
+      "mapping_time": 0.0005137920379638672,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.750751"
+    },
+    {
+      "episode_id": 3,
+      "task_instruction": "Find blue jeans in size 32x32, straight fit, made of denim under $60",
+      "task_attributes": {
+        "color": "blue",
+        "size": "32x32",
+        "fit": "straight",
+        "material": "denim",
+        "max_price": 60
+      },
+      "start_time": "2025-12-26T09:04:21.750837",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 9.298324584960938e-06,
+      "mapping_time": 0.0003256797790527344,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.752614"
+    },
+    {
+      "episode_id": 4,
+      "task_instruction": "I want a gaming mouse with RGB lighting and at least 16000 DPI, budget $80",
+      "task_attributes": {
+        "type": "gaming",
+        "features": [
+          "RGB lighting"
+        ],
+        "min_dpi": 16000,
+        "max_price": 80
+      },
+      "start_time": "2025-12-26T09:04:21.752751",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 5.4836273193359375e-06,
+      "mapping_time": 0.00031375885009765625,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.754267"
+    },
+    {
+      "episode_id": 5,
+      "task_instruction": "I need resistance bands set with 5 different levels, includes door anchor under $30",
+      "task_attributes": {
+        "type": "set",
+        "levels": 5,
+        "features": [
+          "door anchor"
+        ],
+        "max_price": 30
+      },
+      "start_time": "2025-12-26T09:04:21.754324",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 4.5299530029296875e-06,
+      "mapping_time": 0.0002951622009277344,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.755710"
+    },
+    {
+      "episode_id": 6,
+      "task_instruction": "Find running shoes for men, size 10, with cushioning support under $100",
+      "task_attributes": {
+        "type": "running",
+        "gender": "men",
+        "size": 10,
+        "features": [
+          "cushioning"
+        ],
+        "max_price": 100
+      },
+      "start_time": "2025-12-26T09:04:21.755770",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 4.76837158203125e-06,
+      "mapping_time": 0.00030803680419921875,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.757109"
+    },
+    {
+      "episode_id": 7,
+      "task_instruction": "I need a bathrobe in size large, cotton material, soft and absorbent, under $50",
+      "task_attributes": {
+        "size": "large",
+        "material": "cotton",
+        "features": [
+          "soft",
+          "absorbent"
+        ],
+        "max_price": 50
+      },
+      "start_time": "2025-12-26T09:04:21.757147",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 8.106231689453125e-06,
+      "mapping_time": 0.0002644062042236328,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.758715"
+    },
+    {
+      "episode_id": 8,
+      "task_instruction": "I need a travel pillow with memory foam, neck support, machine washable under $25",
+      "task_attributes": {
+        "material": "memory foam",
+        "features": [
+          "neck support",
+          "machine washable"
+        ],
+        "max_price": 25
+      },
+      "start_time": "2025-12-26T09:04:21.758785",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 3.337860107421875e-06,
+      "mapping_time": 0.0003228187561035156,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.760028"
+    },
+    {
+      "episode_id": 9,
+      "task_instruction": "I need sunglasses with UV400 protection, polarized lenses, metal frame under $50",
+      "task_attributes": {
+        "features": [
+          "UV400 protection",
+          "polarized"
+        ],
+        "frame_material": "metal",
+        "max_price": 50
+      },
+      "start_time": "2025-12-26T09:04:21.760064",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 2.86102294921875e-06,
+      "mapping_time": 0.0002396106719970703,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.761099"
+    },
+    {
+      "episode_id": 10,
+      "task_instruction": "Find a laptop with at least 16GB RAM and 512GB SSD storage under $1000",
+      "task_attributes": {
+        "min_ram": "16GB",
+        "min_storage": "512GB",
+        "storage_type": "SSD",
+        "max_price": 1000
+      },
+      "start_time": "2025-12-26T09:04:21.761132",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 3.0994415283203125e-06,
+      "mapping_time": 0.000255584716796875,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.762281"
+    },
+    {
+      "episode_id": 11,
+      "task_instruction": "Find a protein powder, chocolate flavor, whey isolate, 2lb container under $35",
+      "task_attributes": {
+        "flavor": "chocolate",
+        "type": "whey isolate",
+        "size": "2lb",
+        "max_price": 35
+      },
+      "start_time": "2025-12-26T09:04:21.762314",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 3.0994415283203125e-06,
+      "mapping_time": 0.00026226043701171875,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.765396"
+    },
+    {
+      "episode_id": 12,
+      "task_instruction": "I need running shorts for women, size medium, with pockets, quick-dry material under $30",
+      "task_attributes": {
+        "type": "running shorts",
+        "gender": "women",
+        "size": "medium",
+        "features": [
+          "pockets",
+          "quick-dry"
+        ],
+        "max_price": 30
+      },
+      "start_time": "2025-12-26T09:04:21.765433",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 3.0994415283203125e-06,
+      "mapping_time": 0.00028443336486816406,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.766660"
+    },
+    {
+      "episode_id": 13,
+      "task_instruction": "I need wireless bluetooth headphones with noise cancellation, budget is $150",
+      "task_attributes": {
+        "type": "wireless",
+        "features": [
+          "bluetooth",
+          "noise cancellation"
+        ],
+        "max_price": 150
+      },
+      "start_time": "2025-12-26T09:04:21.766689",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 3.0994415283203125e-06,
+      "mapping_time": 0.0002899169921875,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.767871"
+    },
+    {
+      "episode_id": 14,
+      "task_instruction": "Find a wireless phone charger, fast charging 15W, works with iPhone, under $30",
+      "task_attributes": {
+        "type": "wireless",
+        "power": "15W",
+        "compatibility": [
+          "iPhone"
+        ],
+        "max_price": 30
+      },
+      "start_time": "2025-12-26T09:04:21.767900",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 2.86102294921875e-06,
+      "mapping_time": 0.00026297569274902344,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.769118"
+    },
+    {
+      "episode_id": 15,
+      "task_instruction": "Find a dog bed for large breed, washable cover, orthopedic support, under $80",
+      "task_attributes": {
+        "size": "large breed",
+        "features": [
+          "washable cover",
+          "orthopedic"
+        ],
+        "max_price": 80
+      },
+      "start_time": "2025-12-26T09:04:21.769145",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 2.384185791015625e-06,
+      "mapping_time": 0.00024628639221191406,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.771686"
+    },
+    {
+      "episode_id": 16,
+      "task_instruction": "Find a standing desk converter, adjustable height, at least 32 inch width under $150",
+      "task_attributes": {
+        "type": "converter",
+        "features": [
+          "adjustable height"
+        ],
+        "min_width": "32 inch",
+        "max_price": 150
+      },
+      "start_time": "2025-12-26T09:04:21.771717",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 3.337860107421875e-06,
+      "mapping_time": 0.0002734661102294922,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.773022"
+    },
+    {
+      "episode_id": 17,
+      "task_instruction": "Find winter gloves, touchscreen compatible, waterproof, size large under $30",
+      "task_attributes": {
+        "season": "winter",
+        "features": [
+          "touchscreen compatible",
+          "waterproof"
+        ],
+        "size": "large",
+        "max_price": 30
+      },
+      "start_time": "2025-12-26T09:04:21.773052",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 2.1457672119140625e-06,
+      "mapping_time": 0.00025010108947753906,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.774860"
+    },
+    {
+      "episode_id": 18,
+      "task_instruction": "Find a wall clock with silent movement, 12 inch diameter, modern design under $40",
+      "task_attributes": {
+        "features": [
+          "silent movement"
+        ],
+        "size": "12 inch",
+        "style": "modern",
+        "max_price": 40
+      },
+      "start_time": "2025-12-26T09:04:21.774897",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 1.6689300537109375e-06,
+      "mapping_time": 0.00028228759765625,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.776118"
+    },
+    {
+      "episode_id": 19,
+      "task_instruction": "I need a backpack with laptop compartment, water-resistant, at least 20L capacity under $70",
+      "task_attributes": {
+        "features": [
+          "laptop compartment",
+          "water-resistant"
+        ],
+        "min_capacity": "20L",
+        "max_price": 70
+      },
+      "start_time": "2025-12-26T09:04:21.776151",
+      "steps": [
+        {
+          "step": 1,
+          "action": "search",
+          "action_id": 0,
+          "reward": 0.2,
+          "cumulative_reward": 0.2,
+          "done": false,
+          "page": "search_results",
+          "mapping_confidence": 0.5114628175658071
+        },
+        {
+          "step": 2,
+          "action": "click_item_1",
+          "action_id": 2,
+          "reward": 0.3,
+          "cumulative_reward": 0.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.6543827232179895
+        },
+        {
+          "step": 3,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.0,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.40759734618952
+        },
+        {
+          "step": 4,
+          "action": "add_to_cart",
+          "action_id": 50,
+          "reward": 0.5,
+          "cumulative_reward": 1.5,
+          "done": false,
+          "page": "product_detail",
+          "mapping_confidence": 0.7971227986405092
+        },
+        {
+          "step": 5,
+          "action": "checkout",
+          "action_id": 51,
+          "reward": 1.0,
+          "cumulative_reward": 2.5,
+          "done": true,
+          "page": "product_detail",
+          "mapping_confidence": 0.824870907266441
+        }
+      ],
+      "llm_subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "mapped_actions": [
+        "search",
+        "click_item_1",
+        "add_to_cart",
+        "add_to_cart",
+        "checkout"
+      ],
+      "mapping_confidences": [
+        0.5114628175658071,
+        0.6543827232179895,
+        0.40759734618952,
+        0.7971227986405092,
+        0.824870907266441
+      ],
+      "rewards": [
+        0.2,
+        0.3,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "total_reward": 2.5,
+      "success": true,
+      "total_steps": 5,
+      "llm_generation_time": 2.384185791015625e-06,
+      "mapping_time": 0.0002567768096923828,
+      "effective_actions": 5,
+      "action_effectiveness": 1.0,
+      "end_time": "2025-12-26T09:04:21.777248"
+    }
+  ],
+  "end_time": "2025-12-26T09:04:21.777272",
+  "statistics": {
+    "total_episodes": 20,
+    "successful_episodes": 20,
+    "success_rate": 1.0,
+    "avg_steps": 5.0,
+    "avg_reward": 2.5,
+    "avg_llm_subgoals": 5.0,
+    "avg_mapped_actions": 5.0,
+    "avg_llm_time": 4.625320434570312e-06,
+    "avg_mapping_time": 0.14995137453079224,
+    "avg_mapping_confidence": 0.6390873185760532,
+    "avg_action_effectiveness": 1.0
+  }
+}

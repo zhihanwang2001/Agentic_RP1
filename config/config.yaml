@@ -11,7 +11,7 @@ llm:
   # Model configurations per provider
   claude:
     api_key: "sk-yH4qHNYVp1kXGa8B97Ia2lysOVoyDaefq23bZOYNY21hlCin"
-    model: "claude-3-7-sonnet-20250219"  # or "claude-4-sonnet", "claude-opus-4-5-20251101"
+    model: "claude-3-7-sonnet-20250219"  # Revert to claude-3.7 (known working)
 
   gemini:
     api_key: "sk-2QZ0ezYLgtNcT8aAF4enXSLYCAAiVKyM2qE5gNYJH9NRNXWA"
@@ -23,7 +23,7 @@ llm:
 
   # Alibaba Cloud DashScope Configuration (for embeddings)
   alibaba_cloud:
-    api_key: "sk-6bfb0a180e794208a403f17f99d035da"
+    api_key: "sk-5d85a2d3d11141f8a7aada3ca03b3a04"
     base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
     embedding_model: "text-embedding-v4"
     embedding_dimension: 1024

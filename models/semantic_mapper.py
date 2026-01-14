@@ -125,6 +125,11 @@ class SemanticMapper:
         Returns:
             Embedding vector (numpy array)
         """
+        # Validate input text (Bug #20 fix)
+        if text is None or not text or not text.strip():
+            print(f"Warning: Empty/null text provided to get_embedding(), using fallback")
+            return self._simple_embedding("default placeholder text")
+
         # Check cache first
         if text in self.embedding_cache:
             return self.embedding_cache[text]
@@ -136,7 +141,7 @@ class SemanticMapper:
         try:
             response = self.client.embeddings.create(
                 model=self.embedding_model,
-                input=text
+                input=text.strip()[:8000]  # Limit text length, strip whitespace
             )
             embedding = np.array(response.data[0].embedding)
 
@@ -146,8 +151,8 @@ class SemanticMapper:
             return embedding
 
         except Exception as e:
-            print(f"Error getting embedding for '{text}': {e}")
-            return self._simple_embedding(text)
+            print(f"Error getting embedding for '{text[:50] if text else 'empty'}...': {e}")
+            return self._simple_embedding(text if text else "default")
 
     def _simple_embedding(self, text: str) -> np.ndarray:
         """

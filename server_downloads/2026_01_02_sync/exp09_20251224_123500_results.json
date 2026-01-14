@@ -1,0 +1,2378 @@
+{
+  "experiment_id": "exp09_20251224_123500",
+  "method": "LLM+RL Co-Evolution Training (Exp#9)",
+  "alignment": {
+    "readme_sections": [
+      "5.1",
+      "3.2"
+    ],
+    "todo_tasks": [
+      "3.2",
+      "4.2",
+      "5.3"
+    ],
+    "research_value": "First LLM+RL Bidirectional Co-Evolution (README 5.1 \u5b8c\u5168\u5b9e\u73b0)"
+  },
+  "episodes": 20,
+  "success_rate": 1.0,
+  "avg_reward": 2.5,
+  "avg_rl_usage_rate": 0.7400000000000001,
+  "fewshot_statistics": {
+    "total_examples": 20,
+    "success_rate": 1.0,
+    "avg_reward": 2.5,
+    "strategy_distribution": {
+      "conservative": 5,
+      "aggressive": 15
+    },
+    "num_successes": 20,
+    "num_failures": 0
+  },
+  "rl_policy_statistics": {
+    "total_experiences": 100,
+    "unique_actions": 4,
+    "action_distribution": {
+      "add_to_cart": 40,
+      "checkout": 20,
+      "click_item_0": 20,
+      "search": 20
+    },
+    "avg_rewards_per_action": {
+      "search": 0.20000000000000004,
+      "click_item_0": 0.29999999999999993,
+      "add_to_cart": 0.5,
+      "checkout": 1.0
+    },
+    "embedding_cache_size": 0
+  },
+  "prompt_optimizer_statistics": {
+    "current_strategy": "aggressive",
+    "strategy_switches": 1,
+    "strategy_performance": {
+      "conservative": {
+        "episodes": 5,
+        "successes": 5,
+        "total_reward": 12.5,
+        "avg_success_rate": 1.0
+      },
+      "aggressive": {
+        "episodes": 75,
+        "successes": 75,
+        "total_reward": 187.5,
+        "avg_success_rate": 1.0
+      },
+      "exploratory": {
+        "episodes": 0,
+        "successes": 0,
+        "total_reward": 0.0,
+        "avg_success_rate": 0.0
+      },
+      "rl_guided": {
+        "episodes": 0,
+        "successes": 0,
+        "total_reward": 0.0,
+        "avg_success_rate": 0.0
+      },
+      "balanced": {
+        "episodes": 0,
+        "successes": 0,
+        "total_reward": 0.0,
+        "avg_success_rate": 0.0
+      }
+    },
+    "recent_performance_trend": [
+      {
+        "strategy": "aggressive",
+        "success_rate": 1.0,
+        "avg_reward": 2.5
+      },
+      {
+        "strategy": "aggressive",
+        "success_rate": 1.0,
+        "avg_reward": 2.5
+      },
+      {
+        "strategy": "aggressive",
+        "success_rate": 1.0,
+        "avg_reward": 2.5
+      },
+      {
+        "strategy": "aggressive",
+        "success_rate": 1.0,
+        "avg_reward": 2.5
+      },
+      {
+        "strategy": "aggressive",
+        "success_rate": 1.0,
+        "avg_reward": 2.5
+      },
+      {
+        "strategy": "aggressive",
+        "success_rate": 1.0,
+        "avg_reward": 2.5
+      },
+      {
+        "strategy": "aggressive",
+        "success_rate": 1.0,
+        "avg_reward": 2.5
+      },
+      {
+        "strategy": "aggressive",
+        "success_rate": 1.0,
+        "avg_reward": 2.5
+      },
+      {
+        "strategy": "aggressive",
+        "success_rate": 1.0,
+        "avg_reward": 2.5
+      },
+      {
+        "strategy": "aggressive",
+        "success_rate": 1.0,
+        "avg_reward": 2.5
+      }
+    ]
+  },
+  "episode_results": [
+    {
+      "episode": 1,
+      "instruction": "Find a red cotton t-shirt under $30 with at least 4-star reviews",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: I want a mechanical keyboard with Cherry MX switches, RGB backlight, under $120\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: I want a mechanical keyboard with Cherry MX switches, RGB backlight, under $120\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Vhomes Lights Reclaimed Wood Console Table The Gen - $$877.80\n  [1] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [2] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [3] 100% PURE Glossy Locks: Repair Shampoo (13.5 Fl Oz - $$34.00\n  [4] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: I want a mechanical keyboard with Cherry MX switches, RGB backlight, under $120\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: I want a mechanical keyboard with Cherry MX switches, RGB backlight, under $120\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: I want a mechanical keyboard with Cherry MX switches, RGB backlight, under $120\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 0,
+      "fallback_count": 5,
+      "rl_usage_rate": 0.0,
+      "replan_count": 0,
+      "strategy": "conservative",
+      "num_steps": 5,
+      "rl_avg_confidence": 0.0
+    },
+    {
+      "episode": 2,
+      "instruction": "I need wireless bluetooth headphones with noise cancellation, budget is $150",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: I need resistance bands set with 5 different levels, includes door anchor under $30\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: I need resistance bands set with 5 different levels, includes door anchor under $30\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Vhomes Lights Reclaimed Wood Console Table The Gen - $$877.80\n  [1] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [2] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [3] 100% PURE Glossy Locks: Repair Shampoo (13.5 Fl Oz - $$34.00\n  [4] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: I need resistance bands set with 5 different levels, includes door anchor under $30\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 0.9732050807568877
+        },
+        {
+          "state": "Instruction: I need resistance bands set with 5 different levels, includes door anchor under $30\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 0.9825741858350554
+        },
+        {
+          "state": "Instruction: I need resistance bands set with 5 different levels, includes door anchor under $30\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 0.9825741858350554
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 3,
+      "fallback_count": 2,
+      "rl_usage_rate": 0.6,
+      "replan_count": 0,
+      "strategy": "conservative",
+      "num_steps": 5,
+      "rl_avg_confidence": 0.5876706904853997
+    },
+    {
+      "episode": 3,
+      "instruction": "Find a laptop with at least 16GB RAM and 512GB SSD storage under $1000",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: Find a stainless steel water bottle, 32oz capacity, BPA-free and under $25\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: Find a stainless steel water bottle, 32oz capacity, BPA-free and under $25\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [1] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [2] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99\n  [3] Avon Anew Dark Circle Corrector Dual Eye System 2  - $$8.50\n  [4] OluKai MEA Ola - Men's Supportive Sandal Charcoal/ - $N/A",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 1.4632993161855452
+        },
+        {
+          "state": "Instruction: Find a stainless steel water bottle, 32oz capacity, BPA-free and under $25\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Pointed Toe Pumps Shoes, Stiletto Plaid Leather High Heels, Sexy Elegant Party Wedding Work Court Sh\n  Price: $N/A\n  Description: \u2605Detailed parameters:Upper material: microfiber check patternInside material: leatherShoe sole material: rubber soleToe shape: pointedHeel shape: stilettoHeel height: super high heelsuitable season: s",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 1.8013294953620722
+        },
+        {
+          "state": "Instruction: Find a stainless steel water bottle, 32oz capacity, BPA-free and under $25\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Pointed Toe Pumps Shoes, Stiletto Plaid Leather High Heels, Sexy Elegant Party Wedding Work Court Sh\n  Price: $N/A\n  Description: \u2605Detailed parameters:Upper material: microfiber check patternInside material: leatherShoe sole material: rubber soleToe shape: pointedHeel shape: stilettoHeel height: super high heelsuitable season: s\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 1.81069860044024
+        },
+        {
+          "state": "Instruction: Find a stainless steel water bottle, 32oz capacity, BPA-free and under $25\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Pointed Toe Pumps Shoes, Stiletto Plaid Leather High Heels, Sexy Elegant Party Wedding Work Court Sh\n  Price: $N/A\n  Description: \u2605Detailed parameters:Upper material: microfiber check patternInside material: leatherShoe sole material: rubber soleToe shape: pointedHeel shape: stilettoHeel height: super high heelsuitable season: s\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 1.4825741858350554
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 4,
+      "fallback_count": 1,
+      "rl_usage_rate": 0.8,
+      "replan_count": 0,
+      "strategy": "conservative",
+      "num_steps": 5,
+      "rl_avg_confidence": 1.3115803195645825
+    },
+    {
+      "episode": 4,
+      "instruction": "I want a black leather jacket in size large with good reviews",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: I need running shorts for women, size medium, with pockets, quick-dry material under $30\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: I need running shorts for women, size medium, with pockets, quick-dry material under $30\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Vhomes Lights Reclaimed Wood Console Table The Gen - $$877.80\n  [1] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [2] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [3] 100% PURE Glossy Locks: Repair Shampoo (13.5 Fl Oz - $$34.00\n  [4] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 1.8599319657044238
+        },
+        {
+          "state": "Instruction: I need running shorts for women, size medium, with pockets, quick-dry material under $30\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 1.8964101615137756
+        },
+        {
+          "state": "Instruction: I need running shorts for women, size medium, with pockets, quick-dry material under $30\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 1.9318150383367776
+        },
+        {
+          "state": "Instruction: I need running shorts for women, size medium, with pockets, quick-dry material under $30\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 1.9318150383367776
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 4,
+      "fallback_count": 1,
+      "rl_usage_rate": 0.8,
+      "replan_count": 0,
+      "strategy": "conservative",
+      "num_steps": 5,
+      "rl_avg_confidence": 1.523994440778351
+    },
+    {
+      "episode": 5,
+      "instruction": "Find running shoes for men, size 10, with cushioning support under $100",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: I need a backpack with laptop compartment, water-resistant, at least 20L capacity under $70\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": true,
+          "rl_confidence": 0.6659688977755238
+        },
+        {
+          "state": "Instruction: I need a backpack with laptop compartment, water-resistant, at least 20L capacity under $70\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Vhomes Lights Reclaimed Wood Console Table The Gen - $$877.80\n  [1] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [2] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [3] 100% PURE Glossy Locks: Repair Shampoo (13.5 Fl Oz - $$34.00\n  [4] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 1.5412245916112313
+        },
+        {
+          "state": "Instruction: I need a backpack with laptop compartment, water-resistant, at least 20L capacity under $70\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 2.7329145584562085
+        },
+        {
+          "state": "Instruction: I need a backpack with laptop compartment, water-resistant, at least 20L capacity under $70\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 2.7683194352792104
+        },
+        {
+          "state": "Instruction: I need a backpack with laptop compartment, water-resistant, at least 20L capacity under $70\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 2.4318150383367776
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 5,
+      "fallback_count": 0,
+      "rl_usage_rate": 1.0,
+      "replan_count": 0,
+      "strategy": "conservative",
+      "num_steps": 5,
+      "rl_avg_confidence": 2.02804850429179
+    },
+    {
+      "episode": 6,
+      "instruction": "I need a yoga mat that is at least 6mm thick and non-slip, preferably under $50",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: I want a gaming mouse with RGB lighting and at least 16000 DPI, budget $80\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: I want a gaming mouse with RGB lighting and at least 16000 DPI, budget $80\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Vhomes Lights Reclaimed Wood Console Table The Gen - $$877.80\n  [1] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [2] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [3] 100% PURE Glossy Locks: Repair Shampoo (13.5 Fl Oz - $$34.00\n  [4] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 2.8898979485566354
+        },
+        {
+          "state": "Instruction: I want a gaming mouse with RGB lighting and at least 16000 DPI, budget $80\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 3.575864071481033
+        },
+        {
+          "state": "Instruction: I want a gaming mouse with RGB lighting and at least 16000 DPI, budget $80\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: I want a gaming mouse with RGB lighting and at least 16000 DPI, budget $80\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 2.947722557505166
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 3,
+      "fallback_count": 2,
+      "rl_usage_rate": 0.6,
+      "replan_count": 0,
+      "strategy": "aggressive",
+      "num_steps": 5,
+      "rl_avg_confidence": 1.882696915508567
+    },
+    {
+      "episode": 7,
+      "instruction": "Find a stainless steel water bottle, 32oz capacity, BPA-free and under $25",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: Find a wireless phone charger, fast charging 15W, works with iPhone, under $30\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: Find a wireless phone charger, fast charging 15W, works with iPhone, under $30\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Vhomes Lights Reclaimed Wood Console Table The Gen - $$877.80\n  [1] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [2] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [3] 100% PURE Glossy Locks: Repair Shampoo (13.5 Fl Oz - $$34.00\n  [4] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 3.3898979485566354
+        },
+        {
+          "state": "Instruction: Find a wireless phone charger, fast charging 15W, works with iPhone, under $30\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 4.4039884860862175
+        },
+        {
+          "state": "Instruction: Find a wireless phone charger, fast charging 15W, works with iPhone, under $30\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 4.4320958013207195
+        },
+        {
+          "state": "Instruction: Find a wireless phone charger, fast charging 15W, works with iPhone, under $30\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 3,
+      "fallback_count": 2,
+      "rl_usage_rate": 0.6,
+      "replan_count": 0,
+      "strategy": "aggressive",
+      "num_steps": 5,
+      "rl_avg_confidence": 2.4451964471927146
+    },
+    {
+      "episode": 8,
+      "instruction": "I want a gaming mouse with RGB lighting and at least 16000 DPI, budget $80",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: Find a red cotton t-shirt under $30 with at least 4-star reviews\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: Find a red cotton t-shirt under $30 with at least 4-star reviews\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Vhomes Lights Reclaimed Wood Console Table The Gen - $$877.80\n  [1] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [2] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [3] 100% PURE Glossy Locks: Repair Shampoo (13.5 Fl Oz - $$34.00\n  [4] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 3.5120955864630137
+        },
+        {
+          "state": "Instruction: Find a red cotton t-shirt under $30 with at least 4-star reviews\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 3.622169571343149
+        },
+        {
+          "state": "Instruction: Find a red cotton t-shirt under $30 with at least 4-star reviews\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 3.739033453669089
+        },
+        {
+          "state": "Instruction: Find a red cotton t-shirt under $30 with at least 4-star reviews\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 3.739033453669089
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 4,
+      "fallback_count": 1,
+      "rl_usage_rate": 0.8,
+      "replan_count": 0,
+      "strategy": "aggressive",
+      "num_steps": 5,
+      "rl_avg_confidence": 2.9224664130288684
+    },
+    {
+      "episode": 9,
+      "instruction": "Find blue jeans in size 32x32, straight fit, made of denim under $60",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: I want a cast iron skillet, 12 inch diameter, pre-seasoned, under $40\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: I want a cast iron skillet, 12 inch diameter, pre-seasoned, under $40\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Vhomes Lights Reclaimed Wood Console Table The Gen - $$877.80\n  [1] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [2] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [3] 100% PURE Glossy Locks: Repair Shampoo (13.5 Fl Oz - $$34.00\n  [4] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 4.331319304793945
+        },
+        {
+          "state": "Instruction: I want a cast iron skillet, 12 inch diameter, pre-seasoned, under $40\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 5.687032234539699
+        },
+        {
+          "state": "Instruction: I want a cast iron skillet, 12 inch diameter, pre-seasoned, under $40\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 5.7292510668716075
+        },
+        {
+          "state": "Instruction: I want a cast iron skillet, 12 inch diameter, pre-seasoned, under $40\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 4.4167534084508695
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 4,
+      "fallback_count": 1,
+      "rl_usage_rate": 0.8,
+      "replan_count": 0,
+      "strategy": "aggressive",
+      "num_steps": 5,
+      "rl_avg_confidence": 4.032871202931224
+    },
+    {
+      "episode": 10,
+      "instruction": "I need a backpack with laptop compartment, water-resistant, at least 20L capacity under $70",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: Find a dog bed for large breed, washable cover, orthopedic support, under $80\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: Find a dog bed for large breed, washable cover, orthopedic support, under $80\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [1] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [2] SheIn Women's Sexy One Shoulder Sleeveless Cutout  - $$19.99$27.99\n  [3] Avon Anew Dark Circle Corrector Dual Eye System 2  - $$8.50\n  [4] Viracy Women's Short Sleeve V-Neck Casual Flowy Tu - $$16.99$26.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 4.831319304793945
+        },
+        {
+          "state": "Instruction: Find a dog bed for large breed, washable cover, orthopedic support, under $80\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Pointed Toe Pumps Shoes, Stiletto Plaid Leather High Heels, Sexy Elegant Party Wedding Work Court Sh\n  Price: $N/A\n  Description: \u2605Detailed parameters:Upper material: microfiber check patternInside material: leatherShoe sole material: rubber soleToe shape: pointedHeel shape: stilettoHeel height: super high heelsuitable season: s",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 6.515156649144884
+        },
+        {
+          "state": "Instruction: Find a dog bed for large breed, washable cover, orthopedic support, under $80\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Pointed Toe Pumps Shoes, Stiletto Plaid Leather High Heels, Sexy Elegant Party Wedding Work Court Sh\n  Price: $N/A\n  Description: \u2605Detailed parameters:Upper material: microfiber check patternInside material: leatherShoe sole material: rubber soleToe shape: pointedHeel shape: stilettoHeel height: super high heelsuitable season: s\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 6.557375481476792
+        },
+        {
+          "state": "Instruction: Find a dog bed for large breed, washable cover, orthopedic support, under $80\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Pointed Toe Pumps Shoes, Stiletto Plaid Leather High Heels, Sexy Elegant Party Wedding Work Court Sh\n  Price: $N/A\n  Description: \u2605Detailed parameters:Upper material: microfiber check patternInside material: leatherShoe sole material: rubber soleToe shape: pointedHeel shape: stilettoHeel height: super high heelsuitable season: s\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 4.9167534084508695
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 4,
+      "fallback_count": 1,
+      "rl_usage_rate": 0.8,
+      "replan_count": 0,
+      "strategy": "aggressive",
+      "num_steps": 5,
+      "rl_avg_confidence": 4.564120968773298
+    },
+    {
+      "episode": 11,
+      "instruction": "Find organic green tea, 100 bags per box, under $20",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: Find a smartphone with at least 128GB storage, 5G support, and good camera under $600\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: Find a smartphone with at least 128GB storage, 5G support, and good camera under $600\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Vhomes Lights Reclaimed Wood Console Table The Gen - $$877.80\n  [1] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [2] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [3] 100% PURE Glossy Locks: Repair Shampoo (13.5 Fl Oz - $$34.00\n  [4] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 5.331319304793945
+        },
+        {
+          "state": "Instruction: Find a smartphone with at least 128GB storage, 5G support, and good camera under $600\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 7.3432810637500685
+        },
+        {
+          "state": "Instruction: Find a smartphone with at least 128GB storage, 5G support, and good camera under $600\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 7.385499896081977
+        },
+        {
+          "state": "Instruction: Find a smartphone with at least 128GB storage, 5G support, and good camera under $600\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 5.4167534084508695
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 4,
+      "fallback_count": 1,
+      "rl_usage_rate": 0.8,
+      "replan_count": 0,
+      "strategy": "aggressive",
+      "num_steps": 5,
+      "rl_avg_confidence": 5.095370734615372
+    },
+    {
+      "episode": 12,
+      "instruction": "I want a mechanical keyboard with Cherry MX switches, RGB backlight, under $120",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: I need resistance bands set with 5 different levels, includes door anchor under $30\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: I need resistance bands set with 5 different levels, includes door anchor under $30\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Vhomes Lights Reclaimed Wood Console Table The Gen - $$877.80\n  [1] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [2] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [3] 100% PURE Glossy Locks: Repair Shampoo (13.5 Fl Oz - $$34.00\n  [4] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 5.831319304793945
+        },
+        {
+          "state": "Instruction: I need resistance bands set with 5 different levels, includes door anchor under $30\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: I need resistance bands set with 5 different levels, includes door anchor under $30\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 8.213624310687162
+        },
+        {
+          "state": "Instruction: I need resistance bands set with 5 different levels, includes door anchor under $30\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 5.9167534084508695
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 3,
+      "fallback_count": 2,
+      "rl_usage_rate": 0.6,
+      "replan_count": 0,
+      "strategy": "aggressive",
+      "num_steps": 5,
+      "rl_avg_confidence": 3.992339404786395
+    },
+    {
+      "episode": 13,
+      "instruction": "Find a white office desk, at least 48 inches wide, with cable management, under $200",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: Find a wall clock with silent movement, 12 inch diameter, modern design under $40\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: Find a wall clock with silent movement, 12 inch diameter, modern design under $40\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Vhomes Lights Reclaimed Wood Console Table The Gen - $$877.80\n  [1] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [2] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [3] 100% PURE Glossy Locks: Repair Shampoo (13.5 Fl Oz - $$34.00\n  [4] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 6.331319304793945
+        },
+        {
+          "state": "Instruction: Find a wall clock with silent movement, 12 inch diameter, modern design under $40\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 8.999529892960439
+        },
+        {
+          "state": "Instruction: Find a wall clock with silent movement, 12 inch diameter, modern design under $40\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 9.041748725292345
+        },
+        {
+          "state": "Instruction: Find a wall clock with silent movement, 12 inch diameter, modern design under $40\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 6.4167534084508695
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 4,
+      "fallback_count": 1,
+      "rl_usage_rate": 0.8,
+      "replan_count": 0,
+      "strategy": "aggressive",
+      "num_steps": 5,
+      "rl_avg_confidence": 6.15787026629952
+    },
+    {
+      "episode": 14,
+      "instruction": "I need running shorts for women, size medium, with pockets, quick-dry material under $30",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: I need a bathrobe in size large, cotton material, soft and absorbent, under $50\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": true,
+          "rl_confidence": 0.6659688977755238
+        },
+        {
+          "state": "Instruction: I need a bathrobe in size large, cotton material, soft and absorbent, under $50\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [1] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [2] 100% PURE Glossy Locks: Repair Shampoo (13.5 Fl Oz - $$34.00\n  [3] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99\n  [4] SheIn Women's Sexy One Shoulder Sleeveless Cutout  - $$19.99$27.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 3.6220183383885436
+        },
+        {
+          "state": "Instruction: I need a bathrobe in size large, cotton material, soft and absorbent, under $50\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Pointed Toe Pumps Shoes, Stiletto Plaid Leather High Heels, Sexy Elegant Party Wedding Work Court Sh\n  Price: $N/A\n  Description: \u2605Detailed parameters:Upper material: microfiber check patternInside material: leatherShoe sole material: rubber soleToe shape: pointedHeel shape: stilettoHeel height: super high heelsuitable season: s",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 6.929514202404409
+        },
+        {
+          "state": "Instruction: I need a bathrobe in size large, cotton material, soft and absorbent, under $50\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Pointed Toe Pumps Shoes, Stiletto Plaid Leather High Heels, Sexy Elegant Party Wedding Work Court Sh\n  Price: $N/A\n  Description: \u2605Detailed parameters:Upper material: microfiber check patternInside material: leatherShoe sole material: rubber soleToe shape: pointedHeel shape: stilettoHeel height: super high heelsuitable season: s\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 7.067308752753357
+        },
+        {
+          "state": "Instruction: I need a bathrobe in size large, cotton material, soft and absorbent, under $50\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Pointed Toe Pumps Shoes, Stiletto Plaid Leather High Heels, Sexy Elegant Party Wedding Work Court Sh\n  Price: $N/A\n  Description: \u2605Detailed parameters:Upper material: microfiber check patternInside material: leatherShoe sole material: rubber soleToe shape: pointedHeel shape: stilettoHeel height: super high heelsuitable season: s\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 6.730804355810925
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 5,
+      "fallback_count": 0,
+      "rl_usage_rate": 1.0,
+      "replan_count": 0,
+      "strategy": "aggressive",
+      "num_steps": 5,
+      "rl_avg_confidence": 5.003122909426551
+    },
+    {
+      "episode": 15,
+      "instruction": "Find a smartphone with at least 128GB storage, 5G support, and good camera under $600",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: Find a dog bed for large breed, washable cover, orthopedic support, under $80\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: Find a dog bed for large breed, washable cover, orthopedic support, under $80\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [1] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [2] SheIn Women's Sexy One Shoulder Sleeveless Cutout  - $$19.99$27.99\n  [3] Avon Anew Dark Circle Corrector Dual Eye System 2  - $$8.50\n  [4] Viracy Women's Short Sleeve V-Neck Casual Flowy Tu - $$16.99$26.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 7.294618620979491
+        },
+        {
+          "state": "Instruction: Find a dog bed for large breed, washable cover, orthopedic support, under $80\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Pointed Toe Pumps Shoes, Stiletto Plaid Leather High Heels, Sexy Elegant Party Wedding Work Court Sh\n  Price: $N/A\n  Description: \u2605Detailed parameters:Upper material: microfiber check patternInside material: leatherShoe sole material: rubber soleToe shape: pointedHeel shape: stilettoHeel height: super high heelsuitable season: s",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 10.300859388322511
+        },
+        {
+          "state": "Instruction: Find a dog bed for large breed, washable cover, orthopedic support, under $80\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Pointed Toe Pumps Shoes, Stiletto Plaid Leather High Heels, Sexy Elegant Party Wedding Work Court Sh\n  Price: $N/A\n  Description: \u2605Detailed parameters:Upper material: microfiber check patternInside material: leatherShoe sole material: rubber soleToe shape: pointedHeel shape: stilettoHeel height: super high heelsuitable season: s\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 10.352447325732586
+        },
+        {
+          "state": "Instruction: Find a dog bed for large breed, washable cover, orthopedic support, under $80\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Pointed Toe Pumps Shoes, Stiletto Plaid Leather High Heels, Sexy Elegant Party Wedding Work Court Sh\n  Price: $N/A\n  Description: \u2605Detailed parameters:Upper material: microfiber check patternInside material: leatherShoe sole material: rubber soleToe shape: pointedHeel shape: stilettoHeel height: super high heelsuitable season: s\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 7.399327594285925
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 4,
+      "fallback_count": 1,
+      "rl_usage_rate": 0.8,
+      "replan_count": 0,
+      "strategy": "aggressive",
+      "num_steps": 5,
+      "rl_avg_confidence": 7.069450585864104
+    },
+    {
+      "episode": 16,
+      "instruction": "I want a cast iron skillet, 12 inch diameter, pre-seasoned, under $40",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: I want a coffee maker with programmable timer, 12-cup capacity, thermal carafe under $100\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: I want a coffee maker with programmable timer, 12-cup capacity, thermal carafe under $100\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Vhomes Lights Reclaimed Wood Console Table The Gen - $$877.80\n  [1] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [2] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [3] 100% PURE Glossy Locks: Repair Shampoo (13.5 Fl Oz - $$34.00\n  [4] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 7.794618620979491
+        },
+        {
+          "state": "Instruction: I want a coffee maker with programmable timer, 12-cup capacity, thermal carafe under $100\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 11.128983802927696
+        },
+        {
+          "state": "Instruction: I want a coffee maker with programmable timer, 12-cup capacity, thermal carafe under $100\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 11.18057174033777
+        },
+        {
+          "state": "Instruction: I want a coffee maker with programmable timer, 12-cup capacity, thermal carafe under $100\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 7.899327594285925
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 4,
+      "fallback_count": 1,
+      "rl_usage_rate": 0.8,
+      "replan_count": 0,
+      "strategy": "aggressive",
+      "num_steps": 5,
+      "rl_avg_confidence": 7.600700351706178
+    },
+    {
+      "episode": 17,
+      "instruction": "Find a dog bed for large breed, washable cover, orthopedic support, under $80",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: I need a backpack with laptop compartment, water-resistant, at least 20L capacity under $70\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": true,
+          "rl_confidence": 1.0797699418724687
+        },
+        {
+          "state": "Instruction: I need a backpack with laptop compartment, water-resistant, at least 20L capacity under $70\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Vhomes Lights Reclaimed Wood Console Table The Gen - $$877.80\n  [1] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [2] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [3] 100% PURE Glossy Locks: Repair Shampoo (13.5 Fl Oz - $$34.00\n  [4] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 4.488871081679191
+        },
+        {
+          "state": "Instruction: I need a backpack with laptop compartment, water-resistant, at least 20L capacity under $70\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: I need a backpack with laptop compartment, water-resistant, at least 20L capacity under $70\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 8.8689615213659
+        },
+        {
+          "state": "Instruction: I need a backpack with laptop compartment, water-resistant, at least 20L capacity under $70\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 8.195952727481036
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 4,
+      "fallback_count": 1,
+      "rl_usage_rate": 0.8,
+      "replan_count": 0,
+      "strategy": "aggressive",
+      "num_steps": 5,
+      "rl_avg_confidence": 4.526711054479719
+    },
+    {
+      "episode": 18,
+      "instruction": "I need sunglasses with UV400 protection, polarized lenses, metal frame under $50",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: I need a travel pillow with memory foam, neck support, machine washable under $25\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: I need a travel pillow with memory foam, neck support, machine washable under $25\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Vhomes Lights Reclaimed Wood Console Table The Gen - $$877.80\n  [1] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [2] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [3] 100% PURE Glossy Locks: Repair Shampoo (13.5 Fl Oz - $$34.00\n  [4] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 8.757917937165036
+        },
+        {
+          "state": "Instruction: I need a travel pillow with memory foam, neck support, machine washable under $25\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 12.430313298289768
+        },
+        {
+          "state": "Instruction: I need a travel pillow with memory foam, neck support, machine washable under $25\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 12.49127034077801
+        },
+        {
+          "state": "Instruction: I need a travel pillow with memory foam, neck support, machine washable under $25\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 8.88190178012098
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 4,
+      "fallback_count": 1,
+      "rl_usage_rate": 0.8,
+      "replan_count": 0,
+      "strategy": "aggressive",
+      "num_steps": 5,
+      "rl_avg_confidence": 8.512280671270759
+    },
+    {
+      "episode": 19,
+      "instruction": "Find a protein powder, chocolate flavor, whey isolate, 2lb container under $35",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: I want a black leather jacket in size large with good reviews\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": true,
+          "rl_confidence": 1.1733223518571774
+        },
+        {
+          "state": "Instruction: I want a black leather jacket in size large with good reviews\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Vhomes Lights Reclaimed Wood Console Table The Gen - $$877.80\n  [1] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [2] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [3] 100% PURE Glossy Locks: Repair Shampoo (13.5 Fl Oz - $$34.00\n  [4] Minkissy Eyebrow Hair Razors Eyebrow Trimmer Porta - $$11.99",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 4.5133276251466015
+        },
+        {
+          "state": "Instruction: I want a black leather jacket in size large with good reviews\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 4.806611274661641
+        },
+        {
+          "state": "Instruction: I want a black leather jacket in size large with good reviews\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 9.095191292611029
+        },
+        {
+          "state": "Instruction: I want a black leather jacket in size large with good reviews\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Vhomes Lights Reclaimed Wood Console Table The Genessis Collection Sofa-Tables\n  Price: $$877.80\n  Description: Solid, Reclaimed Fir Wood In Natural, Sun Bleached Finish With Light Antiquing Glaze.\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": true,
+          "rl_confidence": 8.763872328845721
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 5,
+      "fallback_count": 0,
+      "rl_usage_rate": 1.0,
+      "replan_count": 0,
+      "strategy": "aggressive",
+      "num_steps": 5,
+      "rl_avg_confidence": 5.670464974624434
+    },
+    {
+      "episode": 20,
+      "instruction": "I want a coffee maker with programmable timer, 12-cup capacity, thermal carafe under $100",
+      "subgoals": [
+        {
+          "subgoal": "Search for the target item",
+          "action_type": "search",
+          "priority": 10,
+          "reasoning": "Need to find the item first"
+        },
+        {
+          "subgoal": "Review search results and select matching item",
+          "action_type": "click",
+          "priority": 9,
+          "reasoning": "Need to examine available options"
+        },
+        {
+          "subgoal": "Verify item details match requirements",
+          "action_type": "click",
+          "priority": 8,
+          "reasoning": "Ensure item meets all criteria"
+        },
+        {
+          "subgoal": "Add item to shopping cart",
+          "action_type": "add_to_cart",
+          "priority": 7,
+          "reasoning": "Prepare for purchase"
+        },
+        {
+          "subgoal": "Complete checkout process",
+          "action_type": "checkout",
+          "priority": 10,
+          "reasoning": "Finalize the purchase"
+        }
+      ],
+      "trajectory": [
+        {
+          "state": "Instruction: Find a protein powder, chocolate flavor, whey isolate, 2lb container under $35\nPage: home\nStep: 0/100",
+          "subgoal": {
+            "subgoal": "Search for the target item",
+            "action_type": "search",
+            "priority": 10,
+            "reasoning": "Need to find the item first"
+          },
+          "action": "search",
+          "reward": 0.2,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        },
+        {
+          "state": "Instruction: Find a protein powder, chocolate flavor, whey isolate, 2lb container under $35\nPage: search_results\nStep: 1/100\nFound 10 products:\n  [0] Pointed Toe Pumps Shoes, Stiletto Plaid Leather Hi - $N/A\n  [1] HSJWOSA Decorative Rustic Entryway Console Table,  - $$557.72\n  [2] SheIn Women's Sexy One Shoulder Sleeveless Cutout  - $$19.99$27.99\n  [3] Avon Anew Dark Circle Corrector Dual Eye System 2  - $$8.50\n  [4] Linange Milk and Keratin Mask 500ml; Softening, St - $$49.95",
+          "subgoal": {
+            "subgoal": "Review search results and select matching item",
+            "action_type": "click",
+            "priority": 9,
+            "reasoning": "Need to examine available options"
+          },
+          "action": "click_item_0",
+          "reward": 0.3,
+          "used_rl": true,
+          "rl_confidence": 9.68440904357177
+        },
+        {
+          "state": "Instruction: Find a protein powder, chocolate flavor, whey isolate, 2lb container under $35\nPage: product_detail\nStep: 2/100\nProduct Details:\n  Title: Pointed Toe Pumps Shoes, Stiletto Plaid Leather High Heels, Sexy Elegant Party Wedding Work Court Sh\n  Price: $N/A\n  Description: \u2605Detailed parameters:Upper material: microfiber check patternInside material: leatherShoe sole material: rubber soleToe shape: pointedHeel shape: stilettoHeel height: super high heelsuitable season: s",
+          "subgoal": {
+            "subgoal": "Verify item details match requirements",
+            "action_type": "click",
+            "priority": 8,
+            "reasoning": "Ensure item meets all criteria"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 13.699859069132263
+        },
+        {
+          "state": "Instruction: Find a protein powder, chocolate flavor, whey isolate, 2lb container under $35\nPage: product_detail\nStep: 3/100\nProduct Details:\n  Title: Pointed Toe Pumps Shoes, Stiletto Plaid Leather High Heels, Sexy Elegant Party Wedding Work Court Sh\n  Price: $N/A\n  Description: \u2605Detailed parameters:Upper material: microfiber check patternInside material: leatherShoe sole material: rubber soleToe shape: pointedHeel shape: stilettoHeel height: super high heelsuitable season: s\nCart: 1 items",
+          "subgoal": {
+            "subgoal": "Add item to shopping cart",
+            "action_type": "add_to_cart",
+            "priority": 7,
+            "reasoning": "Prepare for purchase"
+          },
+          "action": "add_to_cart",
+          "reward": 0.5,
+          "used_rl": true,
+          "rl_confidence": 13.777508638391614
+        },
+        {
+          "state": "Instruction: Find a protein powder, chocolate flavor, whey isolate, 2lb container under $35\nPage: product_detail\nStep: 4/100\nProduct Details:\n  Title: Pointed Toe Pumps Shoes, Stiletto Plaid Leather High Heels, Sexy Elegant Party Wedding Work Court Sh\n  Price: $N/A\n  Description: \u2605Detailed parameters:Upper material: microfiber check patternInside material: leatherShoe sole material: rubber soleToe shape: pointedHeel shape: stilettoHeel height: super high heelsuitable season: s\nCart: 2 items",
+          "subgoal": {
+            "subgoal": "Complete checkout process",
+            "action_type": "checkout",
+            "priority": 10,
+            "reasoning": "Finalize the purchase"
+          },
+          "action": "checkout",
+          "reward": 1.0,
+          "used_rl": false,
+          "rl_confidence": 0.0
+        }
+      ],
+      "reward": 2.5,
+      "success": true,
+      "rl_usage_count": 3,
+      "fallback_count": 2,
+      "rl_usage_rate": 0.6,
+      "replan_count": 0,
+      "strategy": "aggressive",
+      "num_steps": 5,
+      "rl_avg_confidence": 7.43235535021913
+    }
+  ]
+}

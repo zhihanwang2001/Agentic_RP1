@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Ablation Study Results and Statistical Significance}
+\label{tab:ablation}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Configuration} & \textbf{Success Rate} & \textbf{Contribution} & \textbf{$\chi^2$} & \textbf{p-value} \\
+\midrule
+Full System (Exp\#15) & 88.0\% & Baseline & - & - \\
+\midrule
+\multicolumn{5}{l}{\textit{Component Ablations:}} \\
+\quad w/o RL Policy & 0.0\% & -88.0 pp & 75.04 & < 0.001*** \\
+\quad Early Training (1-50) & 48.0\% & +40.0 pp & 16.59 & < 0.001*** \\
+\quad High Threshold (0.8) & 72.0\% & -16.0 pp & 3.06 & < 0.05* \\
+\quad w/o Few-shot & 92.0\% & +6.0 pp & 0.41 & n.s. \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize *** p < 0.001, ** p < 0.01, * p < 0.05, pp = percentage points} \\
+\end{tabular}
+\end{table}

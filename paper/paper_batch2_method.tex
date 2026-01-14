@@ -1,0 +1,328 @@
+\section{Methodology}
+
+This section presents our hierarchical framework that integrates LLM-based planning with embedding-based RL execution. We first provide an overview of the architecture (Section III-A), then detail the LLM planner (Section III-B), the embedding-based RL policy (Section III-C), the dual-level reward mechanism (Section III-D), and the training procedure (Section III-E).
+
+\subsection{System Architecture Overview}
+
+Our hierarchical framework consists of three main components operating at different abstraction levels:
+
+\textbf{High-Level Planner (LLM):} Given a task instruction $\tau$ and current observation $o_t$, the LLM generates a sequence of subgoals $G = \{g_1, g_2, \ldots, g_n\}$ that decompose the task into semantically meaningful intermediate objectives. The planner uses few-shot examples and contextual reasoning to generate subgoals in natural language.
+
+\textbf{Mid-Level Controller:} A subgoal controller manages the sequential execution of subgoals, tracking completion status and coordinating between the high-level planner and low-level executor. It maintains subgoal state $s_g \in \{pending, active, completed\}$ and provides subgoal-level rewards $r_g$.
+
+\textbf{Low-Level Executor (RL Policy):} An embedding-based RL policy $\pi_\theta$ selects primitive actions $a_t$ to achieve the current active subgoal $g_i$. The policy uses semantic embeddings to compute action-subgoal similarity and learns through PPO optimization.
+
+The interaction flow proceeds as follows: (1) LLM generates subgoals from task instruction, (2) Controller activates the first subgoal, (3) RL policy executes actions until subgoal completion, (4) Controller activates next subgoal and provides subgoal reward, (5) Environment provides task-level reward upon completion.
+
+\subsection{LLM-based Subgoal Generation}
+
+\subsubsection{Input Representation}
+The LLM receives three types of input: (1) Task instruction $\tau$ describing the high-level objective (e.g., "I want to find a long-sleeve shirt that is grey and white striped"), (2) Current observation $o_t$ containing product listings, attributes, and navigation state, (3) Few-shot examples demonstrating successful task decomposition patterns.
+
+We format the input as a structured prompt:
+\begin{verbatim}
+Task: <task_instruction>
+Current State: <observation>
+Examples: <few-shot_examples>
+Generate subgoals to complete this task:
+\end{verbatim}
+
+\subsubsection{Subgoal Generation Process}
+We employ Qwen-max (provided via Alibaba Cloud API) as the LLM planner due to its strong reasoning capabilities and Chinese language understanding (relevant for international e-commerce). The LLM generates a sequence of subgoals by:
+
+1) Analyzing the task instruction to extract key requirements (product type, attributes, constraints)
+2) Decomposing the task into navigational (search, click) and informational (filter, compare) subgoals
+3) Ordering subgoals based on typical e-commerce task flow (search → filter → select → purchase)
+4) Formatting each subgoal as a natural language directive with clear completion criteria
+
+Example subgoal sequence for shirt search:
+\begin{itemize}
+\item $g_1$: "Search for long-sleeve shirts"
+\item $g_2$: "Filter by grey and white striped pattern"
+\item $g_3$: "Select product matching all requirements"
+\item $g_4$: "Complete purchase"
+\end{itemize}
+
+\subsubsection{Few-Shot Learning Strategy}
+We implement a staged few-shot introduction strategy evaluated in Experiment \#20. The strategy progressively provides examples across three training stages:
+\begin{itemize}
+\item Stage 1 (episodes 1-50): Full few-shot examples for all task types
+\item Stage 2 (episodes 51-100): Reduced examples for common patterns
+\item Stage 3 (episodes 101-150): Minimal examples, relying on learned patterns
+\end{itemize}
+
+This approach balances LLM guidance with RL policy learning, preventing over-reliance on LLM while providing initial structure.
+
+\subsection{Embedding-based RL Policy}
+
+\subsubsection{State and Action Spaces}
+The state space $\mathcal{S}$ consists of observation $o_t$ (product listings, attributes, page content) and current subgoal $g_i$. The action space $\mathcal{A}$ includes:
+\begin{itemize}
+\item Search actions: $a_{search}(q)$ with query $q$
+\item Navigation actions: $a_{nav} \in \{next, previous, click(item)\}$
+\item Selection actions: $a_{select}(attribute)$ for filtering
+\item Purchase action: $a_{buy}$
+\end{itemize}
+
+\subsubsection{Semantic Embedding Module}
+We embed both subgoals and actions into a shared semantic space using pre-trained sentence transformers (all-MiniLM-L6-v2). For subgoal $g_i$ and action $a_j$:
+\begin{align}
+e_g &= \text{Embed}(g_i) \in \mathbb{R}^{384} \\
+e_a &= \text{Embed}(\text{describe}(a_j)) \in \mathbb{R}^{384}
+\end{align}
+
+where $\text{describe}(a_j)$ converts action $a_j$ to natural language description (e.g., "click next page", "search for shirts").
+
+\subsubsection{Action Selection Policy}
+The RL policy computes action probabilities based on embedding similarity:
+\begin{align}
+\text{sim}(g_i, a_j) &= \cos(e_g, e_a) = \frac{e_g \cdot e_a}{\|e_g\| \|e_a\|} \\
+\text{logit}_j &= w_\theta \cdot \text{sim}(g_i, a_j) + b_j \\
+\pi_\theta(a_j | s_t, g_i) &= \frac{\exp(\text{logit}_j)}{\sum_{k} \exp(\text{logit}_k)}
+\end{align}
+
+where $w_\theta$ and $b_j$ are learnable parameters optimized through PPO. This formulation allows the policy to generalize across semantically similar actions and adapt similarity weights through learning.
+
+\subsubsection{Policy Network Architecture}
+The policy network consists of:
+\begin{itemize}
+\item Embedding layer: Pre-trained sentence transformer (frozen)
+\item Similarity computation: Cosine similarity between subgoal and action embeddings
+\item Learnable scaling: $w_\theta \in \mathbb{R}$ and bias $b \in \mathbb{R}^{|\mathcal{A}|}$
+\item Softmax output: Action probability distribution
+\end{itemize}
+
+We use PPO~\cite{schulman2017proximal} for policy optimization with clipped objective:
+\begin{align}
+L^{CLIP}(\theta) = \mathbb{E}_t \Big[ \min \big( r_t(\theta) \hat{A}_t, \\
+\text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon) \hat{A}_t \big) \Big]
+\end{align}
+
+where $r_t(\theta) = \frac{\pi_\theta(a_t|s_t)}{\pi_{\theta_{old}}(a_t|s_t)}$ is the probability ratio and $\hat{A}_t$ is the advantage estimate.
+
+\subsection{Dual-Level Reward Mechanism}
+
+Our hierarchical reward structure combines environment-level and subgoal-level rewards to enable coherent learning across both hierarchical levels.
+
+\subsubsection{Environment-Level Reward}
+The environment reward $r_t^{env}$ is provided by the WebShop simulator and reflects task completion quality:
+\begin{equation}
+r_t^{env} = \begin{cases}
+1.0 & \text{if purchased product matches all requirements} \\
+\text{sim}_{attr} & \text{if partial attribute match} \\
+0.0 & \text{if task failed or wrong product}
+\end{cases}
+\end{equation}
+
+where $\text{sim}_{attr}$ measures attribute overlap between purchased and required products.
+
+\subsubsection{Subgoal-Level Reward}
+The subgoal controller provides reward $r_t^{subgoal}$ based on subgoal completion:
+\begin{equation}
+r_t^{subgoal} = \begin{cases}
+r_{complete} & \text{if subgoal $g_i$ completed} \\
+r_{progress} & \text{if partial progress toward $g_i$} \\
+r_{penalty} & \text{if action violates subgoal}
+\end{cases}
+\end{equation}
+
+We set $r_{complete} = 1.0$, $r_{progress} = 0.1 \times \text{progress\%}$, and $r_{penalty} = -0.1$ based on empirical tuning.
+
+Subgoal completion is detected through observation analysis:
+\begin{itemize}
+\item Search subgoal: Completed when search results appear
+\item Filter subgoal: Completed when filtered products match criteria
+\item Selection subgoal: Completed when product is selected
+\item Purchase subgoal: Completed when transaction confirms
+\end{itemize}
+
+\subsubsection{Total Reward Composition}
+The total reward combines both levels:
+\begin{equation}
+r_t^{total} = r_t^{env} + \alpha \cdot r_t^{subgoal}
+\end{equation}
+
+where $\alpha$ is a weighting coefficient. We use $\alpha = 1.0$ to give equal weight to both reward sources, enabling the policy to learn both task completion (env reward) and subgoal execution (subgoal reward).
+
+This dual reward mechanism provides denser feedback than environment rewards alone, accelerating policy learning while maintaining alignment with task objectives.
+
+\subsection{Training Procedure}
+
+\subsubsection{Initialization}
+1) Initialize embedding model (pre-trained sentence transformer)
+2) Initialize policy parameters $\theta$ randomly
+3) Initialize subgoal controller with empty subgoal queue
+4) Load few-shot examples based on training stage
+
+\subsubsection{Episode Execution}
+For each episode $e = 1, 2, \ldots, N_{episodes}$:
+\begin{enumerate}
+\item Reset environment, get task instruction $\tau$ and initial observation $o_0$
+\item LLM generates subgoal sequence $G = \{g_1, \ldots, g_n\}$
+\item Controller activates first subgoal $g_1$
+\item For each timestep $t = 0, 1, \ldots, T_{max}$:
+  \begin{enumerate}
+  \item RL policy selects action: $a_t \sim \pi_\theta(\cdot | s_t, g_i)$
+  \item Environment transitions: $o_{t+1}, r_t^{env} \sim \mathcal{P}(o_{t+1}, r_t^{env} | s_t, a_t)$
+  \item Controller checks subgoal completion and provides $r_t^{subgoal}$
+  \item If subgoal $g_i$ completed, activate next subgoal $g_{i+1}$
+  \item Store transition $(s_t, a_t, r_t^{total}, s_{t+1})$ in buffer
+  \item If episode terminates, break
+  \end{enumerate}
+\item Compute advantages $\hat{A}_t$ using GAE~\cite{schulman2015high}
+\item Update policy using PPO for $K$ epochs
+\item Log episode metrics (success, reward, steps, RL usage)
+\end{enumerate}
+
+\subsubsection{Hyperparameters}
+Key hyperparameters used across experiments:
+\begin{itemize}
+\item PPO learning rate: $3 \times 10^{-4}$
+\item PPO clip epsilon: $0.2$
+\item GAE lambda: $0.95$
+\item Discount factor $\gamma$: $0.99$
+\item Batch size: 64
+\item PPO epochs: 10
+\item Max episode steps: 100
+\item Reward coefficient $\alpha$: 1.0
+\end{itemize}
+
+Configuration variations (Exp\#13-16) explore different hyperparameter combinations, reward balancing strategies, and few-shot configurations to assess architectural robustness.
+
+\section{Experimental Setup}
+
+\subsection{WebShop Environment}
+
+WebShop~\cite{yao2022webshop} is a simulated e-commerce environment with 1.18M real products from Amazon. Each episode presents a shopping task with specific product requirements (e.g., "I want to find a long-sleeve shirt that is grey and white striped, and price lower than 50.00 dollars").
+
+\textbf{Environment Dynamics:} The agent navigates through search results, product pages, and filters to find and purchase matching products. Valid actions include:
+\begin{itemize}
+\item \texttt{search[query]}: Submit search query
+\item \texttt{click[item]}: Navigate to product page or filter option
+\item \texttt{choose[option]}: Select product variant (size, color, etc.)
+\item \texttt{buy}: Purchase current product
+\end{itemize}
+
+\textbf{Observation Space:} At each step, the agent observes:
+\begin{itemize}
+\item Page content: Product listings, titles, attributes, prices
+\item Available actions: Valid action set for current state
+\item Task instruction: Original shopping goal
+\end{itemize}
+
+\textbf{Success Criteria:} An episode succeeds if the purchased product matches all specified attributes (type, color, pattern, price constraint). Partial matches receive proportional rewards based on attribute overlap.
+
+\subsection{Experimental Design}
+
+We conduct 9 comprehensive experiments spanning 940 total episodes to evaluate different aspects of our hierarchical framework:
+
+\textbf{Baseline Validation (Exp\#11):}
+\begin{itemize}
+\item Purpose: Validate hierarchical reward mechanism
+\item Episodes: 140
+\item Configuration: Standard settings with dual rewards
+\end{itemize}
+
+\textbf{Few-shot Learning (Exp\#12):}
+\begin{itemize}
+\item Purpose: Test few-shot learning capability
+\item Episodes: 100
+\item Configuration: Full few-shot examples throughout
+\end{itemize}
+
+\textbf{Configuration Ablation (Exp\#13-16):}
+\begin{itemize}
+\item Exp\#13 (Config B): Pure LLM without RL learning
+\item Exp\#14 (Config C): No few-shot examples, pure RL
+\item Exp\#15 (Config A): Extended training with few-shot
+\item Exp\#16 (Config D): High similarity threshold
+\item Episodes: 50 each
+\item Purpose: Compare architectural variants
+\end{itemize}
+
+\textbf{Long-term Learning (Exp\#18):}
+\begin{itemize}
+\item Purpose: Validate learning stability over extended training
+\item Episodes: 200 (longest experiment)
+\item Configuration: Standard settings
+\end{itemize}
+
+\textbf{Multi-seed Validation (Exp\#19):}
+\begin{itemize}
+\item Purpose: Test robustness across random seeds
+\item Episodes: 150
+\item Configuration: 5 random seeds × 30 episodes each
+\end{itemize}
+
+\textbf{Staged Few-shot Strategy (Exp\#20):}
+\begin{itemize}
+\item Purpose: Evaluate progressive few-shot reduction
+\item Episodes: 150 (3 groups × 50 episodes)
+\item Configuration: Staged few-shot introduction
+\end{itemize}
+
+Note: Experiment \#17 (ALFRED cross-environment generalization) was planned but not executed, so cross-environment transfer is positioned as future work.
+
+\subsection{Evaluation Metrics}
+
+We report the following metrics for each experiment:
+
+\textbf{Primary Metrics:}
+\begin{itemize}
+\item \textbf{Success Rate}: Percentage of episodes achieving task completion
+\item \textbf{Average Reward}: Mean total reward (env + subgoal) per episode
+\item \textbf{Average Steps}: Mean number of actions per episode
+\item \textbf{RL Usage Rate}: Percentage of actions selected by RL policy vs. LLM
+\end{itemize}
+
+\textbf{Reward Decomposition:}
+\begin{itemize}
+\item \textbf{Environment Reward}: Task-level completion reward from WebShop
+\item \textbf{Subgoal Reward}: Intermediate objective completion reward
+\item \textbf{Reward Range}: Min, max, median, standard deviation
+\end{itemize}
+
+\textbf{Efficiency Metrics:}
+\begin{itemize}
+\item \textbf{Steps to Success}: Average actions needed for successful episodes
+\item \textbf{Truncation Rate}: Percentage of episodes hitting step limit (100 steps)
+\item \textbf{Episode Duration}: Wall-clock time per episode
+\end{itemize}
+
+\textbf{Statistical Analysis:}
+\begin{itemize}
+\item Mean and standard deviation across all metrics
+\item Success-specific vs. failure-specific breakdowns
+\item Configuration comparison with variance analysis
+\end{itemize}
+
+All metrics are calculated directly from raw episode logs with no manual adjustments to ensure reproducibility and prevent reporting errors.
+
+\subsection{Implementation Details}
+
+\textbf{Software Stack:}
+\begin{itemize}
+\item Python 3.8 with PyTorch 1.12
+\item Stable-Baselines3 for PPO implementation
+\item Sentence-Transformers (all-MiniLM-L6-v2) for embeddings
+\item Alibaba Cloud Qwen-max API for LLM planning
+\item WebShop environment (official implementation)
+\end{itemize}
+
+\textbf{Hardware:}
+\begin{itemize}
+\item GPU: NVIDIA A100 (40GB) for embedding computation
+\item CPU: 32 cores for parallel episode execution
+\item RAM: 128GB for caching embeddings and replay buffer
+\end{itemize}
+
+\textbf{Training Configuration:}
+\begin{itemize}
+\item Parallel environments: 1 (sequential execution for reproducibility)
+\item Random seeds: 42 (default), multiple seeds in Exp\#19
+\item Logging: Episode-level JSON logs with all metrics
+\item Checkpointing: Save policy every 10 episodes
+\end{itemize}
+
+\textbf{Data Processing:}
+All experimental results are stored as JSON files with complete episode information including timestep-level actions, rewards, and observations. Post-processing scripts compute aggregate statistics without modifying raw data, ensuring full reproducibility.

@@ -148,42 +148,81 @@ Key Principles:
             for i, h in enumerate(history[-5:], 1):  # 最近5步
                 history_text += f"Step {h['step']}: {h['action']} → Reward: {h['reward']:.2f}\n"
 
-        # 截断观察(避免太长)
+        # ✅ 方案D (FINAL): 像Full System一样，从available_actions获取产品列表！
+        # 关键发现: WebShop的observation不包含产品列表，产品在available_actions中！
+
+        # 1. 获取available_actions (产品IDs和可点击元素在这里！)
+        available_actions = self.env.get_available_actions()
+
+        # 2. 提取产品IDs (格式: B + 9个字母数字)
+        import re
+        products = [a for a in available_actions if re.match(r'^[Bb][0-9A-Za-z]{9}$', a)]
+
+        # 3. 提取其他可点击元素 (buy now, features, sizes等)
+        other_clickables = [a for a in available_actions if a not in products and a != 'search']
+
+        # 给LLM更多的observation内容（提高到1000字符足够）
         obs_truncated = observation[:1000] if len(observation) > 1000 else observation
 
-        # 构建prompt
-        prompt = f"""You are an AI agent shopping on WebShop. Use Chain-of-Thought reasoning to decide the next action.
+        # 🔍 DEBUG: 打印available_actions和products (前3步)
+        if step < 3:
+            print(f"\n[DEBUG Step {step}] Available Actions:")
+            print(f"  Products ({len(products)}): {products[:5]}...")
+            print(f"  Other Clickables ({len(other_clickables)}): {other_clickables[:10]}...")
+            print(f"  Total available_actions: {len(available_actions)}")
+
+        # 4. 构建产品列表和可点击元素的文本
+        if products:
+            products_text = f"\n✅ Available Products on Current Page:\n" + "\n".join([f"  - {p}" for p in products[:20]])
+        else:
+            products_text = "\n❌ No products found (you are on search page or product detail page)"
+
+        if other_clickables:
+            clickables_text = f"\n✅ Available Actions/Buttons:\n" + "\n".join([f"  - {c}" for c in other_clickables[:15]])
+        else:
+            clickables_text = ""
+
+        # 构建prompt (🎯 关键: 包含available_actions信息！)
+        prompt = f"""You are an AI shopping agent on WebShop. Use the available products and actions below to make decisions.
 
 {few_shot}
 
 Current Task:
 Instruction: {instruction}
 
-Current Observation:
-{obs_truncated}
-
 {history_text}
 
-Current Step: {step}
+Current Observation (Step {step}):
+{obs_truncated}
+{products_text}
+{clickables_text}
 
-Now, think step-by-step and decide the NEXT action:
+INSTRUCTIONS:
+1. If you see products listed above (B07...), click one that matches the instruction
+2. If no products available, use search[query] to find products
+3. If on product page, check "Available Actions/Buttons" for options like:
+   - "buy now" or "add to cart" - to purchase
+   - "features", "description", "reviews" - to get more info
+   - Size/color options - to select variants
+   - "< prev" - to go back
 
-Thought: [Your reasoning about what to do next]
-Action: [Your action in format: action_type[parameter] or just action_type]
+Valid Action Formats:
+- search[query] - Search for products (use keywords from instruction)
+- click[B07ABC123] - Click a product (use actual ID from Available Products list)
+- click[buy now] - Purchase the product
+- click[size M] - Select a variant
+- click[< prev] - Go back
 
-Examples of valid actions:
-- search[red shoes]
-- click[B07ABC123]
-- click[size 10]
-- click[add to cart]
-- click[buy now]
-- click[< prev]
+CRITICAL RULES:
+1. ALWAYS use product IDs from the "Available Products" list above
+2. ALWAYS use button names from the "Available Actions/Buttons" list above
+3. DON'T make up product IDs or buttons that aren't in the lists
+4. DON'T repeat the same search multiple times
+5. After viewing a product that matches, immediately click "buy now"
 
-IMPORTANT:
-1. Only output ONE action for this step
-2. Use the exact format shown above
-3. Be concise and decisive
-4. Consider the task requirements carefully
+Think step-by-step:
+Thought: [What products do I see? Which one matches the instruction? What action should I take?]
+Action: [Your action in exact format: action_type[parameter]]
 
 Your response (Thought + Action):"""
 
@@ -207,6 +246,12 @@ Your response (Thought + Action):"""
 
             # 解析response,提取Action
             action = self._parse_action_from_response(response)
+
+            # 🔍 DEBUG: 打印LLM response和解析结果 (前3步)
+            if step < 3:
+                print(f"\n[DEBUG Step {step}] LLM Response:")
+                print(f"  Full Response: {response[:300]}...")
+                print(f"  Parsed Action: {action}")
 
             return action
 
@@ -234,8 +279,8 @@ Your response (Thought + Action):"""
                 # 提取action部分
                 action = line.split(':', 1)[1].strip()
 
-                # 移除多余的符号
-                action = action.strip('[](){}')
+                # ✅ 修复: 不要strip括号! WebShop需要完整格式如 search[query] 或 click[item]
+                # 原来的 action.strip('[](){}') 会导致 search[query] 变成 search[query (缺少闭合])
 
                 return action
 
@@ -291,30 +336,23 @@ Your response (Thought + Action):"""
                     step=step
                 )
 
-                # 格式化动作为WebShop格式
-                formatted_action = self.action_formatter.format_action(
-                    abstract_action=action,
-                    subgoal={'subgoal': 'Direct LLM action', 'action_type': action},
-                    current_obs=str(obs),
-                    context={'instruction': instruction}
-                )
-
-                # 执行
-                obs, reward, done, truncated, info = self.env.step(formatted_action)
+                # Pure LLM直接使用LLM生成的action，不经过formatter
+                # LLM已经生成了完整格式如 search[query] 或 click[item]
+                # ActionFormatter会破坏这个格式，所以直接使用
+                obs, reward, done, truncated, info = self.env.step(action)
                 total_reward += reward
 
                 # 记录
                 trajectory.append({
                     'step': step,
                     'action': action,
-                    'formatted_action': formatted_action,
                     'reward': reward,
                     'obs_preview': str(obs)[:100]
                 })
 
                 # 日志
                 if step < 5 or step % 10 == 0:
-                    print(f"  Step {step}: {action} → {formatted_action} → Reward: {reward:.2f}")
+                    print(f"  Step {step}: {action[:50]} → Reward: {reward:.2f}")
 
                 step += 1
 

@@ -4,6 +4,5 @@ Environment module
 """
 
 from .webshop_wrapper import WebShopWrapper
-from .webshop_simple import WebShopSimpleEnv
 
-__all__ = ['WebShopWrapper', 'WebShopSimpleEnv']
+__all__ = ['WebShopWrapper']

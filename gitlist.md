@@ -5,6 +5,60 @@ This document tracks all git commits, next steps, and pending issues due to cont
 
 ---
 
+## 🚨 CRITICAL DISCOVERY (2026-01-01)
+
+**Route A vs Route B Experiment Results**:
+- ✅ **Route A (Bypass Semantic Mapper)**: 87.3% success rate (Exp#29-31)
+- ❌ **Route B (Use Semantic Mapper)**: 39.7% success rate (Exp#32-34)
+- **Gap**: -47.6% (Semantic Mapper HURTS performance!)
+
+**Key Findings**:
+1. **Loop Detection** is the PRIMARY innovation (+35-40% from 48% → 87%)
+2. **Semantic Mapper** should be REMOVED (negative contribution)
+3. **LLM Direct Actions** work better than intermediate mapping
+
+**Documents**:
+- `ROUTE_A_B_EXECUTIVE_SUMMARY.md` (简明总结)
+- `FINAL_ROUTE_A_B_ANALYSIS_20260101.md` (完整分析)
+- `ROUTE_A_B_ROOT_CAUSE_ANALYSIS.md` (技术细节)
+
+**Results**: `experiments/results/route_a_b_comparison_20260101/` (6个实验, 600 episodes)
+
+---
+
+## 🎯 README.md REWRITE COMPLETE (2026-01-01)
+
+**Status**: ✅ COMPLETE
+
+**What Changed**:
+- **Archived old README**: Saved to `README_ARCHIVE_20260101.md` (Chinese theoretical background)
+- **New README focus**: Loop Detection as PRIMARY innovation (not Semantic Mapper)
+- **Results updated**: 87.3% success rate (Route A), 39.7% (Route B)
+- **Negative result documented**: Semantic Mapper hurts performance (-47.6%)
+- **Architecture revised**: 9-component system with Loop Detection highlighted
+
+**New Content**:
+- Title: "Breaking the Loop: Robust Decision Making with Loop Detection"
+- Key Innovation: Loop Detection & Escape mechanism (+35-40%)
+- Performance Summary: Route A vs Route B comparison table
+- Component Attribution: Baseline 48% → +Loop Detection → 87%
+- Lessons Learned: Simplicity > Complexity
+- Future Directions: Extended seed validation, domain transfer
+
+**Files Modified**:
+- `README.md`: Complete rewrite (539 lines)
+- `README_ARCHIVE_20260101.md`: Backup of original
+
+**Documentation Links**:
+- Route A vs B Executive Summary
+- Final Analysis (FINAL_ROUTE_A_B_ANALYSIS_20260101.md)
+- Root Cause Analysis (ROUTE_A_B_ROOT_CAUSE_ANALYSIS.md)
+- Session Summary (SESSION_SUMMARY_20260101_ROUTE_A_B.md)
+
+**Ready for**: Git commit + IEEE TNNLS paper revision
+
+---
+
 ## Commit History
 
 ### Commit #1: WebShop Environment Setup & Bug Fixes (2025-12-24)
@@ -46,24 +100,30 @@ This document tracks all git commits, next steps, and pending issues due to cont
 - ✅ Java 21 installation verified (openjdk version "21.0.9")
 - ✅ spaCy model installation verified
 - ✅ WebShop import test passed: "WebShop导入成功!"
-- ⏳ Pending: Full environment functionality test (reset/step)
+- ✅ Bug #17 Fix: Missing Lucene search index (2025-12-24 17:15)
+- ✅ Full environment functionality test passed (reset/step with real observations)
 
 ---
 
 ## Next Steps (Priority Order)
 
 ### Immediate (Must Do Before Next Commit)
-1. **Test WebShop Environment on Server**
-   - Command: `python3 -c "from web_agent_site.envs import WebAgentTextEnv; env = WebAgentTextEnv(observation_mode='text', human_goals=True); obs = env.reset(); print('Reset successful:', type(obs))"`
-   - Expected: Should see actual observation data, NOT random numpy array
+1. ~~**Test WebShop Environment on Server**~~ ✅ COMPLETED (2025-12-24 17:15)
+   - All 4 tests passed: import, init, reset, step
+   - Observations are REAL text (213+ chars), NOT random numpy arrays
    - Location: Server i-2.gpushare.com at /hy-tmp/hierarchical_rl_sb3
 
-2. **Verify Real vs Mock Environment**
-   - Check that WebShopWrapper does NOT fall back to mock mode
-   - Log should show "WebShop环境加载成功" NOT "使用模拟WebShop环境"
+2. ~~**Verify Real vs Mock Environment**~~ ✅ COMPLETED (2025-12-24 17:15)
+   - WebShop loads successfully with Lucene search index
+   - Observations: "WebShop [SEP] Instruction: [SEP] hello, i'm looking for a pair of cargo pants..."
+   - Confirmed NOT using mock mode (would show random 768-dim vectors)
 
 3. **Update TODO.md Status**
    - Mark completed tasks from Section 1 (环境搭建) and Section 2.3 (子目标映射)
+
+4. **Document Bug #17 in gitlist.md** ✅ COMPLETED
+   - Added to WEBSHOP_SETUP_GUIDE.md with full fix process
+   - Updated gitlist.md with verification results
 
 ### High Priority (Next Session)
 1. **Re-run Experiment #9 with Real WebShop**
@@ -92,11 +152,14 @@ This document tracks all git commits, next steps, and pending issues due to cont
 ## Pending Issues & Technical Debt
 
 ### Critical Issues
-1. **Mock Environment Results are Invalid**
+1. ~~**Mock Environment Results are Invalid**~~ ✅ RESOLVED (2025-12-24 17:15)
    - Issue: Exp#9 and Exp#10 used mock environment (webshop_wrapper.py lines 109-125)
    - Evidence: `np.random.random(768)` for observations, random rewards
-   - Impact: 60% success rate from Exp#9 is meaningless
-   - Resolution: Re-run both experiments after environment verification
+   - Impact: 60% success rate from Exp#9 was meaningless
+   - Root Cause: Bug #17 - Missing Lucene search index caused WebShop to fail initialization
+   - Resolution: Built Lucene index (100 products), symlinked to `indexes/` directory
+   - **Status**: WebShop now fully functional with REAL observations
+   - **Next**: Must re-run Exp#9 and Exp#10 with real WebShop environment
 
 2. **Server Configuration**
    - Correct server: ssh -p 59825 root@i-2.gpushare.com
@@ -188,23 +251,26 @@ scp -P 59825 /local/path/file.whl root@i-2.gpushare.com:/hy-tmp/
 
 ## Context for Next Session
 
-**What we just completed**:
-- Fixed all 3 critical bugs preventing WebShop from working (Bug #14-16)
-- Installed complete dependency chain: Python packages → Java 21 → spaCy model
-- Verified WebShop import succeeds on server
-- Created comprehensive documentation in WEBSHOP_SETUP_GUIDE.md
+**What we just completed** (2025-12-24):
+- Fixed all 4 critical bugs preventing WebShop from working (Bug #14-17)
+- Bug #17: Built Lucene search index (100 products) and symlinked to `indexes/`
+- ✅ VERIFIED: WebShop environment fully functional with REAL observations
+- ✅ VERIFIED: All 4 tests passed (import, init, reset, step)
+- ✅ VERIFIED: Observations are real text (213+ chars), NOT random numpy arrays
+- Created comprehensive documentation in WEBSHOP_SETUP_GUIDE.md and gitlist.md
 
-**What needs verification**:
-- Real environment functionality (reset/step methods)
-- Observations are NOT random numpy arrays
-- Rewards are meaningful, not random
+**What's ready for next steps**:
+- ✅ WebShop environment verified and ready for real experiments
+- ✅ All dependencies installed: Python packages → Java 21 → spaCy model → Lucene index
+- ✅ Environment produces REAL observations: "WebShop [SEP] Instruction: [SEP] hello, i'm looking for a pair of cargo pants..."
 
 **Critical context**:
-- ALL previous Exp#9 and Exp#10 results are INVALID (used mock environment)
-- Must re-run with real WebShop to get valid data for paper
+- ALL previous Exp#9 and Exp#10 results are INVALID (used mock environment due to Bug #17)
+- MUST re-run both experiments with real WebShop to get valid data for paper
+- Mock mode was triggered by missing Lucene index (now fixed)
 - User wants git workflow with pre-commit testing due to context limits
 
-**Last tested timestamp**: 2025-12-24 16:57 (WebShop import successful)
+**Last tested timestamp**: 2025-12-24 17:15 (WebShop environment fully verified)
 
 ---
 

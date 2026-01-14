@@ -49,6 +49,8 @@ from models.embedding_rl_policy import EmbeddingBasedRLPolicy
 from models.fewshot_example_manager import FewShotExampleManager
 from models.rl_feedback_analyzer import RLFeedbackAnalyzer
 from models.adaptive_prompt_optimizer import AdaptivePromptOptimizer
+from models.action_formatter import RealWebShopActionFormatter
+from models.subgoal_controller import SubgoalExecutionController  # ✅ FIX: Add SubgoalController
 
 
 class AblationExperiment:
@@ -97,6 +99,8 @@ class AblationExperiment:
         example_manager = FewShotExampleManager(self.config)
         feedback_analyzer = RLFeedbackAnalyzer(window_size=10)
         prompt_optimizer = AdaptivePromptOptimizer(initial_strategy="conservative")
+        action_formatter = RealWebShopActionFormatter(self.env)  # ✅ FIX: Initialize ActionFormatter for Real WebShop
+        subgoal_controller = SubgoalExecutionController(max_steps_per_subgoal=15)  # ✅ FIX: Add SubgoalController
 
         for episode in range(1, num_episodes + 1):
             print(f"\n--- Config A - Episode {episode}/{num_episodes} ---")
@@ -116,57 +120,147 @@ class AblationExperiment:
             # Generate subgoals using LLM
             subgoals = llm_planner.generate_subgoals(
                 task_instruction=instruction,
-                current_state=obs,
+                current_state=str(obs)[:1000],  # Convert to string, limit length
                 available_actions=['search', 'click_item_0', 'click_item_1', 'click_item_2',
                                  'add_to_cart', 'checkout', 'back'],
                 context=few_shot_text
             )
 
+            # ✅ FIX: Reset SubgoalController with generated subgoals
+            subgoal_controller.reset(subgoals)
+
             # Execute trajectory
+            # ✅ FIX for 0% success rate: Continue execution until done/truncated, not just when subgoals exhausted
             trajectory = []
             total_reward = 0
             rl_usage_count = 0
+            max_steps = self.config['environment'].get('max_steps', 100)
 
-            for subgoal in subgoals:
+            # Initialize done and truncated flags
+            done = False
+            truncated = False
+
+            # 🔧 LOOP DETECTION: Track repeated actions to break death loops
+            last_action = None
+            repeat_count = 0
+            MAX_REPEATS = 5  # Break loop after 5 identical actions
+
+            # Use while loop to continue until done/truncated
+            while not (done or truncated) and len(trajectory) < max_steps:
+                # ✅ FIX: Get current subgoal from controller
+                current_subgoal = subgoal_controller.get_current_subgoal()
+
+                # ✅ CRITICAL FIX: Don't break when subgoals exhausted - use fallback
+                if current_subgoal is None:
+                    # Use fallback checkout subgoal to complete task
+                    current_subgoal = {
+                        'subgoal': 'Complete checkout and purchase',
+                        'action_type': 'checkout',
+                        'priority': 10,
+                        'reasoning': 'Fallback subgoal to complete transaction'
+                    }
+
                 # Get RL prediction
                 rl_action, rl_confidence = rl_policy.predict_action(
-                    state=obs,
-                    subgoal=subgoal,
+                    state=str(obs)[:500],  # Convert to string, limit length
+                    subgoal=current_subgoal,
                     fallback_action='search'
                 )
 
-                # Get semantic mapping
+                # 🔧 FIX: Bypass Semantic Mapper - directly use LLM's action_type
+                # Root cause: semantic_mapper producing invalid actions (Config A: 0.01 vs Config B: 0.17)
+                llm_action = current_subgoal.get('action_type', 'search')  # Direct from LLM
+
+                # Get semantic mapping (for comparison logging only)
                 semantic_action, semantic_confidence = semantic_mapper.map_subgoal_to_action(
-                    subgoal=subgoal,
+                    subgoal=current_subgoal,
                     current_page='search_results',
                     available_actions=[],
                     context={'instruction': instruction}
                 )
 
-                # Decide which action to use (RL vs semantic)
+                # Decide which action to use (RL vs LLM direct)
                 if rl_confidence > 0.6:
                     action = rl_action
                     used_rl = True
                     rl_usage_count += 1
                 else:
-                    action = semantic_action
+                    # 🔧 CRITICAL FIX: Use LLM's action_type directly instead of semantic_action
+                    action = llm_action
                     used_rl = False
 
-                # Execute action
-                obs, reward, done, truncated, info = self.env.step(action)
+                # 🔧 LOOP DETECTION & ESCAPE: Break death loops
+                if action == last_action:
+                    repeat_count += 1
+                    if repeat_count >= MAX_REPEATS:
+                        # Loop detected! Force escape action
+                        print(f"\n⚠️ LOOP DETECTED: '{action}' repeated {repeat_count} times")
+                        print(f"   → Forcing escape action to break loop\n")
+
+                        # Escape strategy: try different actions based on context
+                        if action == 'checkout':
+                            # If stuck in checkout, go back to search
+                            action = 'back'
+                            print("   Escape: checkout loop → back")
+                        elif action == 'click':
+                            # If stuck in click, try search
+                            action = 'search'
+                            print("   Escape: click loop → search")
+                        elif action == 'search':
+                            # If stuck in search, try clicking first item
+                            action = 'click_item_0'
+                            print("   Escape: search loop → click_item_0")
+                        else:
+                            # Generic escape: alternate between back and search
+                            action = 'back' if len(trajectory) % 2 == 0 else 'search'
+                            print(f"   Escape: generic loop → {action}")
+
+                        repeat_count = 0  # Reset counter after escape
+                else:
+                    repeat_count = 0  # Reset if action changed
+
+                last_action = action  # Track for next iteration
+
+                # ✅ FIX: Format action for Real WebShop before execution
+                formatted_action = action_formatter.format_action(
+                    abstract_action=action,
+                    subgoal=current_subgoal,
+                    current_obs=str(obs)[:500],
+                    context={'instruction': instruction}
+                )
+
+                # 🔍 DEBUG LOGGING: Track action selection process
+                if len(trajectory) < 3 or len(trajectory) % 10 == 0:  # Log first 3 steps and every 10 steps
+                    print(f"""
+  [Step {len(trajectory)+1}] Action Selection Debug:
+    Subgoal: {current_subgoal['subgoal'][:60]}...
+    LLM action_type: {llm_action}
+    Semantic action: {semantic_action}
+    RL action: {rl_action} (conf={rl_confidence:.2f})
+    Selected: {action} ({"RL" if used_rl else "LLM"})
+    Formatted: {formatted_action}
+""")
+
+                # Execute formatted action
+                obs, reward, done, truncated, info = self.env.step(formatted_action)
                 total_reward += reward
 
+                # ✅ FIX: Update SubgoalController and check if subgoal advanced
+                subgoal_advanced = subgoal_controller.update(
+                    observation=str(obs),
+                    reward=reward,
+                    done=done,
+                    action=formatted_action
+                )
+
                 trajectory.append({
-                    'subgoal': subgoal,
+                    'subgoal': current_subgoal,
                     'action': action,
                     'reward': reward,
                     'used_rl': used_rl,
                     'rl_confidence': rl_confidence,
                     'state': obs
                 })
-
-                if done or truncated:
-                    break
 
             # Learn from trajectory
             success = total_reward >= 1.0
@@ -218,6 +312,8 @@ class AblationExperiment:
 
         llm_planner = LLMPlanner(self.config)
         semantic_mapper = SemanticMapper(self.config)
+        action_formatter = RealWebShopActionFormatter(self.env)  # ✅ FIX: Initialize ActionFormatter for Real WebShop
+        subgoal_controller = SubgoalExecutionController(max_steps_per_subgoal=15)  # ✅ FIX: Add SubgoalController
 
         for episode in range(1, num_episodes + 1):
             print(f"\n--- Config B - Episode {episode}/{num_episodes} ---")
@@ -233,30 +329,82 @@ class AblationExperiment:
                                  'add_to_cart', 'checkout', 'back']
             )
 
+            # ✅ FIX: Reset SubgoalController
+            subgoal_controller.reset(subgoals)
+
             # Execute with semantic mapping ONLY
             trajectory = []
             total_reward = 0
+            done = False
+            truncated = False
+            max_steps = self.config['environment'].get('max_steps', 100)
 
-            for subgoal in subgoals:
+            # 🔧 LOOP DETECTION: Track repeated actions
+            last_action = None
+            repeat_count = 0
+            MAX_REPEATS = 5
+
+            # Use while loop to continue until done/truncated
+            while not (done or truncated) and len(trajectory) < max_steps:
+                # ✅ FIX: Get current subgoal from controller
+                current_subgoal = subgoal_controller.get_current_subgoal()
+
+                # ✅ CRITICAL FIX: Don't break - use fallback
+                if current_subgoal is None:
+                    current_subgoal = {
+                        'subgoal': 'Complete checkout and purchase',
+                        'action_type': 'checkout',
+                        'priority': 10
+                    }
+
                 # Use semantic mapping only (no RL)
                 action, confidence = semantic_mapper.map_subgoal_to_action(
-                    subgoal=subgoal,
+                    subgoal=current_subgoal,
                     current_page='search_results',
                     available_actions=[],
                     context={'instruction': instruction}
                 )
 
-                obs, reward, done, truncated, info = self.env.step(action)
+                # 🔧 LOOP DETECTION & ESCAPE for Config B
+                if action == last_action:
+                    repeat_count += 1
+                    if repeat_count >= MAX_REPEATS:
+                        print(f"\n⚠️ [Config B] LOOP DETECTED: '{action}' repeated {repeat_count} times")
+                        if action == 'checkout':
+                            action = 'back'
+                        elif action == 'click':
+                            action = 'search'
+                        else:
+                            action = 'back' if len(trajectory) % 2 == 0 else 'search'
+                        repeat_count = 0
+                else:
+                    repeat_count = 0
+                last_action = action
+
+                # ✅ FIX: Format action for Real WebShop before execution
+                formatted_action = action_formatter.format_action(
+                    abstract_action=action,
+                    subgoal=current_subgoal,
+                    current_obs=str(obs)[:500],
+                    context={'instruction': instruction}
+                )
+
+                obs, reward, done, truncated, info = self.env.step(formatted_action)
                 total_reward += reward
 
+                # ✅ FIX: Update SubgoalController
+                subgoal_advanced = subgoal_controller.update(
+                    observation=str(obs),
+                    reward=reward,
+                    done=done,
+                    action=formatted_action
+                )
+
                 trajectory.append({
-                    'subgoal': subgoal,
+                    'subgoal': current_subgoal,
                     'action': action,
                     'reward': reward
                 })
-
-                if done or truncated:
-                    break
 
             success = total_reward >= 1.0
 
@@ -286,6 +434,8 @@ class AblationExperiment:
         print("="*70 + "\n")
 
         rl_policy = EmbeddingBasedRLPolicy(self.config)
+        action_formatter = RealWebShopActionFormatter(self.env)  # ✅ FIX: Initialize ActionFormatter for Real WebShop
+        subgoal_controller = SubgoalExecutionController(max_steps_per_subgoal=15)  # ✅ FIX: Add SubgoalController
 
         # Fixed simple subgoal template
         fixed_subgoals = [
@@ -301,30 +451,61 @@ class AblationExperiment:
             obs, info = self.env.reset()
             instruction = info.get('instruction', 'Find and purchase a product')
 
+            # ✅ FIX: Reset SubgoalController with fixed subgoals
+            subgoal_controller.reset(fixed_subgoals)
+
             # Use fixed subgoals
             trajectory = []
             total_reward = 0
+            done = False
+            truncated = False
+            max_steps = self.config['environment'].get('max_steps', 100)
 
-            for subgoal in fixed_subgoals:
+            # Use while loop to continue until done/truncated
+            while not (done or truncated) and len(trajectory) < max_steps:
+                # ✅ FIX: Get current subgoal from controller
+                current_subgoal = subgoal_controller.get_current_subgoal()
+
+                # ✅ CRITICAL FIX: Don't break - use fallback
+                if current_subgoal is None:
+                    current_subgoal = {
+                        'subgoal': 'Complete checkout',
+                        'action_type': 'checkout',
+                        'priority': 10
+                    }
+
                 # Use RL policy (or random if no experience)
                 action, confidence = rl_policy.predict_action(
                     state=obs,
-                    subgoal=subgoal,
+                    subgoal=current_subgoal,
                     fallback_action='search'
                 )
 
-                obs, reward, done, truncated, info = self.env.step(action)
+                # ✅ FIX: Format action for Real WebShop before execution
+                formatted_action = action_formatter.format_action(
+                    abstract_action=action,
+                    subgoal=current_subgoal,
+                    current_obs=str(obs)[:500],
+                    context={'instruction': instruction}
+                )
+
+                obs, reward, done, truncated, info = self.env.step(formatted_action)
                 total_reward += reward
 
+                # ✅ FIX: Update SubgoalController
+                subgoal_advanced = subgoal_controller.update(
+                    observation=str(obs),
+                    reward=reward,
+                    done=done,
+                    action=formatted_action
+                )
+
                 trajectory.append({
-                    'subgoal': subgoal,
+                    'subgoal': current_subgoal,
                     'action': action,
                     'reward': reward,
                     'state': obs
                 })
-
-                if done or truncated:
-                    break
 
             # Learn from trajectory
             success = total_reward >= 1.0
@@ -355,6 +536,8 @@ class AblationExperiment:
         print("="*70 + "\n")
 
         llm_planner = LLMPlanner(self.config)
+        action_formatter = RealWebShopActionFormatter(self.env)  # ✅ FIX: Initialize ActionFormatter for Real WebShop
+        subgoal_controller = SubgoalExecutionController(max_steps_per_subgoal=15)  # ✅ FIX: Add SubgoalController
 
         # Possible actions in WebShop
         possible_actions = ['search', 'click_item_0', 'click_item_1', 'click_item_2',
@@ -373,25 +556,56 @@ class AblationExperiment:
                 available_actions=possible_actions
             )
 
+            # ✅ FIX: Reset SubgoalController
+            subgoal_controller.reset(subgoals)
+
             # Execute with RANDOM actions
             trajectory = []
             total_reward = 0
+            done = False
+            truncated = False
+            max_steps = self.config['environment'].get('max_steps', 100)
 
-            for subgoal in subgoals:
+            # Use while loop to continue until done/truncated
+            while not (done or truncated) and len(trajectory) < max_steps:
+                # ✅ FIX: Get current subgoal from controller
+                current_subgoal = subgoal_controller.get_current_subgoal()
+
+                # ✅ CRITICAL FIX: Don't break - use fallback
+                if current_subgoal is None:
+                    current_subgoal = {
+                        'subgoal': 'Complete checkout',
+                        'action_type': 'checkout',
+                        'priority': 10
+                    }
+
                 # Random action selection
                 action = random.choice(possible_actions)
 
-                obs, reward, done, truncated, info = self.env.step(action)
+                # ✅ FIX: Format action for Real WebShop before execution
+                formatted_action = action_formatter.format_action(
+                    abstract_action=action,
+                    subgoal=current_subgoal,
+                    current_obs=str(obs)[:500],
+                    context={'instruction': instruction}
+                )
+
+                obs, reward, done, truncated, info = self.env.step(formatted_action)
                 total_reward += reward
 
+                # ✅ FIX: Update SubgoalController
+                subgoal_advanced = subgoal_controller.update(
+                    observation=str(obs),
+                    reward=reward,
+                    done=done,
+                    action=formatted_action
+                )
+
                 trajectory.append({
-                    'subgoal': subgoal,
+                    'subgoal': current_subgoal,
                     'action': action,
                     'reward': reward
                 })
-
-                if done or truncated:
-                    break
 
             success = total_reward >= 1.0
 

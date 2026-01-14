@@ -1,0 +1,395 @@
+{
+  "experiment_id": "exp07_20251224_084950",
+  "method": "Dynamic Replanning (Exp#7)",
+  "alignment": {
+    "readme_sections": [
+      "2.1",
+      "3.2"
+    ],
+    "todo_tasks": [
+      "2.2",
+      "4.1"
+    ],
+    "research_value": "Core Innovation #1 - LLM-driven dynamic replanning"
+  },
+  "episodes": 20,
+  "success_rate": 0.05,
+  "avg_reward": 0.13000000000000003,
+  "avg_replans_per_episode": 2.4,
+  "executor_statistics": {
+    "total_replans": 48,
+    "successful_replans": 1,
+    "replan_success_rate": 0.020833333333333332,
+    "failure_stats": {
+      "total_detections": 91,
+      "failure_types": {
+        "negative_reward": 77,
+        "invalid_action": 12,
+        "environment_error": 1,
+        "no_progress": 1
+      }
+    }
+  },
+  "episode_results": [
+    {
+      "episode": 1,
+      "instruction": "Find a red cotton t-shirt under $30 with at least 4-star reviews",
+      "reward": 0.20000000000000004,
+      "success": false,
+      "replan_count": 3,
+      "completed_subgoals": 2,
+      "total_steps": 7,
+      "failure_stats": {
+        "total_detections": 5,
+        "failure_types": {
+          "negative_reward": 5,
+          "invalid_action": 0,
+          "environment_error": 0,
+          "no_progress": 0
+        }
+      }
+    },
+    {
+      "episode": 2,
+      "instruction": "I need wireless bluetooth headphones with noise cancellation, budget is $150",
+      "reward": 0.2,
+      "success": false,
+      "replan_count": 0,
+      "completed_subgoals": 1,
+      "total_steps": 1,
+      "failure_stats": {
+        "total_detections": 5,
+        "failure_types": {
+          "negative_reward": 5,
+          "invalid_action": 0,
+          "environment_error": 0,
+          "no_progress": 0
+        }
+      }
+    },
+    {
+      "episode": 3,
+      "instruction": "Find a laptop with at least 16GB RAM and 512GB SSD storage under $1000",
+      "reward": 0.2,
+      "success": false,
+      "replan_count": 0,
+      "completed_subgoals": 1,
+      "total_steps": 1,
+      "failure_stats": {
+        "total_detections": 5,
+        "failure_types": {
+          "negative_reward": 5,
+          "invalid_action": 0,
+          "environment_error": 0,
+          "no_progress": 0
+        }
+      }
+    },
+    {
+      "episode": 4,
+      "instruction": "I want a black leather jacket in size large with good reviews",
+      "reward": 0.10000000000000003,
+      "success": false,
+      "replan_count": 3,
+      "completed_subgoals": 2,
+      "total_steps": 8,
+      "failure_stats": {
+        "total_detections": 11,
+        "failure_types": {
+          "negative_reward": 10,
+          "invalid_action": 1,
+          "environment_error": 0,
+          "no_progress": 0
+        }
+      }
+    },
+    {
+      "episode": 5,
+      "instruction": "Find running shoes for men, size 10, with cushioning support under $100",
+      "reward": -2.7755575615628914e-17,
+      "success": false,
+      "replan_count": 3,
+      "completed_subgoals": 2,
+      "total_steps": 8,
+      "failure_stats": {
+        "total_detections": 17,
+        "failure_types": {
+          "negative_reward": 13,
+          "invalid_action": 4,
+          "environment_error": 0,
+          "no_progress": 0
+        }
+      }
+    },
+    {
+      "episode": 6,
+      "instruction": "I need a yoga mat that is at least 6mm thick and non-slip, preferably under $50",
+      "reward": -2.7755575615628914e-17,
+      "success": false,
+      "replan_count": 3,
+      "completed_subgoals": 2,
+      "total_steps": 8,
+      "failure_stats": {
+        "total_detections": 23,
+        "failure_types": {
+          "negative_reward": 19,
+          "invalid_action": 4,
+          "environment_error": 0,
+          "no_progress": 0
+        }
+      }
+    },
+    {
+      "episode": 7,
+      "instruction": "Find a stainless steel water bottle, 32oz capacity, BPA-free and under $25",
+      "reward": 0.10000000000000003,
+      "success": false,
+      "replan_count": 3,
+      "completed_subgoals": 2,
+      "total_steps": 8,
+      "failure_stats": {
+        "total_detections": 29,
+        "failure_types": {
+          "negative_reward": 25,
+          "invalid_action": 4,
+          "environment_error": 0,
+          "no_progress": 0
+        }
+      }
+    },
+    {
+      "episode": 8,
+      "instruction": "I want a gaming mouse with RGB lighting and at least 16000 DPI, budget $80",
+      "reward": 0.2,
+      "success": false,
+      "replan_count": 0,
+      "completed_subgoals": 1,
+      "total_steps": 1,
+      "failure_stats": {
+        "total_detections": 29,
+        "failure_types": {
+          "negative_reward": 25,
+          "invalid_action": 4,
+          "environment_error": 0,
+          "no_progress": 0
+        }
+      }
+    },
+    {
+      "episode": 9,
+      "instruction": "Find blue jeans in size 32x32, straight fit, made of denim under $60",
+      "reward": 0.2,
+      "success": false,
+      "replan_count": 0,
+      "completed_subgoals": 1,
+      "total_steps": 1,
+      "failure_stats": {
+        "total_detections": 29,
+        "failure_types": {
+          "negative_reward": 25,
+          "invalid_action": 4,
+          "environment_error": 0,
+          "no_progress": 0
+        }
+      }
+    },
+    {
+      "episode": 10,
+      "instruction": "I need a backpack with laptop compartment, water-resistant, at least 20L capacity under $70",
+      "reward": 1.9,
+      "success": true,
+      "replan_count": 3,
+      "completed_subgoals": 4,
+      "total_steps": 10,
+      "failure_stats": {
+        "total_detections": 35,
+        "failure_types": {
+          "negative_reward": 29,
+          "invalid_action": 4,
+          "environment_error": 1,
+          "no_progress": 1
+        }
+      }
+    },
+    {
+      "episode": 11,
+      "instruction": "Find organic green tea, 100 bags per box, under $20",
+      "reward": -0.30000000000000004,
+      "success": false,
+      "replan_count": 3,
+      "completed_subgoals": 1,
+      "total_steps": 6,
+      "failure_stats": {
+        "total_detections": 40,
+        "failure_types": {
+          "negative_reward": 32,
+          "invalid_action": 6,
+          "environment_error": 1,
+          "no_progress": 1
+        }
+      }
+    },
+    {
+      "episode": 12,
+      "instruction": "I want a mechanical keyboard with Cherry MX switches, RGB backlight, under $120",
+      "reward": 0.10000000000000003,
+      "success": false,
+      "replan_count": 3,
+      "completed_subgoals": 2,
+      "total_steps": 8,
+      "failure_stats": {
+        "total_detections": 46,
+        "failure_types": {
+          "negative_reward": 37,
+          "invalid_action": 7,
+          "environment_error": 1,
+          "no_progress": 1
+        }
+      }
+    },
+    {
+      "episode": 13,
+      "instruction": "Find a white office desk, at least 48 inches wide, with cable management, under $200",
+      "reward": -2.7755575615628914e-17,
+      "success": false,
+      "replan_count": 3,
+      "completed_subgoals": 2,
+      "total_steps": 8,
+      "failure_stats": {
+        "total_detections": 52,
+        "failure_types": {
+          "negative_reward": 43,
+          "invalid_action": 7,
+          "environment_error": 1,
+          "no_progress": 1
+        }
+      }
+    },
+    {
+      "episode": 14,
+      "instruction": "I need running shorts for women, size medium, with pockets, quick-dry material under $30",
+      "reward": -2.7755575615628914e-17,
+      "success": false,
+      "replan_count": 3,
+      "completed_subgoals": 2,
+      "total_steps": 8,
+      "failure_stats": {
+        "total_detections": 58,
+        "failure_types": {
+          "negative_reward": 49,
+          "invalid_action": 7,
+          "environment_error": 1,
+          "no_progress": 1
+        }
+      }
+    },
+    {
+      "episode": 15,
+      "instruction": "Find a smartphone with at least 128GB storage, 5G support, and good camera under $600",
+      "reward": 2.7755575615628914e-17,
+      "success": false,
+      "replan_count": 3,
+      "completed_subgoals": 2,
+      "total_steps": 8,
+      "failure_stats": {
+        "total_detections": 64,
+        "failure_types": {
+          "negative_reward": 55,
+          "invalid_action": 7,
+          "environment_error": 1,
+          "no_progress": 1
+        }
+      }
+    },
+    {
+      "episode": 16,
+      "instruction": "I want a cast iron skillet, 12 inch diameter, pre-seasoned, under $40",
+      "reward": 0.10000000000000003,
+      "success": false,
+      "replan_count": 3,
+      "completed_subgoals": 2,
+      "total_steps": 8,
+      "failure_stats": {
+        "total_detections": 70,
+        "failure_types": {
+          "negative_reward": 61,
+          "invalid_action": 7,
+          "environment_error": 1,
+          "no_progress": 1
+        }
+      }
+    },
+    {
+      "episode": 17,
+      "instruction": "Find a dog bed for large breed, washable cover, orthopedic support, under $80",
+      "reward": -0.30000000000000004,
+      "success": false,
+      "replan_count": 3,
+      "completed_subgoals": 1,
+      "total_steps": 6,
+      "failure_stats": {
+        "total_detections": 75,
+        "failure_types": {
+          "negative_reward": 64,
+          "invalid_action": 9,
+          "environment_error": 1,
+          "no_progress": 1
+        }
+      }
+    },
+    {
+      "episode": 18,
+      "instruction": "I need sunglasses with UV400 protection, polarized lenses, metal frame under $50",
+      "reward": -2.7755575615628914e-17,
+      "success": false,
+      "replan_count": 3,
+      "completed_subgoals": 2,
+      "total_steps": 8,
+      "failure_stats": {
+        "total_detections": 81,
+        "failure_types": {
+          "negative_reward": 70,
+          "invalid_action": 9,
+          "environment_error": 1,
+          "no_progress": 1
+        }
+      }
+    },
+    {
+      "episode": 19,
+      "instruction": "Find a protein powder, chocolate flavor, whey isolate, 2lb container under $35",
+      "reward": -0.30000000000000004,
+      "success": false,
+      "replan_count": 3,
+      "completed_subgoals": 1,
+      "total_steps": 6,
+      "failure_stats": {
+        "total_detections": 86,
+        "failure_types": {
+          "negative_reward": 72,
+          "invalid_action": 12,
+          "environment_error": 1,
+          "no_progress": 1
+        }
+      }
+    },
+    {
+      "episode": 20,
+      "instruction": "I want a coffee maker with programmable timer, 12-cup capacity, thermal carafe under $100",
+      "reward": 0.20000000000000004,
+      "success": false,
+      "replan_count": 3,
+      "completed_subgoals": 2,
+      "total_steps": 7,
+      "failure_stats": {
+        "total_detections": 91,
+        "failure_types": {
+          "negative_reward": 77,
+          "invalid_action": 12,
+          "environment_error": 1,
+          "no_progress": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "experiment_id": "exp06_20251223_231321",
+  "method": "SB3 PPO + Imitation Learning",
+  "demonstration_collection": {
+    "episodes": 100,
+    "total_transitions": 416
+  },
+  "behavioral_cloning": {
+    "epochs": 50,
+    "batch_size": 64
+  },
+  "ppo_finetuning": {
+    "total_timesteps": 100000
+  },
+  "evaluation": {
+    "episodes": 20,
+    "success_rate": 1.0,
+    "avg_reward": 

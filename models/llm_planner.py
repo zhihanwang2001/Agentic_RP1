@@ -625,6 +625,112 @@ Return ONLY the JSON array."""
         ]
         return fallback_subgoals
 
+    def generate_tactical_action(
+        self,
+        observation: str,
+        subgoal: str,
+        available_actions: List[str],
+        action_history: Optional[List[str]] = None
+    ) -> str:
+        """
+        🎯 TACTICAL LLM: Generate single action for current step
+
+        This is used as an intelligent fallback when RL confidence is low.
+        Unlike strategic planning (generate_subgoals), this generates ONE action
+        for the CURRENT state to achieve the CURRENT subgoal.
+
+        Args:
+            observation: Current environment observation
+            subgoal: Current subgoal to achieve
+            available_actions: List of available actions (e.g., product IDs, clickable elements)
+            action_history: Recent actions taken (for loop detection)
+
+        Returns:
+            Single action string (e.g., "click[b008qyogz2]" or "search[red t-shirt]")
+        """
+        if not self.api_available:
+            # Fallback: return first available action
+            if available_actions:
+                return available_actions[0]
+            return "search"
+
+        try:
+            # Extract subgoal text if it's a dict
+            if isinstance(subgoal, dict):
+                subgoal_text = subgoal.get('subgoal', str(subgoal))
+            else:
+                subgoal_text = str(subgoal)
+
+            # Build tactical action prompt
+            prompt_parts = [
+                f"Current Observation:\n{observation[:1000]}",  # Limit length
+                f"\nCurrent Subgoal: {subgoal_text}",
+                f"\nAvailable Actions:\n{chr(10).join(available_actions[:20])}"  # Show up to 20 actions
+            ]
+
+            if action_history:
+                recent_actions = action_history[-5:]  # Last 5 actions
+                prompt_parts.append(f"\nRecent Actions:\n{chr(10).join(recent_actions)}")
+
+            prompt_parts.append("""
+Task: Select ONE action from the available actions list that BEST helps achieve the current subgoal.
+
+CRITICAL RULES:
+1. Your response MUST be EXACTLY one of the available actions listed above
+2. Choose the action most semantically related to the subgoal
+3. DO NOT make up new actions - only select from the list
+4. DO NOT repeat recent actions if they didn't work
+5. For search subgoals: Look for 'search' actions
+6. For product selection: Choose product IDs that match the description
+7. For navigation: Choose 'prev'/'next'/'back' actions
+8. For purchase: Choose 'buy' or 'add to cart' actions
+
+Return ONLY the action string, nothing else. No explanation, no JSON, just the action.
+
+Example responses:
+- click[b008qyogz2]
+- search[red cotton t-shirt]
+- buy_now
+- prev
+""")
+
+            prompt = "\n".join(prompt_parts)
+
+            response = self.client.chat.completions.create(
+                model=self.model_name,
+                messages=[
+                    {"role": "system", "content": "You are a tactical action selector. Select the single best action from available options."},
+                    {"role": "user", "content": prompt}
+                ],
+                temperature=0.3,  # Lower temperature for more deterministic selection
+                max_tokens=50  # We only need a short action string
+            )
+
+            # Parse response - extract the action
+            action_text = response.choices[0].message.content.strip()
+
+            # Validate that the action is in available_actions
+            # Clean up the response (remove quotes, extra whitespace)
+            action_text = action_text.strip('"\'')
+
+            # If the LLM returned a valid action from the list, use it
+            if action_text in available_actions:
+                return action_text
+
+            # Otherwise, try to find the closest match (fuzzy matching)
+            for avail_action in available_actions:
+                if action_text.lower() in avail_action.lower() or avail_action.lower() in action_text.lower():
+                    return avail_action
+
+            # If no match found, return the first available action as fallback
+            print(f"Warning: LLM returned invalid action '{action_text}', using first available action")
+            return available_actions[0] if available_actions else "search"
+
+        except Exception as e:
+            print(f"Error generating tactical action: {e}")
+            # Fallback: return first available action
+            return available_actions[0] if available_actions else "search"
+
     def reset(self):
         """Reset planner state"""
         self.conversation_history = []

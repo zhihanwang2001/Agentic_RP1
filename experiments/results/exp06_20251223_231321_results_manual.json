@@ -1,0 +1,45 @@
+{
+  "experiment_id": "exp06_20251223_231321",
+  "method": "SB3 PPO + Imitation Learning",
+  "demonstration_collection": {
+    "episodes": 100,
+    "success_rate": 0.52,
+    "total_transitions": 393
+  },
+  "behavioral_cloning": {
+    "epochs": 50,
+    "batch_size": 64,
+    "final_loss": 1.2787
+  },
+  "ppo_finetuning": {
+    "total_timesteps": 100000
+  },
+  "evaluation": {
+    "episodes": 20,
+    "success_rate": 0.0,
+    "avg_reward": 49.0,
+    "std_reward": 0.0,
+    "rewards": [
+      49.0,
+      49.0,
+      49.0,
+      49.0,
+      49.0,
+      49.0,
+      49.0,
+      49.0,
+      49.0,
+      49.0,
+      49.0,
+      49.0,
+      49.0,
+      49.0,
+      49.0,
+      49.0,
+      49.0,
+      49.0,
+      49.0,
+      49.0
+    ]
+  }
+}
